@@ -86,6 +86,17 @@ body.light .welcome-hero{background:linear-gradient(135deg,#fff,#f5f7fa)}
 .welcome-hero h2{font-size:1.4rem;font-weight:800;margin-bottom:4px;position:relative;z-index:1}
 .welcome-hero p{color:var(--muted);font-size:.85rem;position:relative;z-index:1}
 
+.wallet-card{background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:22px;padding:20px;margin-bottom:20px;color:#0a0e17;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(240,185,11,.2)}
+.wallet-card::after{content:'\f555';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:-10px;bottom:-20px;font-size:100px;opacity:.1;pointer-events:none}
+.wallet-card .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.8;margin-bottom:4px;position:relative;z-index:2}
+.wallet-card .bal{font-size:2.2rem;font-weight:900;margin-bottom:14px;position:relative;z-index:2;display:flex;align-items:center;gap:8px}
+.wallet-card .bal small{font-size:1rem;font-weight:600;opacity:.8;margin-top:6px}
+.wallet-actions{display:flex;gap:10px;position:relative;z-index:2}
+.wallet-btn{flex:1;background:rgba(10,14,23,.15);border:none;color:#0a0e17;padding:10px;border-radius:12px;font-weight:800;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;transition:.2s}
+.wallet-btn:hover{background:rgba(10,14,23,.25)}
+.wallet-btn.outline{background:transparent;border:1.5px solid rgba(10,14,23,.4)}
+
+/* QUICK STATS */
 .quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px}
 .stat i{font-size:20px;color:var(--gold);margin-bottom:8px}
@@ -177,7 +188,7 @@ body.light .summary-card{background:linear-gradient(135deg,#fff,#f5f7fa)}
 .pay-btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(240,185,11,.35)}
 .pay-btn:disabled{opacity:.5;cursor:not-allowed}
 
-/* ORDERS */
+/* ORDERS & TRANSACTIONS */
 .order-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s}
 .order-card:hover{border-color:var(--gold)}
 .order-left{display:flex;align-items:center;gap:12px;flex:1}
@@ -188,6 +199,7 @@ body.light .order-icon{background:#f0f2f5}
 .order-meta{font-size:.7rem;color:var(--muted);margin-top:2px}
 .order-right{text-align:right}
 .order-amt{font-weight:800;color:var(--gold);font-size:.9rem}
+.order-amt.deposit{color:var(--green);}
 .badge{display:inline-block;font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:10px;text-transform:uppercase;margin-top:4px;letter-spacing:.3px}
 .badge.completed{background:rgba(22,199,132,.15);color:var(--green)}
 .badge.pending{background:rgba(240,185,11,.15);color:var(--gold)}
@@ -324,14 +336,49 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     </div>
   </div>
 
+  <!-- HOME PAGE (Welcome Hero & Quick Stats Removed) -->
   <div class="page active" id="page-home">
-    <div class="welcome-hero">
-      <h2>Hi, <span id="heroName">User</span> 👋</h2>
-      <p>Recharge any SIM — tap an operator to see offers</p>
+    
+    <!-- WALLET CARD -->
+    <div class="wallet-card">
+      <div class="lbl">Available Balance</div>
+      <div class="bal">৳<span id="homeWalletBal">0</span></div>
+      <div class="wallet-actions">
+        <button class="wallet-btn outline" onclick="goPage('deposit')"><i class="fas fa-plus-circle"></i> Deposit</button>
+        <button class="wallet-btn" onclick="goPage('orders')"><i class="fas fa-history"></i> History</button>
+      </div>
     </div>
+
     <div id="bannerWrap"></div>
     <div class="sec-title"><span><i class="fas fa-tower-broadcast"></i> Select Operator</span></div>
     <div class="op-grid" id="opGrid"></div>
+  </div>
+
+  <!-- DEPOSIT PAGE -->
+  <div class="page" id="page-deposit">
+    <div class="welcome-hero" style="background:linear-gradient(135deg,#1e3a2b,#0f2418)">
+      <h2><i class="fas fa-wallet"></i> Add Money</h2>
+      <p>Deposit funds to your wallet</p>
+    </div>
+    <div class="form-card">
+      <h3><i class="fas fa-money-bill-wave"></i> Deposit Amount</h3>
+      <div class="field">
+        <label>Enter Amount (BDT)</label>
+        <input type="number" id="depAmount" placeholder="Enter amount" min="50" max="50000" oninput="calcDeposit()">
+        <div class="amount-grid">
+          <div class="amt-btn" onclick="setDepAmount(100, this)">৳100</div>
+          <div class="amt-btn" onclick="setDepAmount(200, this)">৳200</div>
+          <div class="amt-btn" onclick="setDepAmount(500, this)">৳500</div>
+          <div class="amt-btn" onclick="setDepAmount(1000, this)">৳1000</div>
+          <div class="amt-btn" onclick="setDepAmount(2000, this)">৳2000</div>
+          <div class="amt-btn" onclick="setDepAmount(5000, this)">৳5000</div>
+        </div>
+      </div>
+      <div class="summary-card" style="margin-top:16px">
+        <div class="summary-row total"><span class="k">Total Deposit</span><span class="v" id="sumDeposit">৳0</span></div>
+      </div>
+      <button class="pay-btn" id="depBtn" onclick="openDepositModal()" disabled><i class="fas fa-arrow-right"></i> Proceed to Pay</button>
+    </div>
   </div>
 
   <div class="page" id="page-operator">
@@ -391,7 +438,7 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
   </div>
 
   <div class="page" id="page-orders">
-    <div class="sec-title"><span><i class="fas fa-receipt"></i> My Recharges</span></div>
+    <div class="sec-title"><span><i class="fas fa-receipt"></i> My Transactions</span></div>
     <div id="ordersWrap"></div>
   </div>
 
@@ -406,6 +453,7 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
       </div>
     </div>
     <div class="summary-card">
+      <div class="summary-row"><span class="k">Wallet Balance</span><span class="v" style="color:var(--gold);font-size:1.1rem">৳<span id="profWalletBal">0</span></span></div>
       <div class="summary-row"><span class="k">User ID</span><span class="v" id="infoUid" style="font-size:.7rem">—</span></div>
       <div class="summary-row"><span class="k">Member Since</span><span class="v" id="infoSince">—</span></div>
       <div class="summary-row"><span class="k">Status</span><span class="v" style="color:var(--green)" id="infoStatus">Active</span></div>
@@ -423,12 +471,14 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
 
   <div class="bnav">
     <button data-page="home" class="active" onclick="goPage('home')"><i class="fas fa-house"></i>Home</button>
+    <button data-page="deposit" onclick="goPage('deposit')"><i class="fas fa-wallet"></i>Deposit</button>
     <button data-page="recharge" onclick="goPage('recharge')"><i class="fas fa-bolt"></i>Recharge</button>
-    <button data-page="orders" onclick="goPage('orders')"><i class="fas fa-receipt"></i>Orders</button>
+    <button data-page="orders" onclick="goPage('orders')"><i class="fas fa-receipt"></i>History</button>
     <button data-page="profile" onclick="goPage('profile')"><i class="fas fa-user"></i>Profile</button>
   </div>
 </div>
 
+<!-- RECHARGE PAYMENT MODAL -->
 <div class="modal-overlay" id="payModal">
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
@@ -447,14 +497,34 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
   </div>
 </div>
 
+<!-- DEPOSIT PAYMENT MODAL -->
+<div class="modal-overlay" id="depModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Deposit Funds</div>
+    <div class="sheet-sub" id="depSub">Add money to your wallet</div>
+    <div class="pay-amount-box" style="background:rgba(22,199,132,.1);border-color:rgba(22,199,132,.3)">
+      <div class="amt" id="depAmt" style="color:var(--green)">৳0</div>
+      <div class="lbl">Deposit Amount</div>
+    </div>
+    <div class="pay-opt-grid" id="depOpts"></div>
+    <div class="pay-manual" id="depManual"></div>
+    <div class="sheet-actions">
+      <button class="btn-ghost" onclick="closeDepositModal()">Cancel</button>
+      <button class="btn-gold" style="background:linear-gradient(135deg,var(--green),#1fe396)" id="confirmDepBtn" onclick="confirmDeposit()">Confirm Deposit</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
 <div class="modal-overlay" id="successModal">
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
     <div style="text-align:center;padding:20px 0">
       <div style="width:70px;height:70px;border-radius:50%;background:rgba(22,199,132,.15);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px"><i class="fas fa-check"></i></div>
-      <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:8px">Recharge Submitted!</h3>
-      <p style="color:var(--muted);font-size:.82rem;margin-bottom:20px" id="successMsg">Your recharge is being processed.</p>
-      <button class="btn-gold" onclick="afterRecharge()" style="width:100%">Done</button>
+      <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:8px" id="successTitle">Success!</h3>
+      <p style="color:var(--muted);font-size:.82rem;margin-bottom:20px" id="successMsg">Your request is being processed.</p>
+      <button class="btn-gold" onclick="closeSuccess(); navigateTo('orders')" style="width:100%">Done</button>
     </div>
   </div>
 </div>
@@ -505,6 +575,9 @@ let currentFilter = 'all', currentOperatorId = null;
 let pendingAvatar = null, authMode = 'login', unsubs = {};
 let currentPage = 'home';
 
+let walletBal = 0;
+let depAmount = 0, depMethod = null;
+
 /* ============ THEME ============ */
 function applyTheme(mode) {
   const saved = localStorage.getItem('theme') || mode || 'dark';
@@ -535,11 +608,9 @@ function hideSplash() {
 }
 setTimeout(hideSplash, 5000);
 
-// মোবাইলে ব্যাক বাটন ঠিক করার লজিক
 history.pushState({ page: 'home' }, '', '#home');
 window.addEventListener('popstate', (e) => {
   if (!$('app') || !$('app').classList.contains('show')) return; 
-  
   if (currentPage !== 'home') {
     navigateTo('home', false);
     history.pushState({ page: 'home' }, '', '#home');
@@ -548,16 +619,14 @@ window.addEventListener('popstate', (e) => {
   }
 });
 
-/* ============ SETTINGS APPLICATION (Master Fix) ============ */
+/* ============ SETTINGS APPLICATION ============ */
 function applySettings(s) {
   if (!s) return;
-  
   if (s.appName) {
     $('topAppName').textContent = s.appName;
     $('splashName').textContent = s.appName;
     document.title = s.appName;
   }
-  
   if (s.splashMsg) $('splashTag').textContent = s.splashMsg;
   else if (s.appTitle) $('splashTag').textContent = s.appTitle;
   
@@ -565,7 +634,6 @@ function applySettings(s) {
   if (s.logo && s.logo.trim() !== "") {
     logoHtml = `<img src="${s.logo}" alt="logo" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">`;
   }
-  
   $('splashLogo').innerHTML = logoHtml;
   $('authLogo').innerHTML = logoHtml;
   $('topLogo').innerHTML = logoHtml;
@@ -614,7 +682,7 @@ async function doAuth() {
     if (authMode === 'signup') {
       const cred = await auth.createUserWithEmailAndPassword(email, pass);
       await db.ref('users/' + cred.user.uid).set({
-        name: name, email: email, avatar: '', blocked: false,
+        name: name, email: email, avatar: '', blocked: false, walletBalance: 0,
         createdAt: firebase.database.ServerValue.TIMESTAMP, role: 'user'
       });
     } else {
@@ -800,28 +868,38 @@ function quickBuy(offerId, opName, price, title) {
   showToast(`Selected: ${title} · ৳${price}`);
 }
 
-/* ============ ORDERS ============ */
+/* ============ TRANSACTIONS (Orders & Deposits) ============ */
 function renderOrders() {
-  const recharges = ordersArr.filter(o => o.type === 'recharge' || !o.type);
-  const html = recharges.length
-    ? recharges.map(o => orderCard(o)).join('')
-    : '<div class="empty"><i class="fas fa-receipt"></i>No recharges yet.<br>Recharge a SIM to get started!</div>';
+  const txns = ordersArr.filter(o => o.type === 'recharge' || o.type === 'deposit' || !o.type);
+  const html = txns.length
+    ? txns.map(o => txnCard(o)).join('')
+    : '<div class="empty"><i class="fas fa-receipt"></i>No transactions yet.</div>';
   $('ordersWrap').innerHTML = html;
 }
-function orderCard(o) {
+function txnCard(o) {
   const cls = o.status === 'completed' ? 'completed' : o.status === 'failed' ? 'failed' : 'pending';
-  const op = operators.find(x => x.id === o.operatorCode || x.name === o.operator);
-  const icon = op && op.image ? `<img src="${op.image}" alt="op">` : `<i class="fas fa-bolt"></i>`;
+  let title = '', icon = '', amtClass = '';
+  
+  if (o.type === 'deposit') {
+    title = `Deposit via ${escapeHtml(o.method || 'Manual')}`;
+    icon = `<i class="fas fa-wallet"></i>`;
+    amtClass = 'deposit';
+  } else {
+    title = `${escapeHtml(o.operator || 'Recharge')} · ${escapeHtml(o.phone || '')}`;
+    const op = operators.find(x => x.id === o.operatorCode || x.name === o.operator);
+    icon = op && op.image ? `<img src="${op.image}" alt="op">` : `<i class="fas fa-bolt"></i>`;
+  }
+  
   return `<div class="order-card">
     <div class="order-left">
       <div class="order-icon">${icon}</div>
       <div>
-        <div class="order-title">${escapeHtml(o.operator || 'Recharge')} · ${escapeHtml(o.phone || '')}</div>
-        <div class="order-meta">${escapeHtml(o.rechargeType || 'prepaid')} · ${new Date(o.createdAt || Date.now()).toLocaleString()}</div>
+        <div class="order-title">${title}</div>
+        <div class="order-meta">${new Date(o.createdAt || Date.now()).toLocaleString()}</div>
       </div>
     </div>
     <div class="order-right">
-      <div class="order-amt">৳${o.amount || 0}</div>
+      <div class="order-amt ${amtClass}">৳${o.amount || 0}</div>
       <span class="badge ${cls}">${o.status || 'pending'}</span>
     </div>
   </div>`;
@@ -834,21 +912,28 @@ function renderProfile() {
   const av = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f0b90b&color=0a0e17&bold=true`;
   $('topName').textContent = name;
   $('topAvatar').src = av;
-  $('heroName').textContent = name;
+  $('heroName').textContent = name; // kept hidden but still updates if element exists
   $('profName').textContent = name;
   $('profEmail').textContent = profile.email || '';
   $('profAvatar').innerHTML = `<img src="${av}" alt="av">`;
+  
+  walletBal = Number(profile.walletBalance) || 0;
+  $('homeWalletBal').textContent = walletBal.toLocaleString();
+  $('profWalletBal').textContent = walletBal.toLocaleString();
+
+  // Stat fields removed from HTML, so null checks to avoid errors
   const recharges = ordersArr.filter(o => o.type === 'recharge' || !o.type);
-  $('statRecharges').textContent = recharges.length;
+  if ($('statRecharges')) $('statRecharges').textContent = recharges.length;
   const total = recharges.filter(o => o.status === 'completed').reduce((s, o) => s + (Number(o.amount) || 0), 0);
-  $('statSpent').textContent = '৳' + total;
+  if ($('statSpent')) $('statSpent').textContent = '৳' + total;
+  
   $('infoUid').textContent = me.uid.substring(0, 12) + '...';
   $('infoSince').textContent = profile.createdAt ? new Date(profile.createdAt).toLocaleDateString() : '—';
   $('infoStatus').textContent = profile.blocked ? 'Blocked' : 'Active';
   $('infoStatus').style.color = profile.blocked ? 'var(--red)' : 'var(--green)';
 }
 
-/* ============ NAVIGATION (with history) ============ */
+/* ============ NAVIGATION ============ */
 function navigateTo(page, push = true) {
   currentPage = page;
   document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
@@ -866,7 +951,114 @@ function goPage(p) {
   navigateTo(p, true); 
 }
 
-/* ============ RECHARGE FORM ============ */
+/* ============ DEPOSIT LOGIC ============ */
+function setDepAmount(v, btn) {
+  $('depAmount').value = v;
+  document.querySelectorAll('#page-deposit .amt-btn').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  calcDeposit();
+}
+function calcDeposit() {
+  const amount = parseFloat($('depAmount').value) || 0;
+  depAmount = amount;
+  $('sumDeposit').textContent = '৳' + amount;
+  const valid = amount >= 50;
+  $('depBtn').disabled = !valid;
+  $('depBtn').style.opacity = valid ? '1' : '0.5';
+}
+
+function openDepositModal() {
+  if (depAmount < 50) return showToast('Minimum deposit ৳50', true);
+  if (!paymentMethods.length) return showToast('No payment methods available', true);
+  
+  $('depSub').textContent = `Add ৳${depAmount} to your wallet`;
+  $('depAmt').textContent = '৳' + depAmount;
+  
+  $('depOpts').innerHTML = paymentMethods.map(p => {
+    const icon = p.image
+      ? `<img src="${p.image}" class="pi" alt="${escapeHtml(p.name)}">`
+      : `<i class="fas ${p.icon || 'fa-mobile-screen-button'} pi"></i>`;
+    return `<div class="pay-opt" data-method="${p.id}" onclick="selectDepOpt('${p.id}')">
+      ${icon}
+      <span class="pn">${escapeHtml(p.name)}</span>
+    </div>`;
+  }).join('');
+  
+  depMethod = null;
+  $('depManual').classList.remove('show');
+  $('depModal').classList.add('show');
+}
+function closeDepositModal() {
+  $('depModal').classList.remove('show');
+  $('depManual').classList.remove('show');
+  depMethod = null;
+}
+function selectDepOpt(id) {
+  document.querySelectorAll('#depOpts .pay-opt').forEach(o => o.classList.remove('selected'));
+  const el = document.querySelector(`#depOpts .pay-opt[data-method="${id}"]`);
+  if (el) el.classList.add('selected');
+  depMethod = id;
+  const p = paymentMethods.find(x => x.id === id);
+  if (!p) return;
+  
+  const manual = $('depManual');
+  if (p.type === 'manual') {
+    manual.innerHTML = `<i class="fas fa-info-circle"></i> ${escapeHtml(p.message || 'Send money and enter TrxID')}
+      ${p.number ? `<br><strong>${escapeHtml(p.number)}</strong>` : ''}
+      <br><input type="text" id="depTrxInput" placeholder="Enter TrxID" style="margin-top:10px;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)">`;
+    manual.classList.add('show');
+  } else {
+    manual.innerHTML = `<i class="fas fa-bolt"></i> ${escapeHtml(p.message || 'Auto payment via API')}`;
+    manual.classList.add('show');
+  }
+}
+
+async function confirmDeposit() {
+  if (!depMethod) return showToast('Select payment method', true);
+  const p = paymentMethods.find(x => x.id === depMethod);
+  if (!p) return showToast('Invalid method', true);
+  
+  const btn = $('confirmDepBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Processing...';
+  try {
+    let trxId = '';
+    if (p.type === 'manual') {
+      trxId = ($('depTrxInput')?.value || '').trim();
+      if (!trxId) throw new Error('Enter TrxID');
+    }
+    
+    const orderData = {
+      uid: me.uid,
+      type: 'deposit',
+      amount: depAmount,
+      method: p.name,
+      methodId: p.id,
+      methodType: p.type,
+      trxId,
+      status: p.type === 'manual' ? 'pending' : 'completed',
+      createdAt: firebase.database.ServerValue.TIMESTAMP
+    };
+    await db.ref('orders').push(orderData);
+    
+    if (p.type === 'api') {
+      await db.ref('users/' + me.uid + '/walletBalance').transaction(cur => (cur || 0) + depAmount);
+    }
+    
+    closeDepositModal();
+    $('successTitle').textContent = p.type === 'manual' ? 'Deposit Pending' : 'Deposit Successful!';
+    $('successMsg').textContent = `৳${depAmount} deposit via ${p.name} is ${p.type === 'manual' ? 'pending admin approval' : 'added to your wallet'}.`;
+    $('successModal').classList.add('show');
+    
+    $('depAmount').value = '';
+    calcDeposit();
+  } catch (e) {
+    showToast(e.message || 'Deposit failed', true);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Confirm Deposit';
+  }
+}
+
+/* ============ RECHARGE LOGIC ============ */
 function setType(t, btn) {
   selectedType = t;
   document.querySelectorAll('.type-switch button').forEach(b => b.classList.remove('active'));
@@ -875,7 +1067,7 @@ function setType(t, btn) {
 }
 function setAmount(v, btn) {
   $('inpAmount').value = v;
-  document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('#page-recharge .amt-btn').forEach(b => b.classList.remove('selected'));
   if (btn) btn.classList.add('selected');
   calcSummary();
 }
@@ -892,15 +1084,31 @@ function calcSummary() {
   $('payBtn').style.opacity = valid ? '1' : '0.5';
 }
 
-/* ============ PAYMENT ============ */
 function openPayModal() {
   if (!selectedOp) return showToast('Select operator first', true);
   if (!/^01[3-9]\d{8}$/.test($('inpPhone').value.trim())) return showToast('Enter valid 11-digit number', true);
   if (selectedAmount < 10) return showToast('Minimum ৳10', true);
-  if (!paymentMethods.length) return showToast('No payment methods available', true);
+  
+  if (walletBal < selectedAmount) {
+    showToast('Insufficient wallet balance! Please deposit.', true);
+    setTimeout(() => goPage('deposit'), 1500);
+    return;
+  }
+  
   $('paySub').textContent = `${selectedOpName} · ${$('inpPhone').value.trim()} · ৳${selectedAmount}`;
   $('payAmt').textContent = '৳' + selectedAmount;
-  renderPayOptions();
+  
+  // For recharge, we only use Wallet
+  $('payOpts').innerHTML = `
+    <div class="pay-opt selected" data-method="wallet" style="grid-column:1/-1">
+      <i class="fas fa-wallet pi" style="color:var(--gold)"></i>
+      <span class="pn">My Wallet</span>
+      <span style="font-size:.65rem;color:var(--muted);margin-top:2px">Balance: ৳${walletBal}</span>
+    </div>`;
+  selectedMethod = 'wallet';
+  $('payManual').innerHTML = `<i class="fas fa-info-circle"></i> ৳${selectedAmount} will be deducted from your wallet.`;
+  $('payManual').classList.add('show');
+  
   $('payModal').classList.add('show');
 }
 function closePay() {
@@ -908,48 +1116,20 @@ function closePay() {
   $('payManual').classList.remove('show');
   selectedMethod = null;
 }
-function renderPayOptions() {
-  $('payOpts').innerHTML = paymentMethods.map(p => {
-    const icon = p.image
-      ? `<img src="${p.image}" class="pi" alt="${escapeHtml(p.name)}">`
-      : `<i class="fas ${p.icon || 'fa-mobile-screen-button'} pi"></i>`;
-    return `<div class="pay-opt" data-method="${p.id}" onclick="selectPayOpt('${p.id}')">
-      ${icon}
-      <span class="pn">${escapeHtml(p.name)}</span>
-    </div>`;
-  }).join('');
-}
-function selectPayOpt(id) {
-  document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
-  const el = document.querySelector(`.pay-opt[data-method="${id}"]`);
-  if (el) el.classList.add('selected');
-  selectedMethod = id;
-  const p = paymentMethods.find(x => x.id === id);
-  if (!p) return;
-  const manual = $('payManual');
-  if (p.type === 'manual') {
-    manual.innerHTML = `<i class="fas fa-info-circle"></i> ${escapeHtml(p.message || 'Send money and enter TrxID')}
-      ${p.number ? `<br><strong>${escapeHtml(p.number)}</strong>` : ''}
-      <br><input type="text" id="trxInput" placeholder="Enter TrxID" style="margin-top:10px;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)">
-      <div id="trxError" style="color:var(--red);font-size:.7rem;margin-top:4px"></div>`;
-    manual.classList.add('show');
-  } else {
-    manual.innerHTML = `<i class="fas fa-bolt"></i> ${escapeHtml(p.message || 'Auto payment via API')}`;
-    manual.classList.add('show');
-  }
-}
+function selectPayOpt(id) {} // only wallet
+
 async function confirmRecharge() {
-  if (!selectedMethod) return showToast('Select payment method', true);
-  const p = paymentMethods.find(x => x.id === selectedMethod);
-  if (!p) return showToast('Invalid method', true);
+  if (walletBal < selectedAmount) return showToast('Insufficient balance', true);
+  
   const btn = $('confirmPayBtn');
   btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Processing...';
   try {
-    let trxId = '';
-    if (p.type === 'manual') {
-      trxId = ($('trxInput')?.value || '').trim();
-      if (!trxId) throw new Error('Enter TrxID');
-    }
+    // Deduct balance
+    await db.ref('users/' + me.uid + '/walletBalance').transaction(cur => {
+      if ((cur || 0) < selectedAmount) throw new Error('Insufficient balance');
+      return (cur || 0) - selectedAmount;
+    });
+    
     const orderData = {
       uid: me.uid,
       type: 'recharge',
@@ -958,17 +1138,20 @@ async function confirmRecharge() {
       phone: $('inpPhone').value.trim(),
       rechargeType: selectedType,
       amount: selectedAmount,
-      method: p.name,
-      methodId: p.id,
-      methodType: p.type,
-      trxId,
-      status: p.type === 'manual' ? 'pending' : 'completed',
+      method: 'Wallet',
+      status: 'pending',
       createdAt: firebase.database.ServerValue.TIMESTAMP
     };
     await db.ref('orders').push(orderData);
+    
     closePay();
-    $('successMsg').textContent = `৳${selectedAmount} recharge to ${orderData.phone} (${selectedOpName}) is ${p.type === 'manual' ? 'pending approval' : 'completed'}.`;
+    $('successTitle').textContent = 'Recharge Submitted!';
+    $('successMsg').textContent = `৳${selectedAmount} recharge to ${orderData.phone} (${selectedOpName}) is pending.`;
     $('successModal').classList.add('show');
+    
+    $('inpPhone').value = '';
+    $('inpAmount').value = '';
+    calcSummary();
   } catch (e) {
     showToast(e.message || 'Recharge failed', true);
   } finally {
@@ -976,15 +1159,6 @@ async function confirmRecharge() {
   }
 }
 function closeSuccess() { $('successModal').classList.remove('show'); }
-function afterRecharge() {
-  closeSuccess();
-  $('inpPhone').value = '';
-  $('inpAmount').value = '';
-  selectedAmount = 0;
-  document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('selected'));
-  calcSummary();
-  navigateTo('orders');
-}
 
 /* ============ PROFILE EDIT ============ */
 function openEdit() {
@@ -1060,16 +1234,19 @@ window.setAmount = setAmount;
 window.calcSummary = calcSummary;
 window.openPayModal = openPayModal;
 window.closePay = closePay;
-window.selectPayOpt = selectPayOpt;
 window.confirmRecharge = confirmRecharge;
 window.closeSuccess = closeSuccess;
-window.afterRecharge = afterRecharge;
 window.openEdit = openEdit;
 window.closeEdit = closeEdit;
 window.handleAvatar = handleAvatar;
 window.saveProfile = saveProfile;
 window.doLogout = doLogout;
 window.openSupport = openSupport;
+window.setDepAmount = setDepAmount;
+window.openDepositModal = openDepositModal;
+window.closeDepositModal = closeDepositModal;
+window.selectDepOpt = selectDepOpt;
+window.confirmDeposit = confirmDeposit;
 </script>
 </body>
 </html>

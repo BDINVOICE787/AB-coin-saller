@@ -336,7 +336,7 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     </div>
   </div>
 
-  <!-- HOME PAGE (Welcome Hero & Quick Stats Removed) -->
+  <!-- HOME PAGE -->
   <div class="page active" id="page-home">
     
     <!-- WALLET CARD -->
@@ -741,11 +741,34 @@ function cleanupListeners() { Object.values(unsubs).forEach(fn => fn && fn()); u
 /* ============ LISTENERS ============ */
 function startListeners(uid) {
   unsubs.user = db.ref('users/' + uid).on('value', snap => {
-    if (!snap.exists()) return;
-    const d = snap.val();
-    if (d.blocked) { showToast('Account blocked.', true); auth.signOut(); return; }
-    profile = d; renderProfile();
+    if (!snap.exists()) {
+      // Fallback for older accounts missing DB entries
+      profile = { 
+        name: me.displayName || 'User', 
+        email: me.email || 'user@example.com', 
+        walletBalance: 0,
+        createdAt: Date.now(),
+        blocked: false
+      };
+    } else {
+      const d = snap.val();
+      if (d.blocked) { showToast('Account blocked.', true); auth.signOut(); return; }
+      profile = d; 
+      
+      // Auto-fix missing email
+      if (!profile.email && me.email) {
+        profile.email = me.email;
+        db.ref('users/' + uid + '/email').set(me.email);
+      }
+      // Auto-fix missing createdAt
+      if (!profile.createdAt) {
+        profile.createdAt = Date.now();
+        db.ref('users/' + uid + '/createdAt').set(profile.createdAt);
+      }
+    }
+    renderProfile();
   });
+  
   unsubs.operators = db.ref('operators').on('value', snap => {
     const d = snap.val() || {};
     operators = Object.entries(d).map(([id, v]) => ({ id, ...v })).filter(o => o.active !== false);
@@ -868,7 +891,7 @@ function quickBuy(offerId, opName, price, title) {
   showToast(`Selected: ${title} · ৳${price}`);
 }
 
-/* ============ TRANSACTIONS (Orders & Deposits) ============ */
+/* ============ TRANSACTIONS ============ */
 function renderOrders() {
   const txns = ordersArr.filter(o => o.type === 'recharge' || o.type === 'deposit' || !o.type);
   const html = txns.length
@@ -905,32 +928,44 @@ function txnCard(o) {
   </div>`;
 }
 
-/* ============ PROFILE ============ */
+/* ============ PROFILE (FIXED) ============ */
 function renderProfile() {
   if (!profile || !me) return;
+  
   const name = profile.name || 'User';
   const av = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f0b90b&color=0a0e17&bold=true`;
-  $('topName').textContent = name;
-  $('topAvatar').src = av;
-  $('heroName').textContent = name; // kept hidden but still updates if element exists
-  $('profName').textContent = name;
-  $('profEmail').textContent = profile.email || '';
-  $('profAvatar').innerHTML = `<img src="${av}" alt="av">`;
+  
+  if ($('topName')) $('topName').textContent = name;
+  if ($('topAvatar')) $('topAvatar').src = av;
+  if ($('profName')) $('profName').textContent = name;
+  if ($('profAvatar')) $('profAvatar').innerHTML = `<img src="${av}" alt="av">`;
+  
+  // Use Firebase Auth email as fallback if not in DB
+  const email = profile.email || me.email || 'user@example.com';
+  if ($('profEmail')) $('profEmail').textContent = email;
   
   walletBal = Number(profile.walletBalance) || 0;
-  $('homeWalletBal').textContent = walletBal.toLocaleString();
-  $('profWalletBal').textContent = walletBal.toLocaleString();
+  if ($('homeWalletBal')) $('homeWalletBal').textContent = walletBal.toLocaleString();
+  if ($('profWalletBal')) $('profWalletBal').textContent = walletBal.toLocaleString();
 
-  // Stat fields removed from HTML, so null checks to avoid errors
-  const recharges = ordersArr.filter(o => o.type === 'recharge' || !o.type);
-  if ($('statRecharges')) $('statRecharges').textContent = recharges.length;
-  const total = recharges.filter(o => o.status === 'completed').reduce((s, o) => s + (Number(o.amount) || 0), 0);
-  if ($('statSpent')) $('statSpent').textContent = '৳' + total;
+  if ($('infoUid')) {
+    const uid = me.uid || 'Unknown';
+    $('infoUid').textContent = uid.length > 12 ? uid.substring(0, 12) + '...' : uid;
+  }
   
-  $('infoUid').textContent = me.uid.substring(0, 12) + '...';
-  $('infoSince').textContent = profile.createdAt ? new Date(profile.createdAt).toLocaleDateString() : '—';
-  $('infoStatus').textContent = profile.blocked ? 'Blocked' : 'Active';
-  $('infoStatus').style.color = profile.blocked ? 'var(--red)' : 'var(--green)';
+  if ($('infoSince')) {
+    if (profile.createdAt) {
+      $('infoSince').textContent = new Date(profile.createdAt).toLocaleDateString();
+    } else {
+      $('infoSince').textContent = 'Recently';
+    }
+  }
+  
+  if ($('infoStatus')) {
+    const isBlocked = profile.blocked;
+    $('infoStatus').textContent = isBlocked ? 'Blocked' : 'Active';
+    $('infoStatus').style.color = isBlocked ? 'var(--red)' : 'var(--green)';
+  }
 }
 
 /* ============ NAVIGATION ============ */
@@ -1098,7 +1133,6 @@ function openPayModal() {
   $('paySub').textContent = `${selectedOpName} · ${$('inpPhone').value.trim()} · ৳${selectedAmount}`;
   $('payAmt').textContent = '৳' + selectedAmount;
   
-  // For recharge, we only use Wallet
   $('payOpts').innerHTML = `
     <div class="pay-opt selected" data-method="wallet" style="grid-column:1/-1">
       <i class="fas fa-wallet pi" style="color:var(--gold)"></i>
@@ -1116,7 +1150,7 @@ function closePay() {
   $('payManual').classList.remove('show');
   selectedMethod = null;
 }
-function selectPayOpt(id) {} // only wallet
+function selectPayOpt(id) {} 
 
 async function confirmRecharge() {
   if (walletBal < selectedAmount) return showToast('Insufficient balance', true);
@@ -1124,7 +1158,6 @@ async function confirmRecharge() {
   const btn = $('confirmPayBtn');
   btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Processing...';
   try {
-    // Deduct balance
     await db.ref('users/' + me.uid + '/walletBalance').transaction(cur => {
       if ((cur || 0) < selectedAmount) throw new Error('Insufficient balance');
       return (cur || 0) - selectedAmount;

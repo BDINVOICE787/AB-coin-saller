@@ -3,26 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CoinTopup — User</title>
+<title>RechargePro</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#0a0e17;color:#e8edf5;min-height:100vh;overflow-x:hidden}
-:root{--gold:#f0b90b;--gold2:#f8d44c;--card:#121a26;--border:#1f2c3d;--muted:#7d8fa8;--green:#16c784;--red:#ea3943}
+:root{--gold:#f0b90b;--gold2:#f8d44c;--card:#121a26;--border:#1f2c3d;--muted:#7d8fa8;--green:#16c784;--red:#ea3943;--bg:#0a0e17;--text:#e8edf5;--blue:#3b82f6}
+body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background-color .3s,color .3s}
+body.light{--bg:#f5f7fa;--text:#0a0e17;--card:#ffffff;--border:#e1e8f0;--muted:#6b7280}
 
 /* SPLASH */
 #splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#1a2438,#0a0e17);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .7s,visibility .7s}
+body.light #splash{background:radial-gradient(circle at 50% 40%,#e8edf5,#f5f7fa)}
 #splash.hide{opacity:0;visibility:hidden}
 .logo-splash{width:130px;height:130px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(240,185,11,.45);margin-bottom:28px;animation:float 2s infinite alternate;overflow:hidden}
 .logo-splash img{width:100%;height:100%;object-fit:cover}
 .logo-splash i{font-size:70px;color:#0a0e17}
-.brand-splash{font-size:2.8rem;font-weight:900;letter-spacing:-.03em;background:linear-gradient(90deg,#fff,var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.tag-splash{margin-top:10px;color:var(--muted);font-size:.9rem;letter-spacing:2px;text-transform:uppercase}
+.brand-splash{font-size:2.6rem;font-weight:900;letter-spacing:-.03em;background:linear-gradient(90deg,#fff,var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+body.light .brand-splash{background:linear-gradient(90deg,#0a0e17,#8b6a00);-webkit-background-clip:text}
+.tag-splash{margin-top:10px;color:var(--muted);font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
 @keyframes float{to{transform:translateY(-14px)}}
 
 /* AUTH */
 #authScreen{position:fixed;inset:0;background:linear-gradient(160deg,#0a0e17,#131c2b);display:none;align-items:center;justify-content:center;padding:20px;z-index:500;overflow-y:auto}
+body.light #authScreen{background:linear-gradient(160deg,#f5f7fa,#e8edf5)}
 #authScreen.show{display:flex}
 .auth-card{background:var(--card);border:1px solid var(--border);border-radius:32px;padding:32px 24px;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .auth-logo{width:64px;height:64px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;overflow:hidden}
@@ -31,11 +35,13 @@ body{background:#0a0e17;color:#e8edf5;min-height:100vh;overflow-x:hidden}
 .auth-card h2{text-align:center;font-size:1.6rem;font-weight:800;margin-bottom:6px}
 .auth-card p.sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:26px}
 .tab-switch{display:flex;background:#0a0e17;border-radius:16px;padding:5px;margin-bottom:24px}
+body.light .tab-switch{background:#f0f2f5}
 .tab-switch button{flex:1;background:transparent;border:none;color:var(--muted);padding:11px;border-radius:12px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem}
 .tab-switch button.active{background:var(--gold);color:#0a0e17}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:7px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
-.field input{width:100%;background:#0a0e17;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;color:#fff;font-size:.95rem;outline:none;transition:.2s}
+.field input{width:100%;background:#0a0e17;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;color:#fff;font-size:.95rem;outline:none;transition:.2s;font-family:inherit}
+body.light .field input{background:#f5f7fa;color:#0a0e17;border-color:#e1e8f0}
 .field input:focus{border-color:var(--gold)}
 .btn-main{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border:none;padding:15px;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:8px;transition:.2s}
 .btn-main:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(240,185,11,.35)}
@@ -43,15 +49,28 @@ body{background:#0a0e17;color:#e8edf5;min-height:100vh;overflow-x:hidden}
 .auth-msg{text-align:center;font-size:.85rem;margin-top:14px;min-height:20px;color:var(--red)}
 .auth-msg.ok{color:var(--green)}
 
+/* WELCOME DIALOG */
+#welcomeDialog{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:600;padding:20px}
+#welcomeDialog.show{display:flex}
+.welcome-card{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:32px 24px;width:100%;max-width:380px;text-align:center;animation:popIn .4s cubic-bezier(.2,.9,.3,1)}
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.welcome-av{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#0a0e17;overflow:hidden}
+.welcome-av img{width:100%;height:100%;object-fit:cover}
+.welcome-card h2{font-size:1.5rem;font-weight:800;margin-bottom:6px}
+.welcome-card p{color:var(--muted);font-size:.9rem;margin-bottom:24px}
+
 /* APP */
 #app{display:none;flex-direction:column;min-height:100vh;padding-bottom:90px;max-width:1100px;margin:0 auto;width:100%}
 #app.show{display:flex}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;position:sticky;top:0;background:rgba(10,14,23,.92);backdrop-filter:blur(16px);z-index:50;border-bottom:1px solid var(--border)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;position:sticky;top:0;background:rgba(10,14,23,.92);backdrop-filter:blur(16px);z-index:50;border-bottom:1px solid var(--border)}
+body.light .topbar{background:rgba(255,255,255,.95)}
 .topbar-logo{display:flex;align-items:center;gap:11px}
 .topbar-logo .mini{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .topbar-logo .mini img{width:100%;height:100%;object-fit:cover}
 .topbar-logo .mini i{font-size:22px;color:#0a0e17}
-.topbar-logo h1{font-size:1.35rem;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.topbar-logo h1{font-size:1.2rem;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.theme-toggle{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
 .topbar-user{display:flex;align-items:center;gap:10px;background:var(--card);padding:5px 14px 5px 5px;border-radius:40px;border:1px solid var(--border);cursor:pointer}
 .topbar-user img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#1e2a3a}
 .topbar-user span{font-size:.85rem;font-weight:600;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -60,283 +79,355 @@ body{background:#0a0e17;color:#e8edf5;min-height:100vh;overflow-x:hidden}
 .page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* BANNER */
-.hero{background:linear-gradient(135deg,#1a2740,#0f1724);border:1px solid var(--border);border-radius:26px;padding:26px;position:relative;overflow:hidden;margin-bottom:16px;background-size:cover;background-position:center}
-.hero::after{content:'\f51e';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:-10px;bottom:-20px;font-size:110px;color:rgba(240,185,11,.07);pointer-events:none}
-.hero h2{font-size:1.7rem;font-weight:800;margin-bottom:6px;position:relative;z-index:1}
-.hero p{color:var(--muted);font-size:.92rem;position:relative;z-index:1}
-.hero a{display:inline-block;margin-top:10px;background:var(--gold);color:#0a0e17;padding:8px 18px;border-radius:20px;font-weight:700;text-decoration:none;font-size:.8rem;position:relative;z-index:1}
+/* HOME */
+.welcome-hero{background:linear-gradient(135deg,#1a2740,#0f1724);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:20px;position:relative;overflow:hidden}
+body.light .welcome-hero{background:linear-gradient(135deg,#fff,#f5f7fa)}
+.welcome-hero::after{content:'\f3cd';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:-10px;bottom:-20px;font-size:110px;color:rgba(240,185,11,.06);pointer-events:none}
+.welcome-hero h2{font-size:1.4rem;font-weight:800;margin-bottom:4px;position:relative;z-index:1}
+.welcome-hero p{color:var(--muted);font-size:.85rem;position:relative;z-index:1}
 
-/* STATS */
-.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px}
-.stat i{font-size:22px;color:var(--gold);margin-bottom:10px}
-.stat .val{font-size:1.5rem;font-weight:800}
-.stat .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
-.sec-title{font-size:1.15rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px}
+.stat i{font-size:20px;color:var(--gold);margin-bottom:8px}
+.stat .val{font-size:1.4rem;font-weight:800}
+.stat .lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+.sec-title{font-size:1.05rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sec-title span{display:flex;align-items:center;gap:8px}
 .sec-title i{color:var(--gold)}
 
-/* ===== COIN GRID — 3 per row, images centered ===== */
-.coin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.coin{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:14px 10px;transition:.2s;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
-.coin:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 30px rgba(240,185,11,.12)}
-.coin-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#1e2a3a,#131c2b);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold);margin:0 auto 10px;overflow:hidden;flex-shrink:0}
-.coin-icon img{width:100%;height:100%;object-fit:cover;border-radius:16px}
-.coin-name{font-weight:700;font-size:.85rem;line-height:1.2;margin-bottom:2px}
-.coin-sym{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
-.coin-price{font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:10px}
-.buy-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:9px 6px;border-radius:12px;font-weight:800;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.2s;margin-top:auto}
-.buy-btn:hover{transform:scale(1.03)}
+/* OPERATOR GRID */
+.op-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.op-card{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:18px 10px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:relative;overflow:hidden}
+.op-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(240,185,11,.15)}
+.op-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold2));opacity:0;transition:.2s}
+.op-card:hover::before{opacity:1}
+.op-logo{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;background:linear-gradient(135deg,#1e2a3a,#131c2b);color:var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+body.light .op-logo{background:linear-gradient(135deg,#f0f2f5,#e8edf5)}
+.op-logo img{width:100%;height:100%;object-fit:cover}
+.op-name{font-size:.78rem;font-weight:700;line-height:1.2}
+.op-count{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 
-/* ===== PAYMENT MODAL ===== */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:1000;padding:0}
-.modal-overlay.show{display:flex}
-.modal-sheet{background:var(--card);border:1px solid var(--border);border-radius:28px 28px 0 0;width:100%;max-width:520px;padding:26px 22px 30px;max-height:92vh;overflow-y:auto;animation:slideUp .35s cubic-bezier(.2,.9,.3,1)}
-@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
-.sheet-handle{width:44px;height:5px;background:#2a3a4e;border-radius:10px;margin:0 auto 20px}
-.sheet-title{font-size:1.3rem;font-weight:800;margin-bottom:4px}
-.sheet-sub{color:var(--muted);font-size:.85rem;margin-bottom:20px}
-.pay-amount-box{background:#0a0e17;border-radius:18px;padding:16px;text-align:center;margin-bottom:20px;border:1px solid var(--border)}
-.pay-amount-box .amt{font-size:1.6rem;font-weight:800;color:var(--gold)}
-.pay-amount-box .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.pay-opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.pay-opt{background:#0a0e17;border:2px solid var(--border);border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:.2s;text-align:center}
-.pay-opt:hover{border-color:var(--gold)}
-.pay-opt.selected{border-color:var(--gold);background:rgba(240,185,11,.08)}
-.pay-opt .pi{font-size:24px;color:var(--gold)}
-.pay-opt .pn{font-size:.78rem;font-weight:600}
-.pay-opt .pt{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.pay-manual{background:rgba(240,185,11,.06);border:1px dashed rgba(240,185,11,.4);border-radius:14px;padding:12px 14px;font-size:.78rem;color:#f8d44c;margin-bottom:14px;display:none}
-.pay-manual.show{display:block}
-.pay-manual strong{color:#fff}
-.sheet-actions{display:flex;gap:10px;margin-top:6px}
-.btn-ghost{flex:1;background:#0a0e17;border:1.5px solid var(--border);color:#fff;padding:14px;border-radius:14px;font-weight:700;cursor:pointer}
-.btn-gold{flex:1.6;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:14px;border-radius:14px;font-weight:800;cursor:pointer}
+/* OPERATOR DETAIL */
+.op-detail-head{background:linear-gradient(135deg,#1a2740,#0f1724);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+body.light .op-detail-head{background:linear-gradient(135deg,#fff,#f5f7fa)}
+.op-detail-head .op-logo{width:64px;height:64px;font-size:28px;border-radius:18px}
+.op-detail-info h2{font-size:1.3rem;font-weight:800;margin-bottom:4px}
+.op-detail-info p{font-size:.82rem;color:var(--muted)}
 
-/* ===== ORDERS ===== */
-.order-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.order-card .oc-left{display:flex;align-items:center;gap:14px}
-.oc-icon{width:46px;height:46px;border-radius:14px;background:#1e2a3a;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;overflow:hidden;flex-shrink:0}
-.oc-icon img{width:100%;height:100%;object-fit:cover}
-.oc-title{font-weight:700;font-size:.92rem}
-.oc-meta{font-size:.72rem;color:var(--muted);margin-top:2px}
-.oc-right{text-align:right}
-.oc-amt{font-weight:800;color:var(--gold);font-size:.92rem}
-.badge{display:inline-block;font-size:.62rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;margin-top:5px}
+.offer-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.offer-tabs::-webkit-scrollbar{height:0}
+.offer-tab{flex-shrink:0;background:var(--card);border:2px solid var(--border);border-radius:30px;padding:9px 18px;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:7px}
+.offer-tab:hover{border-color:var(--gold)}
+.offer-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border-color:var(--gold)}
+.offer-tab i{font-size:.85rem}
+
+/* OFFER CARDS */
+.offer-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px 18px;margin-bottom:12px;position:relative;overflow:hidden;transition:.2s}
+.offer-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 25px rgba(240,185,11,.1)}
+.offer-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.offer-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.offer-title{font-weight:800;font-size:.95rem}
+.offer-badge{background:rgba(240,185,11,.15);color:var(--gold);padding:3px 9px;border-radius:10px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.offer-desc{font-size:.8rem;color:var(--muted);margin-bottom:10px}
+.offer-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--muted);margin-bottom:10px}
+.offer-meta span{display:flex;align-items:center;gap:5px}
+.offer-meta i{color:var(--gold)}
+.offer-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.offer-price{font-size:1.1rem;font-weight:800;color:var(--gold)}
+.buy-now-btn{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:8px 18px;border-radius:20px;font-weight:800;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+
+/* RECHARGE FORM */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:20px;margin-bottom:20px}
+.form-card h3{font-size:.95rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.form-card h3 i{color:var(--gold)}
+.type-switch{display:flex;background:#0a0e17;border-radius:14px;padding:4px;margin-bottom:16px}
+body.light .type-switch{background:#f0f2f5}
+.type-switch button{flex:1;background:transparent;border:none;color:var(--muted);padding:10px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.82rem;transition:.2s;font-family:inherit}
+.type-switch button.active{background:var(--gold);color:#0a0e17}
+.amount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.amt-btn{background:#0a0e17;border:2px solid var(--border);border-radius:12px;padding:10px 6px;color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;transition:.2s;text-align:center}
+body.light .amt-btn{background:#f5f7fa}
+.amt-btn:hover{border-color:var(--gold)}
+.amt-btn.selected{border-color:var(--gold);background:rgba(240,185,11,.1);color:var(--gold)}
+
+/* SUMMARY */
+.summary-card{background:linear-gradient(135deg,#1a2740,#0f1724);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:16px}
+body.light .summary-card{background:linear-gradient(135deg,#fff,#f5f7fa)}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:.88rem}
+.summary-row:not(:last-child){border-bottom:1px solid var(--border)}
+.summary-row .k{color:var(--muted)}
+.summary-row .v{font-weight:700}
+.summary-row.total{font-size:1.05rem;margin-top:4px;padding-top:12px}
+.summary-row.total .v{color:var(--gold);font-size:1.25rem}
+
+.pay-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:16px;border-radius:16px;font-weight:800;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.pay-btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(240,185,11,.35)}
+.pay-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ORDERS */
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.order-left{display:flex;align-items:center;gap:12px;flex:1}
+.order-icon{width:44px;height:44px;border-radius:12px;background:#1e2a3a;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;flex-shrink:0;color:var(--gold)}
+body.light .order-icon{background:#f0f2f5}
+.order-icon img{width:100%;height:100%;object-fit:cover}
+.order-title{font-weight:700;font-size:.88rem}
+.order-meta{font-size:.7rem;color:var(--muted);margin-top:2px}
+.order-right{text-align:right}
+.order-amt{font-weight:800;color:var(--gold);font-size:.9rem}
+.badge{display:inline-block;font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:10px;text-transform:uppercase;margin-top:4px;letter-spacing:.3px}
 .badge.completed{background:rgba(22,199,132,.15);color:var(--green)}
 .badge.pending{background:rgba(240,185,11,.15);color:var(--gold)}
 .badge.failed{background:rgba(234,57,67,.15);color:var(--red)}
+
 .empty{text-align:center;padding:50px 20px;color:var(--muted)}
-.empty i{font-size:46px;color:#2a3a4e;margin-bottom:14px;display:block}
+.empty i{font-size:44px;color:#2a3a4e;margin-bottom:12px;display:block}
 
-/* ===== CHAT ===== */
-.chat-box{background:var(--card);border:1px solid var(--border);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:400px}
-.chat-head{background:linear-gradient(135deg,#1a2740,#0f1724);padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
-.chat-head .ci{width:42px;height:42px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#0a0e17;font-size:18px}
-.chat-head h4{font-size:.95rem;font-weight:700}
-.chat-head p{font-size:.72rem;color:var(--green);display:flex;align-items:center;gap:5px}
-.chat-head p::before{content:'';width:7px;height:7px;background:var(--green);border-radius:50%}
-.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:78%;padding:11px 15px;border-radius:18px;font-size:.88rem;line-height:1.4;word-wrap:break-word}
-.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border-bottom-right-radius:5px}
-.msg.them{align-self:flex-start;background:#1a2433;border-bottom-left-radius:5px}
-.msg .mt{font-size:.62rem;opacity:.65;margin-top:4px;display:block}
-.chat-input{display:flex;gap:8px;padding:14px;border-top:1px solid var(--border);background:var(--card)}
-.chat-input input{flex:1;background:#0a0e17;border:1.5px solid var(--border);border-radius:24px;padding:12px 18px;color:#fff;outline:none;font-size:.9rem}
-.chat-input input:focus{border-color:var(--gold)}
-.chat-input button{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;font-size:18px;cursor:pointer;flex-shrink:0}
-
-/* ===== PROFILE ===== */
-.prof-head{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:24px;text-align:center;margin-bottom:18px}
-.prof-av{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:42px;color:#0a0e17;overflow:hidden;border:4px solid #0a0e17;box-shadow:0 0 0 3px var(--gold)}
+/* PROFILE */
+.prof-head{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:24px;text-align:center;margin-bottom:16px}
+.prof-av{width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#0a0e17;overflow:hidden;border:4px solid var(--bg);box-shadow:0 0 0 3px var(--gold)}
 .prof-av img{width:100%;height:100%;object-fit:cover}
-.prof-head h3{font-size:1.3rem;font-weight:800}
-.prof-head .email{color:var(--muted);font-size:.85rem;margin-bottom:10px}
-.prof-bio{background:#0a0e17;border-radius:14px;padding:12px 16px;font-size:.85rem;color:#b8c5d6;margin-top:10px;text-align:left}
-.prof-actions{display:flex;gap:10px;margin-top:16px}
-.prof-actions button{flex:1;padding:12px;border-radius:14px;font-weight:700;font-size:.85rem;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:7px}
+.prof-head h3{font-size:1.25rem;font-weight:800}
+.prof-head .email{color:var(--muted);font-size:.82rem;margin-bottom:10px}
+.prof-actions{display:flex;gap:10px;margin-top:14px}
+.prof-actions button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:.82rem;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:6px}
 .btn-edit{background:#1e2a3a;color:#fff;border:1px solid var(--border)!important}
+body.light .btn-edit{background:#f0f2f5;color:#0a0e17}
 .btn-logout{background:rgba(234,57,67,.12);color:var(--red);border:1px solid rgba(234,57,67,.3)!important}
-.info-block{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:14px}
-.info-block h4{font-size:.9rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.info-block h4 i{color:var(--gold)}
-.info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:.88rem}
-.info-row:last-child{border:none}
-.info-row .k{color:var(--muted)}
-.info-row .v{font-weight:600}
 
-/* ===== BOTTOM NAV ===== */
+/* NAV */
 .bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(13,19,29,.97);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 8px 16px;z-index:100}
-.bnav button{background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.65rem;font-weight:600;cursor:pointer;padding:4px 12px;transition:.2s;font-family:inherit}
+body.light .bnav{background:rgba(255,255,255,.98)}
+.bnav button{background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.62rem;font-weight:600;cursor:pointer;padding:4px 10px;transition:.2s;font-family:inherit}
 .bnav button i{font-size:20px}
 .bnav button.active{color:var(--gold)}
 .bnav button.active i{transform:translateY(-2px)}
 
-/* ===== EDIT MODAL ===== */
-.edit-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1100;padding:20px}
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:1000;padding:0}
+.modal-overlay.show{display:flex}
+.modal-sheet{background:var(--card);border:1px solid var(--border);border-radius:28px 28px 0 0;width:100%;max-width:520px;padding:24px 20px 28px;max-height:92vh;overflow-y:auto;animation:slideUp .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet-handle{width:44px;height:5px;background:#2a3a4e;border-radius:10px;margin:0 auto 20px}
+body.light .sheet-handle{background:#d1d9e0}
+.sheet-title{font-size:1.2rem;font-weight:800;margin-bottom:4px}
+.sheet-sub{color:var(--muted);font-size:.82rem;margin-bottom:18px}
+.pay-amount-box{background:#0a0e17;border-radius:16px;padding:14px;text-align:center;margin-bottom:18px;border:1px solid var(--border)}
+body.light .pay-amount-box{background:#f5f7fa}
+.pay-amount-box .amt{font-size:1.5rem;font-weight:800;color:var(--gold)}
+.pay-amount-box .lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.pay-opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pay-opt{background:#0a0e17;border:2px solid var(--border);border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:.2s;text-align:center}
+body.light .pay-opt{background:#f5f7fa}
+.pay-opt:hover,.pay-opt.selected{border-color:var(--gold);background:rgba(240,185,11,.08)}
+.pay-opt .pi{font-size:22px;color:var(--gold)}
+.pay-opt img.pi{width:24px;height:24px;object-fit:contain;border-radius:6px}
+.pay-opt .pn{font-size:.75rem;font-weight:600}
+.pay-manual{background:rgba(240,185,11,.06);border:1px dashed rgba(240,185,11,.4);border-radius:12px;padding:12px;font-size:.75rem;color:#f8d44c;margin-bottom:12px;display:none}
+.pay-manual.show{display:block}
+.pay-manual strong{color:#fff}
+body.light .pay-manual strong{color:#0a0e17}
+.sheet-actions{display:flex;gap:10px}
+.btn-ghost{flex:1;background:#0a0e17;border:1.5px solid var(--border);color:var(--text);padding:13px;border-radius:12px;font-weight:700;cursor:pointer}
+body.light .btn-ghost{background:#f5f7fa}
+.btn-gold{flex:1.6;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:13px;border-radius:12px;font-weight:800;cursor:pointer}
+
+.edit-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1100;padding:20px}
 .edit-modal.show{display:flex}
-.edit-card{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:26px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}
-.edit-card h3{font-size:1.3rem;font-weight:800;margin-bottom:18px}
-.upload-av{display:flex;flex-direction:column;align-items:center;margin-bottom:18px}
-.upload-preview{width:88px;height:88px;border-radius:50%;background:#1e2a3a;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--gold);overflow:hidden;margin-bottom:10px;border:3px solid var(--border)}
+.edit-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:24px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}
+.edit-card h3{font-size:1.2rem;font-weight:800;margin-bottom:16px}
+.upload-av{display:flex;flex-direction:column;align-items:center;margin-bottom:16px}
+.upload-preview{width:84px;height:84px;border-radius:50%;background:#1e2a3a;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--gold);overflow:hidden;margin-bottom:10px;border:3px solid var(--border)}
 .upload-preview img{width:100%;height:100%;object-fit:cover}
-.upload-btn{background:#1e2a3a;border:1px solid var(--border);color:#fff;padding:8px 16px;border-radius:30px;font-size:.78rem;cursor:pointer;font-weight:600}
-textarea,input[type=text]{width:100%;background:#0a0e17;border:1.5px solid var(--border);border-radius:14px;padding:13px 16px;color:#fff;font-size:.92rem;outline:none;resize:vertical;font-family:inherit}
-textarea:focus,input[type=text]:focus{border-color:var(--gold)}
+.upload-btn{background:#1e2a3a;border:1px solid var(--border);color:#fff;padding:8px 16px;border-radius:30px;font-size:.75rem;cursor:pointer;font-weight:600}
+body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
 .hidden{display:none!important}
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--card);border:1px solid var(--border);padding:13px 22px;border-radius:14px;font-size:.85rem;font-weight:600;z-index:9999;transition:.35s;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:90%;text-align:center}
+
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--card);border:1px solid var(--border);padding:12px 20px;border-radius:12px;font-size:.82rem;font-weight:600;z-index:9999;transition:.35s;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:90%;text-align:center;color:var(--text)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast.err{border-color:var(--red);color:var(--red)}
 .toast.ok{border-color:var(--green);color:var(--green)}
-.loader{display:inline-block;width:16px;height:16px;border:2px solid #0a0e17;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
+.loader{display:inline-block;width:15px;height:15px;border:2px solid #0a0e17;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ===== RESPONSIVE ===== */
-@media(min-width:768px){.hero h2{font-size:2rem}}
-@media(max-width:380px){
-  .coin-grid{gap:8px}
-  .coin{padding:12px 8px}
-  .coin-icon{width:48px;height:48px;font-size:22px}
-  .coin-name{font-size:.78rem}
-  .coin-sym{font-size:.6rem}
-  .coin-price{font-size:.72rem}
-  .buy-btn{font-size:.7rem;padding:8px 4px}
+@media(min-width:768px){
+  .op-grid{grid-template-columns:repeat(6,1fr)}
 }
 </style>
 </head>
 <body>
 
-<!-- SPLASH -->
 <div id="splash">
-  <div class="logo-splash" id="splashLogo"><i class="fas fa-coins"></i></div>
-  <div class="brand-splash" id="splashName">CoinTopup</div>
-  <div class="tag-splash" id="splashTag">Buy · Top Up · Trade</div>
+  <div class="logo-splash" id="splashLogo"><i class="fas fa-bolt"></i></div>
+  <div class="brand-splash" id="splashName">RechargePro</div>
+  <div class="tag-splash" id="splashTag">All SIM Recharge</div>
 </div>
 
-<!-- AUTH -->
 <div id="authScreen">
   <div class="auth-card">
-    <div class="auth-logo" id="authLogo"><i class="fas fa-coins"></i></div>
+    <div class="auth-logo" id="authLogo"><i class="fas fa-bolt"></i></div>
     <h2 id="authTitle">Welcome Back</h2>
     <p class="sub" id="authSub">Sign in to continue</p>
     <div class="tab-switch">
       <button id="tabLogin" class="active" onclick="switchAuth('login')">Login</button>
       <button id="tabSignup" onclick="switchAuth('signup')">Sign Up</button>
     </div>
-    <div class="field" id="nameField" style="display:none">
-      <label>Full Name</label>
-      <input type="text" id="inpName" placeholder="John Doe">
-    </div>
-    <div class="field">
-      <label>Email Address</label>
-      <input type="email" id="inpEmail" placeholder="you@example.com" autocomplete="email">
-    </div>
-    <div class="field">
-      <label>Password</label>
-      <input type="password" id="inpPass" placeholder="••••••••" autocomplete="current-password">
-    </div>
+    <div class="field" id="nameField" style="display:none"><label>Full Name</label><input type="text" id="inpName" placeholder="John Doe"></div>
+    <div class="field"><label>Email Address</label><input type="email" id="inpEmail" placeholder="you@example.com" autocomplete="email"></div>
+    <div class="field"><label>Password</label><input type="password" id="inpPass" placeholder="••••••••" autocomplete="current-password"></div>
     <button class="btn-main" id="authBtn" onclick="doAuth()">Login</button>
     <div class="auth-msg" id="authMsg"></div>
   </div>
 </div>
 
-<!-- APP -->
+<div id="welcomeDialog">
+  <div class="welcome-card">
+    <div class="welcome-av" id="welcomeAvatar"><i class="fas fa-user"></i></div>
+    <h2 id="welcomeName">Welcome!</h2>
+    <p>You're logged in. Start recharging any SIM instantly.</p>
+    <button class="btn-main" onclick="startApp()">Continue <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+
 <div id="app">
   <div class="topbar">
     <div class="topbar-logo">
-      <div class="mini" id="topLogo"><i class="fas fa-coins"></i></div>
-      <h1 id="topAppName">CoinTopup</h1>
+      <div class="mini" id="topLogo"><i class="fas fa-bolt"></i></div>
+      <h1 id="topAppName">RechargePro</h1>
     </div>
-    <div class="topbar-user" onclick="goPage('profile')">
-      <img id="topAvatar" src="https://ui-avatars.com/api/?name=U&background=f0b90b&color=0a0e17&bold=true" alt="avatar">
-      <span id="topName">User</span>
+    <div class="topbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn"><i class="fas fa-moon"></i></button>
+      <div class="topbar-user" onclick="goPage('profile')">
+        <img id="topAvatar" src="https://ui-avatars.com/api/?name=U&background=f0b90b&color=0a0e17&bold=true" alt="avatar">
+        <span id="topName">User</span>
+      </div>
     </div>
   </div>
 
-  <!-- HOME -->
   <div class="page active" id="page-home">
-    <div id="bannerWrap"></div>
-    <div class="stat-row">
-        </div>
-    <div class="sec-title"><i class="fas fa-fire"></i> Available Coins</div>
-    <div class="coin-grid" id="coinGrid"></div>
+    <div class="welcome-hero">
+      <h2>Hi, <span id="heroName">User</span> 👋</h2>
+      <p>Recharge any SIM — tap an operator to see offers</p>
+    </div>
+    <div class="sec-title"><span><i class="fas fa-tower-broadcast"></i> Select Operator</span></div>
+    <div class="op-grid" id="opGrid"></div>
   </div>
 
-  <!-- ORDERS -->
+  <div class="page" id="page-operator">
+    <div class="op-detail-head" id="opDetailHead">
+      <div class="op-logo" id="opDetailLogo"><i class="fas fa-signal"></i></div>
+      <div class="op-detail-info">
+        <h2 id="opDetailName">Operator</h2>
+        <p id="opDetailSub">Browse all offers, GB, and minutes</p>
+      </div>
+    </div>
+    <div class="offer-tabs" id="offerTabs">
+      <div class="offer-tab active" data-type="all" onclick="filterOffers('all')"><i class="fas fa-fire"></i> All</div>
+      <div class="offer-tab" data-type="offer" onclick="filterOffers('offer')"><i class="fas fa-gift"></i> Offers</div>
+      <div class="offer-tab" data-type="gb" onclick="filterOffers('gb')"><i class="fas fa-database"></i> GB</div>
+      <div class="offer-tab" data-type="minute" onclick="filterOffers('minute')"><i class="fas fa-phone"></i> Minutes</div>
+      <div class="offer-tab" data-type="bundle" onclick="filterOffers('bundle')"><i class="fas fa-box"></i> Bundles</div>
+    </div>
+    <div id="offersList"></div>
+  </div>
+
+  <div class="page" id="page-recharge">
+    <div class="welcome-hero">
+      <h2><i class="fas fa-mobile-screen"></i> <span id="recOpName">Recharge</span></h2>
+      <p>Enter mobile number and amount</p>
+    </div>
+    <div class="form-card">
+      <h3><i class="fas fa-phone"></i> Recharge Details</h3>
+      <div class="type-switch">
+        <button class="active" onclick="setType('prepaid', this)">Prepaid</button>
+        <button onclick="setType('postpaid', this)">Postpaid</button>
+      </div>
+      <div class="field">
+        <label>Mobile Number</label>
+        <input type="tel" id="inpPhone" placeholder="01XXXXXXXXX" maxlength="11" oninput="calcSummary()">
+      </div>
+      <div class="field">
+        <label>Amount (BDT)</label>
+        <input type="number" id="inpAmount" placeholder="Enter amount" min="10" max="5000" oninput="calcSummary()">
+        <div class="amount-grid">
+          <div class="amt-btn" data-amt="20" onclick="setAmount(20, this)">৳20</div>
+          <div class="amt-btn" data-amt="50" onclick="setAmount(50, this)">৳50</div>
+          <div class="amt-btn" data-amt="100" onclick="setAmount(100, this)">৳100</div>
+          <div class="amt-btn" data-amt="200" onclick="setAmount(200, this)">৳200</div>
+          <div class="amt-btn" data-amt="500" onclick="setAmount(500, this)">৳500</div>
+          <div class="amt-btn" data-amt="1000" onclick="setAmount(1000, this)">৳1000</div>
+        </div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-row"><span class="k">Operator</span><span class="v" id="sumOp">—</span></div>
+      <div class="summary-row"><span class="k">Number</span><span class="v" id="sumPhone">—</span></div>
+      <div class="summary-row"><span class="k">Type</span><span class="v" id="sumType">Prepaid</span></div>
+      <div class="summary-row total"><span class="k">Total</span><span class="v" id="sumTotal">৳0</span></div>
+    </div>
+    <button class="pay-btn" id="payBtn" onclick="openPayModal()" disabled><i class="fas fa-bolt"></i> Proceed to Pay</button>
+  </div>
+
   <div class="page" id="page-orders">
-    <div class="sec-title"><i class="fas fa-receipt"></i> My Orders</div>
+    <div class="sec-title"><span><i class="fas fa-receipt"></i> My Recharges</span></div>
     <div id="ordersWrap"></div>
   </div>
 
-  <!-- CHAT -->
-  <div class="page" id="page-chat">
-    <div class="sec-title"><i class="fas fa-headset"></i> Live Chat</div>
-    <div class="chat-box">
-      <div class="chat-head">
-        <div class="ci"><i class="fas fa-user-tie"></i></div>
-        <div><h4>Support Team</h4><p>Online now</p></div>
-      </div>
-      <div class="chat-body" id="chatBody">
-        <div class="msg them">Hello! 👋 Welcome to CoinTopup. How can we help you today?<span class="mt">Support</span></div>
-      </div>
-      <div class="chat-input">
-        <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendChat()">
-        <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- PROFILE -->
   <div class="page" id="page-profile">
     <div class="prof-head">
       <div class="prof-av" id="profAvatar"><i class="fas fa-user"></i></div>
       <h3 id="profName">User</h3>
       <div class="email" id="profEmail">user@example.com</div>
-      <div class="prof-bio" id="profBio">No bio yet.</div>
       <div class="prof-actions">
         <button class="btn-edit" onclick="openEdit()"><i class="fas fa-pen"></i> Edit</button>
         <button class="btn-logout" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i> Logout</button>
       </div>
     </div>
-    <div class="info-block">
-      <h4><i class="fas fa-id-card"></i> Account Info</h4>
-      <div class="info-row"><span class="k">User ID</span><span class="v" id="infoUid" style="font-size:.7rem">—</span></div>
-      <div class="info-row"><span class="k">Member Since</span><span class="v" id="infoSince">—</span></div>
-      <div class="info-row"><span class="k">Status</span><span class="v" style="color:var(--green)" id="infoStatus">Active</span></div>
+    <div class="summary-card">
+      <div class="summary-row"><span class="k">User ID</span><span class="v" id="infoUid" style="font-size:.7rem">—</span></div>
+      <div class="summary-row"><span class="k">Member Since</span><span class="v" id="infoSince">—</span></div>
+      <div class="summary-row"><span class="k">Status</span><span class="v" style="color:var(--green)" id="infoStatus">Active</span></div>
     </div>
-    <div class="sec-title"><i class="fas fa-clock-rotate-left"></i> Recent Orders</div>
-    <div id="profOrdersWrap"></div>
   </div>
 
-  <!-- NAV -->
   <div class="bnav">
     <button data-page="home" class="active" onclick="goPage('home')"><i class="fas fa-house"></i>Home</button>
+    <button data-page="recharge" onclick="goPage('recharge')"><i class="fas fa-bolt"></i>Recharge</button>
     <button data-page="orders" onclick="goPage('orders')"><i class="fas fa-receipt"></i>Orders</button>
-    <button data-page="chat" onclick="goPage('chat')"><i class="fas fa-comments"></i>Live Chat</button>
     <button data-page="profile" onclick="goPage('profile')"><i class="fas fa-user"></i>Profile</button>
   </div>
 </div>
 
-<!-- PAYMENT MODAL -->
 <div class="modal-overlay" id="payModal">
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Complete Payment</div>
-    <div class="sheet-sub" id="payCoinName">Buy Bitcoin</div>
+    <div class="sheet-sub" id="paySub">Recharge</div>
     <div class="pay-amount-box">
-      <div class="amt" id="payAmt">0.00</div>
-      <div class="lbl">Total Amount (BDT)</div>
+      <div class="amt" id="payAmt">৳0</div>
+      <div class="lbl">Total Amount</div>
     </div>
     <div class="pay-opt-grid" id="payOpts"></div>
     <div class="pay-manual" id="payManual"></div>
     <div class="sheet-actions">
       <button class="btn-ghost" onclick="closePay()">Cancel</button>
-      <button class="btn-gold" id="confirmPayBtn" onclick="confirmPayment()">Confirm Payment</button>
+      <button class="btn-gold" id="confirmPayBtn" onclick="confirmRecharge()">Confirm</button>
     </div>
   </div>
 </div>
 
-<!-- EDIT PROFILE MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div style="text-align:center;padding:20px 0">
+      <div style="width:70px;height:70px;border-radius:50%;background:rgba(22,199,132,.15);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px"><i class="fas fa-check"></i></div>
+      <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:8px">Recharge Submitted!</h3>
+      <p style="color:var(--muted);font-size:.82rem;margin-bottom:20px" id="successMsg">Your recharge is being processed.</p>
+      <button class="btn-gold" onclick="closeSuccess(); location.reload()" style="width:100%">Done</button>
+    </div>
+  </div>
+</div>
+
 <div class="edit-modal" id="editModal">
   <div class="edit-card">
     <h3>Edit Profile</h3>
@@ -344,11 +435,10 @@ textarea:focus,input[type=text]:focus{border-color:var(--gold)}
       <div class="upload-preview" id="uploadPreview"><i class="fas fa-user"></i></div>
       <input type="file" id="avInput" accept="image/*" class="hidden" onchange="handleAvatar(event)">
       <button class="upload-btn" onclick="document.getElementById('avInput').click()"><i class="fas fa-camera"></i> Change Photo</button>
-      <div style="font-size:.68rem;color:var(--muted);margin-top:6px">Max 400KB · JPG / PNG / WEBP</div>
+      <div style="font-size:.65rem;color:var(--muted);margin-top:6px">Max 400KB</div>
     </div>
     <div class="field"><label>Display Name</label><input type="text" id="edName"></div>
-    <div class="field"><label>Bio</label><textarea id="edBio" rows="3"></textarea></div>
-    <div class="sheet-actions" style="margin-top:18px">
+    <div class="sheet-actions" style="margin-top:16px">
       <button class="btn-ghost" onclick="closeEdit()">Cancel</button>
       <button class="btn-gold" id="saveProfBtn" onclick="saveProfile()">Save</button>
     </div>
@@ -362,9 +452,6 @@ textarea:focus,input[type=text]:focus{border-color:var(--gold)}
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <script>
-/* ============================================================
-   🔥 REPLACE WITH YOUR OWN FIREBASE CONFIG
-   ============================================================ */
 const firebaseConfig = {
   apiKey: "AIzaSyD8l_fmUmWkrmk_2y4lGb7cPcvJa5s0VvA",
   authDomain: "topup-5ab11.firebaseapp.com",
@@ -375,290 +462,305 @@ const firebaseConfig = {
   appId: "1:354652700772:web:542fb8149ad974372edf71",
   measurementId: "G-NZ4WW8YP3Z"
 };
-/* ============================================================ */
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.database();
-
 const $ = id => document.getElementById(id);
-const splash = $('splash'), authScreen = $('authScreen'), app = $('app');
 
-let me = null;
-let profile = {};
-let ordersArr = [];
-let coins = [];
-let paymentMethods = [];
-let banners = [];
-let authMode = 'login';
-let selectedCoin = null;
-let selectedMethod = null;
-let pendingAvatar = null;
-let unsubs = {};
+let me = null, profile = {}, operators = [], offers = [], ordersArr = [], paymentMethods = [], siteSettings = {};
+let selectedOp = null, selectedOpName = '', selectedType = 'prepaid', selectedAmount = 0, selectedMethod = null;
+let currentFilter = 'all', currentOperatorId = null;
+let pendingAvatar = null, authMode = 'login', unsubs = {};
 
-setTimeout(() => splash.classList.add('hide'), 1700);
+// Theme — admin controls default via settings.themeMode
+function applyTheme(mode) {
+  const saved = localStorage.getItem('theme') || mode || 'dark';
+  if (saved === 'light') document.body.classList.add('light');
+  else document.body.classList.remove('light');
+  updateThemeIcon();
+}
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const isLight = document.body.classList.contains('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  updateThemeIcon();
+}
+function updateThemeIcon() {
+  const isLight = document.body.classList.contains('light');
+  $('themeBtn').innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+}
+applyTheme();
 
-// ---------- AUTH UI ----------
+setTimeout(() => $('splash').classList.add('hide'), 1700);
+
+// AUTH
 function switchAuth(mode) {
   authMode = mode;
   $('tabLogin').classList.toggle('active', mode === 'login');
   $('tabSignup').classList.toggle('active', mode === 'signup');
   $('nameField').style.display = mode === 'signup' ? 'block' : 'none';
   $('authTitle').textContent = mode === 'signup' ? 'Create Account' : 'Welcome Back';
-  $('authSub').textContent = mode === 'signup' ? 'Join CoinTopup today' : 'Sign in to continue';
+  $('authSub').textContent = mode === 'signup' ? 'Join us today' : 'Sign in to continue';
   $('authBtn').textContent = mode === 'signup' ? 'Sign Up' : 'Login';
   $('authMsg').textContent = '';
-  $('authMsg').className = 'auth-msg';
 }
-function authMsg(text, ok = false) {
-  const el = $('authMsg');
-  el.textContent = text;
-  el.className = 'auth-msg' + (ok ? ' ok' : '');
-}
-async function doAuth() {
-  const email = $('inpEmail').value.trim();
-  const pass = $('inpPass').value;
-  const name = $('inpName').value.trim();
-  const btn = $('authBtn');
+function authMsg(t, ok = false) { $('authMsg').textContent = t; $('authMsg').className = 'auth-msg' + (ok ? ' ok' : ''); }
 
+async function doAuth() {
+  const email = $('inpEmail').value.trim(), pass = $('inpPass').value, name = $('inpName').value.trim();
+  const btn = $('authBtn');
   if (!email || !pass) return authMsg('Enter email and password');
   if (authMode === 'signup' && !name) return authMsg('Enter your name');
   if (pass.length < 6) return authMsg('Password must be 6+ characters');
-
-  btn.disabled = true;
-  btn.innerHTML = '<span class="loader"></span>Please wait...';
-  authMsg('');
-
+  btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Please wait...'; authMsg('');
   try {
     if (authMode === 'signup') {
       const cred = await auth.createUserWithEmailAndPassword(email, pass);
       await db.ref('users/' + cred.user.uid).set({
-        name: name,
-        email: email,
-        bio: 'Hello, I am using CoinTopup!',
-        avatar: '',
-        balance: 0,
-        blocked: false,
-        createdAt: firebase.database.ServerValue.TIMESTAMP,
-        role: 'user'
+        name: name, email: email, avatar: '', blocked: false,
+        createdAt: firebase.database.ServerValue.TIMESTAMP, role: 'user'
       });
     } else {
       const cred = await auth.signInWithEmailAndPassword(email, pass);
       const snap = await db.ref('users/' + cred.user.uid).get();
       if (snap.exists() && snap.val().blocked) {
         await auth.signOut();
-        throw new Error('This account has been blocked by admin.');
+        throw new Error('Account blocked by admin.');
       }
     }
   } catch (e) {
     let m = e.message;
-    if (e.code === 'auth/user-not-found') m = 'No account found with this email';
-    if (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential') m = 'Incorrect email or password';
+    if (e.code === 'auth/user-not-found') m = 'No account found';
+    if (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential') m = 'Wrong email or password';
     if (e.code === 'auth/email-already-in-use') m = 'Email already registered';
-    if (e.code === 'auth/invalid-email') m = 'Invalid email address';
-    if (e.code === 'auth/weak-password') m = 'Password too weak (6+ chars)';
+    if (e.code === 'auth/invalid-email') m = 'Invalid email';
+    if (e.code === 'auth/weak-password') m = 'Password too weak (6+)';
     authMsg(m);
-    btn.disabled = false;
-    btn.textContent = authMode === 'signup' ? 'Sign Up' : 'Login';
+    btn.disabled = false; btn.textContent = authMode === 'signup' ? 'Sign Up' : 'Login';
   }
 }
 
-// ---------- AUTH STATE ----------
 auth.onAuthStateChanged(async (user) => {
   if (user) {
     me = user;
     const snap = await db.ref('users/' + user.uid).get();
     if (snap.exists() && snap.val().blocked) {
-      await auth.signOut();
-      showToast('Your account has been blocked.', true);
-      return;
+      await auth.signOut(); showToast('Account blocked.', true); return;
     }
-    authScreen.classList.remove('show');
-    app.classList.add('show');
+    $('authScreen').classList.remove('show');
+    profile = snap.val() || {};
+    const name = profile.name || 'User';
+    const av = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f0b90b&color=0a0e17&bold=true`;
+    $('welcomeName').textContent = `Hi, ${name}! 👋`;
+    $('welcomeAvatar').innerHTML = `<img src="${av}" alt="av">`;
+    $('welcomeDialog').classList.add('show');
     startListeners(user.uid);
   } else {
-    me = null;
-    cleanupListeners();
-    app.classList.remove('show');
-    authScreen.classList.add('show');
+    me = null; cleanupListeners();
+    $('app').classList.remove('show');
+    $('authScreen').classList.add('show');
     switchAuth('login');
   }
 });
 
-function cleanupListeners() {
-  Object.values(unsubs).forEach(fn => fn && fn());
-  unsubs = {};
+function startApp() {
+  $('welcomeDialog').classList.remove('show');
+  $('app').classList.add('show');
+  goPage('home');
 }
+
+function cleanupListeners() { Object.values(unsubs).forEach(fn => fn && fn()); unsubs = {}; }
 
 function startListeners(uid) {
   unsubs.user = db.ref('users/' + uid).on('value', snap => {
     if (!snap.exists()) return;
     const d = snap.val();
-    if (d.blocked) { showToast('Account blocked by admin.', true); auth.signOut(); return; }
-    profile = d;
-    renderProfile();
+    if (d.blocked) { showToast('Account blocked.', true); auth.signOut(); return; }
+    profile = d; renderProfile();
   });
-  unsubs.coins = db.ref('coins').on('value', snap => {
+  unsubs.operators = db.ref('operators').on('value', snap => {
     const d = snap.val() || {};
-    coins = Object.entries(d).map(([id, v]) => ({ id, ...v }));
-    renderCoins();
+    operators = Object.entries(d).map(([id, v]) => ({ id, ...v })).filter(o => o.active !== false);
+    renderOperators();
+  });
+  unsubs.offers = db.ref('offers').on('value', snap => {
+    const d = snap.val() || {};
+    offers = Object.entries(d).map(([id, v]) => ({ id, ...v })).filter(o => o.active !== false);
+    renderOperators();
+    if (currentOperatorId) renderOffersList();
   });
   unsubs.orders = db.ref('orders').orderByChild('uid').equalTo(uid).on('value', snap => {
     const d = snap.val() || {};
     ordersArr = Object.entries(d).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    renderOrders();
-    renderProfile();
-  });
-  unsubs.chat = db.ref('chats/' + uid).on('value', snap => {
-    const d = snap.val() || {};
-    const msgs = Object.entries(d).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.time || 0) - (b.time || 0));
-    renderChat(msgs);
+    renderOrders(); renderProfile();
   });
   unsubs.payments = db.ref('paymentMethods').on('value', snap => {
     const d = snap.val() || {};
-    paymentMethods = Object.entries(d).map(([id, v]) => ({ id, ...v }))
-      .filter(p => p.active)
-      .sort((a, b) => (a.order || 0) - (b.order || 0));
-    if ($('payModal').classList.contains('show')) renderPaymentOptions();
-  });
-  unsubs.banners = db.ref('banners').on('value', snap => {
-    const d = snap.val() || {};
-    banners = Object.entries(d).map(([id, v]) => ({ id, ...v })).filter(b => b.active);
-    renderBanners();
+    paymentMethods = Object.entries(d).map(([id, v]) => ({ id, ...v })).filter(p => p.active).sort((a, b) => (a.order || 0) - (b.order || 0));
   });
   unsubs.settings = db.ref('settings').on('value', snap => {
-    applySettings(snap.val() || {});
+    siteSettings = snap.val() || {};
+    applySettings(siteSettings);
   });
 }
 
-// ---------- SETTINGS ----------
 function applySettings(s) {
   if (s.appName) {
     $('topAppName').textContent = s.appName;
     $('splashName').textContent = s.appName;
-    document.title = s.appName + ' — User';
+    document.title = s.appName;
   }
   if (s.splashMsg) $('splashTag').textContent = s.splashMsg;
   else if (s.appTitle) $('splashTag').textContent = s.appTitle;
-
-  const logoHtml = s.logo
-    ? `<img src="${s.logo}" alt="logo">`
-    : `<i class="fas fa-coins"></i>`;
+  const logoHtml = s.logo ? `<img src="${s.logo}" alt="logo">` : `<i class="fas fa-bolt"></i>`;
   $('splashLogo').innerHTML = logoHtml;
   $('authLogo').innerHTML = logoHtml;
   $('topLogo').innerHTML = logoHtml;
+
+  // Apply admin colors
+  if (s.primaryColor) {
+    document.documentElement.style.setProperty('--gold', s.primaryColor);
+    document.documentElement.style.setProperty('--gold2', s.primaryColor2 || s.primaryColor);
+  }
+
+  // Apply admin theme default (only if user hasn't overridden)
+  if (s.themeMode && !localStorage.getItem('theme')) {
+    applyTheme(s.themeMode);
+  }
 }
 
-// ---------- RENDER ----------
-function renderBanners() {
-  const wrap = $('bannerWrap');
-  if (!banners.length) {
-    const n = (profile && profile.name) || 'User';
-    wrap.innerHTML = `<div class="hero"><h2>Welcome, ${escapeHtml(n)} 👋</h2><p>Top up your favorite coins instantly & securely.</p></div>`;
+function renderOperators() {
+  const grid = $('opGrid');
+  if (!operators.length) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><i class="fas fa-tower-broadcast"></i>No operators yet. Admin will add soon.</div>';
     return;
   }
-  wrap.innerHTML = banners.map(b => {
-    let style = '';
-    if (b.image) style += `background-image:url('${b.image}');`;
-    else if (b.bg) style += `background:${b.bg};`;
-    return `<div class="hero" style="${style}">
-      <h2>${escapeHtml(b.title || '')}</h2>
-      <p>${escapeHtml(b.subtitle || '')}</p>
-      ${b.link ? `<a href="${escapeHtml(b.link)}" target="_blank">Learn More →</a>` : ''}
+  grid.innerHTML = operators.map(o => {
+    const opOffers = offers.filter(x => x.operatorId === o.id);
+    const logo = o.image ? `<img src="${o.image}" alt="${escapeHtml(o.name)}">` : `<i class="fas fa-signal"></i>`;
+    return `<div class="op-card" onclick="openOperator('${o.id}')">
+      <div class="op-logo">${logo}</div>
+      <div class="op-name">${escapeHtml(o.name)}</div>
+      <div class="op-count">${opOffers.length} offers</div>
     </div>`;
   }).join('');
 }
 
-function renderCoins() {
-  const grid = $('coinGrid');
-  if (!coins.length) {
-    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><i class="fas fa-coins"></i>No coins added yet. Admin will add soon.</div>';
+function openOperator(opId) {
+  const op = operators.find(x => x.id === opId);
+  if (!op) return;
+  currentOperatorId = opId;
+  selectedOp = opId; selectedOpName = op.name;
+  currentFilter = 'all';
+  $('opDetailName').textContent = op.name;
+  const logo = op.image ? `<img src="${op.image}" alt="${escapeHtml(op.name)}">` : `<i class="fas fa-signal"></i>`;
+  $('opDetailLogo').innerHTML = logo;
+  document.querySelectorAll('.offer-tab').forEach(t => t.classList.toggle('active', t.dataset.type === 'all'));
+  renderOffersList();
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  $('page-operator').classList.add('active');
+  document.querySelectorAll('.bnav button').forEach(b => b.classList.remove('active'));
+  window.scrollTo(0, 0);
+}
+
+function filterOffers(type) {
+  currentFilter = type;
+  document.querySelectorAll('.offer-tab').forEach(t => t.classList.toggle('active', t.dataset.type === type));
+  renderOffersList();
+}
+
+function renderOffersList() {
+  const list = $('offersList');
+  if (!currentOperatorId) return;
+  let filtered = offers.filter(o => o.operatorId === currentOperatorId);
+  if (currentFilter !== 'all') filtered = filtered.filter(o => o.type === currentFilter);
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty"><i class="fas fa-gift"></i>No ${currentFilter === 'all' ? '' : currentFilter.toUpperCase() + ' '}offers available for this operator</div>`;
     return;
   }
-  coins.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-  grid.innerHTML = coins.map(c => {
-    const img = c.image
-      ? `<img src="${c.image}" alt="${escapeHtml(c.name)}">`
-      : `<i class="fab ${c.icon || 'fa-bitcoin'}"></i>`;
-    return `<div class="coin">
-      ${c.featured ? '<span style="position:absolute;top:8px;right:8px;font-size:14px;z-index:1">⭐</span>' : ''}
-      <div class="coin-icon">${img}</div>
-      <div class="coin-name">${escapeHtml(c.name)}</div>
-      <div class="coin-sym">${escapeHtml(c.symbol || c.id.toUpperCase())}</div>
-      <div class="coin-price">${c.price} BDT</div>
-      <button class="buy-btn" onclick="openPay('${c.id}')"><i class="fas fa-cart-shopping"></i> Buy</button>
+
+  const op = operators.find(x => x.id === currentOperatorId);
+  list.innerHTML = filtered.map(o => {
+    const typeLabel = o.type === 'gb' ? 'Internet' : o.type === 'minute' ? 'Minutes' : o.type === 'bundle' ? 'Bundle' : 'Offer';
+    return `<div class="offer-card">
+      <div class="offer-head">
+        <div class="offer-title">${escapeHtml(o.title)}</div>
+        <div class="offer-badge">${typeLabel}</div>
+      </div>
+      ${o.description ? `<div class="offer-desc">${escapeHtml(o.description)}</div>` : ''}
+      <div class="offer-meta">
+        ${o.validity ? `<span><i class="fas fa-clock"></i> ${escapeHtml(o.validity)}</span>` : ''}
+        ${o.data ? `<span><i class="fas fa-database"></i> ${escapeHtml(o.data)}</span>` : ''}
+        ${o.minutes ? `<span><i class="fas fa-phone"></i> ${escapeHtml(o.minutes)}</span>` : ''}
+      </div>
+      <div class="offer-footer">
+        <div class="offer-price">৳${o.price || 0}</div>
+        <button class="buy-now-btn" onclick="quickBuy('${o.id}','${escapeHtml(op.name)}','${o.price}', '${escapeHtml(o.title)}')">
+          <i class="fas fa-bolt"></i> Buy Now
+        </button>
+      </div>
     </div>`;
   }).join('');
 }
 
-function renderProfile() {
-  if (!profile || !me) return;
-  const name = profile.name || 'User';
-  const avatar = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f0b90b&color=0a0e17&bold=true`;
-  $('topName').textContent = name;
-  $('topAvatar').src = avatar;
-  $('profName').textContent = name;
-  $('profEmail').textContent = profile.email || '';
-  $('profBio').textContent = profile.bio || 'No bio yet.';
-  $('profAvatar').innerHTML = `<img src="${avatar}" alt="av">`;
-  $('statBalance').textContent = (profile.balance || 0).toFixed(2);
-  $('statOrders').textContent = ordersArr.length;
-  $('infoUid').textContent = me.uid.substring(0, 12) + '...';
-  $('infoSince').textContent = profile.createdAt ? new Date(profile.createdAt).toLocaleDateString() : '—';
-  $('infoStatus').textContent = profile.blocked ? 'Blocked' : 'Active';
-  $('infoStatus').style.color = profile.blocked ? 'var(--red)' : 'var(--green)';
-  renderBanners();
+function quickBuy(offerId, opName, price, title) {
+  selectedOp = currentOperatorId; selectedOpName = opName;
+  $('recOpName').textContent = opName;
+  $('inpAmount').value = price;
+  goPage('recharge');
+  calcSummary();
+  showToast(`Selected: ${title} · ৳${price}`);
 }
 
 function renderOrders() {
-  const html = ordersArr.length
-    ? ordersArr.map(o => orderCard(o)).join('')
-    : '<div class="empty"><i class="fas fa-receipt"></i>No orders yet.<br>Buy a coin to get started!</div>';
+  const recharges = ordersArr.filter(o => o.type === 'recharge' || !o.type);
+  const html = recharges.length
+    ? recharges.map(o => orderCard(o)).join('')
+    : '<div class="empty"><i class="fas fa-receipt"></i>No recharges yet.<br>Recharge a SIM to get started!</div>';
   $('ordersWrap').innerHTML = html;
-  $('profOrdersWrap').innerHTML = ordersArr.slice(0, 5).map(o => orderCard(o)).join('') || '<div class="empty" style="padding:30px"><i class="fas fa-receipt"></i>No orders yet</div>';
 }
 
 function orderCard(o) {
   const cls = o.status === 'completed' ? 'completed' : o.status === 'failed' ? 'failed' : 'pending';
-  const coin = coins.find(c => c.id === o.coinId);
-  const icon = coin && coin.image
-    ? `<img src="${coin.image}" alt="c">`
-    : `<i class="fas fa-coins"></i>`;
+  const op = operators.find(x => x.id === o.operatorCode || x.name === o.operator);
+  const icon = op && op.image ? `<img src="${op.image}" alt="op">` : `<i class="fas fa-bolt"></i>`;
   return `<div class="order-card">
-    <div class="oc-left">
-      <div class="oc-icon">${icon}</div>
+    <div class="order-left">
+      <div class="order-icon">${icon}</div>
       <div>
-        <div class="oc-title">${escapeHtml(o.coinName || 'Coin')} · ${o.amount} ${escapeHtml(o.symbol || '')}</div>
-        <div class="oc-meta">${escapeHtml(o.method || 'manual')} · ${new Date(o.createdAt || Date.now()).toLocaleString()}</div>
+        <div class="order-title">${escapeHtml(o.operator || 'Recharge')} · ${escapeHtml(o.phone || '')}</div>
+        <div class="order-meta">${escapeHtml(o.rechargeType || 'prepaid')} · ${new Date(o.createdAt || Date.now()).toLocaleString()}</div>
       </div>
     </div>
-    <div class="oc-right">
-      <div class="oc-amt">৳${o.price || 0}</div>
+    <div class="order-right">
+      <div class="order-amt">৳${o.amount || 0}</div>
       <span class="badge ${cls}">${o.status || 'pending'}</span>
     </div>
   </div>`;
 }
 
-function renderChat(msgs) {
-  const body = $('chatBody');
-  if (!msgs.length) {
-    body.innerHTML = '<div class="msg them">Hello! 👋 Welcome to CoinTopup. How can we help you today?<span class="mt">Support</span></div>';
-    return;
-  }
-  body.innerHTML = msgs.map(m => `
-    <div class="msg ${m.from === 'admin' ? 'them' : 'me'}">
-      ${escapeHtml(m.text)}
-      <span class="mt">${m.from === 'admin' ? 'Support' : 'You'} · ${new Date(m.time || 0).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span>
-    </div>
-  `).join('');
-  body.scrollTop = body.scrollHeight;
+function renderProfile() {
+  if (!profile || !me) return;
+  const name = profile.name || 'User';
+  const av = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f0b90b&color=0a0e17&bold=true`;
+  $('topName').textContent = name;
+  $('topAvatar').src = av;
+  $('heroName').textContent = name;
+  $('profName').textContent = name;
+  $('profEmail').textContent = profile.email || '';
+  $('profAvatar').innerHTML = `<img src="${av}" alt="av">`;
+  const recharges = ordersArr.filter(o => o.type === 'recharge' || !o.type);
+  $('statRecharges').textContent = recharges.length;
+  const total = recharges.filter(o => o.status === 'completed').reduce((s, o) => s + (Number(o.amount) || 0), 0);
+  $('statSpent').textContent = '৳' + total;
+  $('infoUid').textContent = me.uid.substring(0, 12) + '...';
+  $('infoSince').textContent = profile.createdAt ? new Date(profile.createdAt).toLocaleDateString() : '—';
+  $('infoStatus').textContent = profile.blocked ? 'Blocked' : 'Active';
+  $('infoStatus').style.color = profile.blocked ? 'var(--red)' : 'var(--green)';
 }
 
-function escapeHtml(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-// ---------- NAV ----------
 function goPage(p) {
   document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
   $('page-' + p).classList.add('active');
@@ -666,34 +768,56 @@ function goPage(p) {
   window.scrollTo(0, 0);
 }
 
-// ---------- PAYMENT ----------
-function openPay(coinId) {
-  const coin = coins.find(c => c.id === coinId);
-  if (!coin) return;
-  if (!paymentMethods.length) return showToast('No payment methods available. Contact admin.', true);
-  selectedCoin = coin;
-  selectedMethod = null;
-  $('payCoinName').textContent = `Buy ${coin.name} (${coin.symbol || coin.id.toUpperCase()})`;
-  $('payAmt').textContent = coin.price;
-  $('payManual').classList.remove('show');
-  $('payManual').innerHTML = '';
-  renderPaymentOptions();
+function setType(t, btn) {
+  selectedType = t;
+  document.querySelectorAll('.type-switch button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  calcSummary();
+}
+function setAmount(v, btn) {
+  $('inpAmount').value = v;
+  document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  calcSummary();
+}
+function calcSummary() {
+  const phone = $('inpPhone').value.trim();
+  const amount = parseFloat($('inpAmount').value) || 0;
+  selectedAmount = amount;
+  $('sumOp').textContent = selectedOpName || '—';
+  $('sumPhone').textContent = phone || '—';
+  $('sumType').textContent = selectedType === 'prepaid' ? 'Prepaid' : 'Postpaid';
+  $('sumTotal').textContent = '৳' + amount;
+  const valid = selectedOp && /^01[3-9]\d{8}$/.test(phone) && amount >= 10;
+  $('payBtn').disabled = !valid;
+  $('payBtn').style.opacity = valid ? '1' : '0.5';
+}
+
+function openPayModal() {
+  if (!selectedOp) return showToast('Select operator first', true);
+  if (!/^01[3-9]\d{8}$/.test($('inpPhone').value.trim())) return showToast('Enter valid 11-digit number', true);
+  if (selectedAmount < 10) return showToast('Minimum ৳10', true);
+  if (!paymentMethods.length) return showToast('No payment methods available', true);
+  $('paySub').textContent = `${selectedOpName} · ${$('inpPhone').value.trim()} · ৳${selectedAmount}`;
+  $('payAmt').textContent = '৳' + selectedAmount;
+  renderPayOptions();
   $('payModal').classList.add('show');
 }
 function closePay() {
   $('payModal').classList.remove('show');
-  selectedCoin = null;
+  $('payManual').classList.remove('show');
   selectedMethod = null;
 }
-function renderPaymentOptions() {
-  const grid = $('payOpts');
-  grid.innerHTML = paymentMethods.map(p => `
-    <div class="pay-opt" data-method="${p.id}" onclick="selectPayOpt('${p.id}')">
-      <i class="fas ${p.icon || 'fa-mobile-screen-button'} pi"></i>
+function renderPayOptions() {
+  $('payOpts').innerHTML = paymentMethods.map(p => {
+    const icon = p.image
+      ? `<img src="${p.image}" class="pi" alt="${escapeHtml(p.name)}" style="width:26px;height:26px;object-fit:contain;border-radius:6px">`
+      : `<i class="fas ${p.icon || 'fa-mobile-screen-button'} pi"></i>`;
+    return `<div class="pay-opt" data-method="${p.id}" onclick="selectPayOpt('${p.id}')">
+      ${icon}
       <span class="pn">${escapeHtml(p.name)}</span>
-      <span class="pt">${p.type === 'manual' ? 'Manual' : p.type === 'api' ? 'Auto API' : 'Card'}</span>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 function selectPayOpt(id) {
   document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
@@ -706,41 +830,33 @@ function selectPayOpt(id) {
   if (p.type === 'manual') {
     manual.innerHTML = `<i class="fas fa-info-circle"></i> ${escapeHtml(p.message || 'Send money and enter TrxID')}
       ${p.number ? `<br><strong>${escapeHtml(p.number)}</strong>` : ''}
-      <br><input type="text" id="trxInput" placeholder="Enter Transaction ID" style="margin-top:10px;width:100%;background:#0a0e17;border:1px solid #2f4055;border-radius:10px;padding:10px;color:#fff">`;
-    manual.classList.add('show');
-  } else if (p.type === 'api') {
-    manual.innerHTML = `<i class="fas fa-bolt"></i> ${escapeHtml(p.message || 'Auto payment gateway')}`;
-    manual.classList.add('show');
-  } else if (p.type === 'card') {
-    manual.innerHTML = `<i class="fab fa-cc-visa"></i> ${escapeHtml(p.message || 'Secure card checkout')}`;
+      <br><input type="text" id="trxInput" placeholder="Enter TrxID" style="margin-top:10px;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)">`;
     manual.classList.add('show');
   } else {
-    manual.classList.remove('show');
+    manual.innerHTML = `<i class="fas fa-bolt"></i> ${escapeHtml(p.message || 'Auto payment via API')}`;
+    manual.classList.add('show');
   }
 }
-async function confirmPayment() {
-  if (!selectedCoin) return;
-  if (!selectedMethod) return showToast('Select a payment method', true);
+async function confirmRecharge() {
+  if (!selectedMethod) return showToast('Select payment method', true);
   const p = paymentMethods.find(x => x.id === selectedMethod);
   if (!p) return showToast('Invalid method', true);
-
   const btn = $('confirmPayBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="loader"></span>Processing...';
-
+  btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Processing...';
   try {
     let trxId = '';
     if (p.type === 'manual') {
       trxId = ($('trxInput')?.value || '').trim();
-      if (!trxId) throw new Error('Enter Transaction ID');
+      if (!trxId) throw new Error('Enter TrxID');
     }
     const orderData = {
       uid: me.uid,
-      coinId: selectedCoin.id,
-      coinName: selectedCoin.name,
-      symbol: selectedCoin.symbol || selectedCoin.id.toUpperCase(),
-      amount: 1,
-      price: selectedCoin.price,
+      type: 'recharge',
+      operator: selectedOpName,
+      operatorCode: selectedOp,
+      phone: $('inpPhone').value.trim(),
+      rechargeType: selectedType,
+      amount: selectedAmount,
       method: p.name,
       methodId: p.id,
       methodType: p.type,
@@ -749,87 +865,52 @@ async function confirmPayment() {
       createdAt: firebase.database.ServerValue.TIMESTAMP
     };
     await db.ref('orders').push(orderData);
-    if (orderData.status === 'completed') {
-      await db.ref('users/' + me.uid + '/balance').transaction(b => (b || 0) + Number(selectedCoin.price));
-    }
     closePay();
-    showToast(orderData.status === 'completed' ? 'Payment successful! 🎉' : 'Order placed! Awaiting admin verification.');
+    $('successMsg').textContent = `৳${selectedAmount} recharge to ${orderData.phone} (${selectedOpName}) is ${p.type === 'manual' ? 'pending approval' : 'completed'}.`;
+    $('successModal').classList.add('show');
   } catch (e) {
-    showToast(e.message || 'Payment failed', true);
+    showToast(e.message || 'Recharge failed', true);
   } finally {
-    btn.disabled = false;
-    btn.textContent = 'Confirm Payment';
+    btn.disabled = false; btn.textContent = 'Confirm';
   }
 }
+function closeSuccess() { $('successModal').classList.remove('show'); }
 
-// ---------- EDIT PROFILE ----------
 function openEdit() {
   $('edName').value = profile.name || '';
-  $('edBio').value = profile.bio || '';
   pendingAvatar = null;
   const av = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name || 'User')}&background=f0b90b&color=0a0e17&bold=true`;
   $('uploadPreview').innerHTML = `<img src="${av}" alt="av">`;
   $('editModal').classList.add('show');
 }
-function closeEdit() {
-  $('editModal').classList.remove('show');
-  pendingAvatar = null;
-}
+function closeEdit() { $('editModal').classList.remove('show'); pendingAvatar = null; }
 function handleAvatar(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  if (!file.type.startsWith('image/')) return showToast('Select an image file', true);
-  if (file.size > 400 * 1024) return showToast('Max 400KB. Your file: ' + (file.size/1024).toFixed(0) + 'KB', true);
+  const file = e.target.files[0]; if (!file) return;
+  if (!file.type.startsWith('image/')) return showToast('Select an image', true);
+  if (file.size > 400 * 1024) return showToast('Max 400KB', true);
   const reader = new FileReader();
   reader.onload = ev => {
     pendingAvatar = ev.target.result;
     $('uploadPreview').innerHTML = `<img src="${pendingAvatar}" alt="preview">`;
-    showToast('Image ready · Click Save');
+    showToast('Image ready');
   };
   reader.readAsDataURL(file);
 }
 async function saveProfile() {
   const btn = $('saveProfBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="loader"></span>Saving...';
+  btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Saving...';
   try {
-    const updates = {
-      name: $('edName').value.trim() || profile.name,
-      bio: $('edBio').value.trim() || ''
-    };
+    const updates = { name: $('edName').value.trim() || profile.name };
     if (pendingAvatar) updates.avatar = pendingAvatar;
     await db.ref('users/' + me.uid).update(updates);
-    pendingAvatar = null;
-    closeEdit();
-    showToast('Profile updated ✓');
-  } catch (e) {
-    showToast('Save failed: ' + e.message, true);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Save';
-  }
+    pendingAvatar = null; closeEdit(); showToast('Profile updated ✓');
+  } catch (e) { showToast('Failed: ' + e.message, true); }
+  finally { btn.disabled = false; btn.textContent = 'Save'; }
 }
 
-// ---------- CHAT ----------
-async function sendChat() {
-  const inp = $('chatInput');
-  const text = inp.value.trim();
-  if (!text) return;
-  inp.value = '';
-  await db.ref('chats/' + me.uid).push({
-    from: 'user',
-    text: text,
-    time: firebase.database.ServerValue.TIMESTAMP
-  });
-}
+async function doLogout() { await auth.signOut(); location.reload(); }
 
-// ---------- LOGOUT ----------
-async function doLogout() {
-  await auth.signOut();
-  location.reload();
-}
-
-// ---------- TOAST ----------
+function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 let toastTimer;
 function showToast(msg, err = false) {
   const t = $('toast');
@@ -841,16 +922,24 @@ function showToast(msg, err = false) {
 
 window.switchAuth = switchAuth;
 window.doAuth = doAuth;
+window.startApp = startApp;
+window.toggleTheme = toggleTheme;
 window.goPage = goPage;
-window.openPay = openPay;
+window.openOperator = openOperator;
+window.filterOffers = filterOffers;
+window.quickBuy = quickBuy;
+window.setType = setType;
+window.setAmount = setAmount;
+window.calcSummary = calcSummary;
+window.openPayModal = openPayModal;
 window.closePay = closePay;
 window.selectPayOpt = selectPayOpt;
-window.confirmPayment = confirmPayment;
+window.confirmRecharge = confirmRecharge;
+window.closeSuccess = closeSuccess;
 window.openEdit = openEdit;
 window.closeEdit = closeEdit;
 window.handleAvatar = handleAvatar;
 window.saveProfile = saveProfile;
-window.sendChat = sendChat;
 window.doLogout = doLogout;
 </script>
 </body>

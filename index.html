@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinTopup — User</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#0a0e17;color:#e8edf5;min-height:100vh;overflow-x:hidden}
+:root{--gold:#f0b90b;--gold2:#f8d44c;--card:#121a26;--border:#1f2c3d;--muted:#7d8fa8;--green:#16c784;--red:#ea3943}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#1a2438,#0a0e17);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .7s,visibility .7s}
+#splash.hide{opacity:0;visibility:hidden}
+.logo-splash{width:130px;height:130px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(240,185,11,.45);margin-bottom:28px;animation:float 2s infinite alternate;overflow:hidden}
+.logo-splash img{width:100%;height:100%;object-fit:cover}
+.logo-splash i{font-size:70px;color:#0a0e17}
+.brand-splash{font-size:2.8rem;font-weight:900;letter-spacing:-.03em;background:linear-gradient(90deg,#fff,var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tag-splash{margin-top:10px;color:var(--muted);font-size:.9rem;letter-spacing:2px;text-transform:uppercase}
+@keyframes float{to{transform:translateY(-14px)}}
+
+/* AUTH */
+#authScreen{position:fixed;inset:0;background:linear-gradient(160deg,#0a0e17,#131c2b);display:none;align-items:center;justify-content:center;padding:20px;z-index:500;overflow-y:auto}
+#authScreen.show{display:flex}
+.auth-card{background:var(--card);border:1px solid var(--border);border-radius:32px;padding:32px 24px;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.auth-logo{width:64px;height:64px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;overflow:hidden}
+.auth-logo img{width:100%;height:100%;object-fit:cover}
+.auth-logo i{font-size:32px;color:#0a0e17}
+.auth-card h2{text-align:center;font-size:1.6rem;font-weight:800;margin-bottom:6px}
+.auth-card p.sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:26px}
+.tab-switch{display:flex;background:#0a0e17;border-radius:16px;padding:5px;margin-bottom:24px}
+.tab-switch button{flex:1;background:transparent;border:none;color:var(--muted);padding:11px;border-radius:12px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem}
+.tab-switch button.active{background:var(--gold);color:#0a0e17}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:7px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.field input{width:100%;background:#0a0e17;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;color:#fff;font-size:.95rem;outline:none;transition:.2s}
+.field input:focus{border-color:var(--gold)}
+.btn-main{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border:none;padding:15px;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:8px;transition:.2s}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(240,185,11,.35)}
+.btn-main:disabled{opacity:.6;cursor:not-allowed}
+.auth-msg{text-align:center;font-size:.85rem;margin-top:14px;min-height:20px;color:var(--red)}
+.auth-msg.ok{color:var(--green)}
+
+/* APP */
+#app{display:none;flex-direction:column;min-height:100vh;padding-bottom:90px;max-width:1100px;margin:0 auto;width:100%}
+#app.show{display:flex}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;position:sticky;top:0;background:rgba(10,14,23,.92);backdrop-filter:blur(16px);z-index:50;border-bottom:1px solid var(--border)}
+.topbar-logo{display:flex;align-items:center;gap:11px}
+.topbar-logo .mini{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.topbar-logo .mini img{width:100%;height:100%;object-fit:cover}
+.topbar-logo .mini i{font-size:22px;color:#0a0e17}
+.topbar-logo h1{font-size:1.35rem;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.topbar-user{display:flex;align-items:center;gap:10px;background:var(--card);padding:5px 14px 5px 5px;border-radius:40px;border:1px solid var(--border);cursor:pointer}
+.topbar-user img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#1e2a3a}
+.topbar-user span{font-size:.85rem;font-weight:600;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.page{display:none;padding:20px;animation:fade .35s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* BANNER */
+.hero{background:linear-gradient(135deg,#1a2740,#0f1724);border:1px solid var(--border);border-radius:26px;padding:26px;position:relative;overflow:hidden;margin-bottom:16px;background-size:cover;background-position:center}
+.hero::after{content:'\f51e';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:-10px;bottom:-20px;font-size:110px;color:rgba(240,185,11,.07);pointer-events:none}
+.hero h2{font-size:1.7rem;font-weight:800;margin-bottom:6px;position:relative;z-index:1}
+.hero p{color:var(--muted);font-size:.92rem;position:relative;z-index:1}
+.hero a{display:inline-block;margin-top:10px;background:var(--gold);color:#0a0e17;padding:8px 18px;border-radius:20px;font-weight:700;text-decoration:none;font-size:.8rem;position:relative;z-index:1}
+
+/* STATS */
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px}
+.stat i{font-size:22px;color:var(--gold);margin-bottom:10px}
+.stat .val{font-size:1.5rem;font-weight:800}
+.stat .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+.sec-title{font-size:1.15rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sec-title i{color:var(--gold)}
+
+/* ===== COIN GRID — 3 per row, images centered ===== */
+.coin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.coin{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:14px 10px;transition:.2s;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
+.coin:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 30px rgba(240,185,11,.12)}
+.coin-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#1e2a3a,#131c2b);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold);margin:0 auto 10px;overflow:hidden;flex-shrink:0}
+.coin-icon img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.coin-name{font-weight:700;font-size:.85rem;line-height:1.2;margin-bottom:2px}
+.coin-sym{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.coin-price{font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:10px}
+.buy-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:9px 6px;border-radius:12px;font-weight:800;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.2s;margin-top:auto}
+.buy-btn:hover{transform:scale(1.03)}
+
+/* ===== PAYMENT MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:1000;padding:0}
+.modal-overlay.show{display:flex}
+.modal-sheet{background:var(--card);border:1px solid var(--border);border-radius:28px 28px 0 0;width:100%;max-width:520px;padding:26px 22px 30px;max-height:92vh;overflow-y:auto;animation:slideUp .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet-handle{width:44px;height:5px;background:#2a3a4e;border-radius:10px;margin:0 auto 20px}
+.sheet-title{font-size:1.3rem;font-weight:800;margin-bottom:4px}
+.sheet-sub{color:var(--muted);font-size:.85rem;margin-bottom:20px}
+.pay-amount-box{background:#0a0e17;border-radius:18px;padding:16px;text-align:center;margin-bottom:20px;border:1px solid var(--border)}
+.pay-amount-box .amt{font-size:1.6rem;font-weight:800;color:var(--gold)}
+.pay-amount-box .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.pay-opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.pay-opt{background:#0a0e17;border:2px solid var(--border);border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:.2s;text-align:center}
+.pay-opt:hover{border-color:var(--gold)}
+.pay-opt.selected{border-color:var(--gold);background:rgba(240,185,11,.08)}
+.pay-opt .pi{font-size:24px;color:var(--gold)}
+.pay-opt .pn{font-size:.78rem;font-weight:600}
+.pay-opt .pt{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.pay-manual{background:rgba(240,185,11,.06);border:1px dashed rgba(240,185,11,.4);border-radius:14px;padding:12px 14px;font-size:.78rem;color:#f8d44c;margin-bottom:14px;display:none}
+.pay-manual.show{display:block}
+.pay-manual strong{color:#fff}
+.sheet-actions{display:flex;gap:10px;margin-top:6px}
+.btn-ghost{flex:1;background:#0a0e17;border:1.5px solid var(--border);color:#fff;padding:14px;border-radius:14px;font-weight:700;cursor:pointer}
+.btn-gold{flex:1.6;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:14px;border-radius:14px;font-weight:800;cursor:pointer}
+
+/* ===== ORDERS ===== */
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.order-card .oc-left{display:flex;align-items:center;gap:14px}
+.oc-icon{width:46px;height:46px;border-radius:14px;background:#1e2a3a;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;overflow:hidden;flex-shrink:0}
+.oc-icon img{width:100%;height:100%;object-fit:cover}
+.oc-title{font-weight:700;font-size:.92rem}
+.oc-meta{font-size:.72rem;color:var(--muted);margin-top:2px}
+.oc-right{text-align:right}
+.oc-amt{font-weight:800;color:var(--gold);font-size:.92rem}
+.badge{display:inline-block;font-size:.62rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;margin-top:5px}
+.badge.completed{background:rgba(22,199,132,.15);color:var(--green)}
+.badge.pending{background:rgba(240,185,11,.15);color:var(--gold)}
+.badge.failed{background:rgba(234,57,67,.15);color:var(--red)}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty i{font-size:46px;color:#2a3a4e;margin-bottom:14px;display:block}
+
+/* ===== CHAT ===== */
+.chat-box{background:var(--card);border:1px solid var(--border);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 230px);min-height:400px}
+.chat-head{background:linear-gradient(135deg,#1a2740,#0f1724);padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.chat-head .ci{width:42px;height:42px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#0a0e17;font-size:18px}
+.chat-head h4{font-size:.95rem;font-weight:700}
+.chat-head p{font-size:.72rem;color:var(--green);display:flex;align-items:center;gap:5px}
+.chat-head p::before{content:'';width:7px;height:7px;background:var(--green);border-radius:50%}
+.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;padding:11px 15px;border-radius:18px;font-size:.88rem;line-height:1.4;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border-bottom-right-radius:5px}
+.msg.them{align-self:flex-start;background:#1a2433;border-bottom-left-radius:5px}
+.msg .mt{font-size:.62rem;opacity:.65;margin-top:4px;display:block}
+.chat-input{display:flex;gap:8px;padding:14px;border-top:1px solid var(--border);background:var(--card)}
+.chat-input input{flex:1;background:#0a0e17;border:1.5px solid var(--border);border-radius:24px;padding:12px 18px;color:#fff;outline:none;font-size:.9rem}
+.chat-input input:focus{border-color:var(--gold)}
+.chat-input button{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;font-size:18px;cursor:pointer;flex-shrink:0}
+
+/* ===== PROFILE ===== */
+.prof-head{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:24px;text-align:center;margin-bottom:18px}
+.prof-av{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:42px;color:#0a0e17;overflow:hidden;border:4px solid #0a0e17;box-shadow:0 0 0 3px var(--gold)}
+.prof-av img{width:100%;height:100%;object-fit:cover}
+.prof-head h3{font-size:1.3rem;font-weight:800}
+.prof-head .email{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.prof-bio{background:#0a0e17;border-radius:14px;padding:12px 16px;font-size:.85rem;color:#b8c5d6;margin-top:10px;text-align:left}
+.prof-actions{display:flex;gap:10px;margin-top:16px}
+.prof-actions button{flex:1;padding:12px;border-radius:14px;font-weight:700;font-size:.85rem;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-edit{background:#1e2a3a;color:#fff;border:1px solid var(--border)!important}
+.btn-logout{background:rgba(234,57,67,.12);color:var(--red);border:1px solid rgba(234,57,67,.3)!important}
+.info-block{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:14px}
+.info-block h4{font-size:.9rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.info-block h4 i{color:var(--gold)}
+.info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.info-row:last-child{border:none}
+.info-row .k{color:var(--muted)}
+.info-row .v{font-weight:600}
+
+/* ===== BOTTOM NAV ===== */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(13,19,29,.97);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 8px 16px;z-index:100}
+.bnav button{background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.65rem;font-weight:600;cursor:pointer;padding:4px 12px;transition:.2s;font-family:inherit}
+.bnav button i{font-size:20px}
+.bnav button.active{color:var(--gold)}
+.bnav button.active i{transform:translateY(-2px)}
+
+/* ===== EDIT MODAL ===== */
+.edit-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1100;padding:20px}
+.edit-modal.show{display:flex}
+.edit-card{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:26px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}
+.edit-card h3{font-size:1.3rem;font-weight:800;margin-bottom:18px}
+.upload-av{display:flex;flex-direction:column;align-items:center;margin-bottom:18px}
+.upload-preview{width:88px;height:88px;border-radius:50%;background:#1e2a3a;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--gold);overflow:hidden;margin-bottom:10px;border:3px solid var(--border)}
+.upload-preview img{width:100%;height:100%;object-fit:cover}
+.upload-btn{background:#1e2a3a;border:1px solid var(--border);color:#fff;padding:8px 16px;border-radius:30px;font-size:.78rem;cursor:pointer;font-weight:600}
+textarea,input[type=text]{width:100%;background:#0a0e17;border:1.5px solid var(--border);border-radius:14px;padding:13px 16px;color:#fff;font-size:.92rem;outline:none;resize:vertical;font-family:inherit}
+textarea:focus,input[type=text]:focus{border-color:var(--gold)}
+.hidden{display:none!important}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--card);border:1px solid var(--border);padding:13px 22px;border-radius:14px;font-size:.85rem;font-weight:600;z-index:9999;transition:.35s;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:90%;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.err{border-color:var(--red);color:var(--red)}
+.toast.ok{border-color:var(--green);color:var(--green)}
+.loader{display:inline-block;width:16px;height:16px;border:2px solid #0a0e17;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== RESPONSIVE ===== */
+@media(min-width:768px){.hero h2{font-size:2rem}}
+@media(max-width:380px){
+  .coin-grid{gap:8px}
+  .coin{padding:12px 8px}
+  .coin-icon{width:48px;height:48px;font-size:22px}
+  .coin-name{font-size:.78rem}
+  .coin-sym{font-size:.6rem}
+  .coin-price{font-size:.72rem}
+  .buy-btn{font-size:.7rem;padding:8px 4px}
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="logo-splash" id="splashLogo"><i class="fas fa-coins"></i></div>
+  <div class="brand-splash" id="splashName">CoinTopup</div>
+  <div class="tag-splash" id="splashTag">Buy · Top Up · Trade</div>
+</div>
+
+<!-- AUTH -->
+<div id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo" id="authLogo"><i class="fas fa-coins"></i></div>
+    <h2 id="authTitle">Welcome Back</h2>
+    <p class="sub" id="authSub">Sign in to continue</p>
+    <div class="tab-switch">
+      <button id="tabLogin" class="active" onclick="switchAuth('login')">Login</button>
+      <button id="tabSignup" onclick="switchAuth('signup')">Sign Up</button>
+    </div>
+    <div class="field" id="nameField" style="display:none">
+      <label>Full Name</label>
+      <input type="text" id="inpName" placeholder="John Doe">
+    </div>
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" id="inpEmail" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="inpPass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn-main" id="authBtn" onclick="doAuth()">Login</button>
+    <div class="auth-msg" id="authMsg"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="mini" id="topLogo"><i class="fas fa-coins"></i></div>
+      <h1 id="topAppName">CoinTopup</h1>
+    </div>
+    <div class="topbar-user" onclick="goPage('profile')">
+      <img id="topAvatar" src="https://ui-avatars.com/api/?name=U&background=f0b90b&color=0a0e17&bold=true" alt="avatar">
+      <span id="topName">User</span>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div id="bannerWrap"></div>
+    <div class="stat-row">
+        </div>
+    <div class="sec-title"><i class="fas fa-fire"></i> Available Coins</div>
+    <div class="coin-grid" id="coinGrid"></div>
+  </div>
+
+  <!-- ORDERS -->
+  <div class="page" id="page-orders">
+    <div class="sec-title"><i class="fas fa-receipt"></i> My Orders</div>
+    <div id="ordersWrap"></div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="page" id="page-chat">
+    <div class="sec-title"><i class="fas fa-headset"></i> Live Chat</div>
+    <div class="chat-box">
+      <div class="chat-head">
+        <div class="ci"><i class="fas fa-user-tie"></i></div>
+        <div><h4>Support Team</h4><p>Online now</p></div>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg them">Hello! 👋 Welcome to CoinTopup. How can we help you today?<span class="mt">Support</span></div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendChat()">
+        <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="page" id="page-profile">
+    <div class="prof-head">
+      <div class="prof-av" id="profAvatar"><i class="fas fa-user"></i></div>
+      <h3 id="profName">User</h3>
+      <div class="email" id="profEmail">user@example.com</div>
+      <div class="prof-bio" id="profBio">No bio yet.</div>
+      <div class="prof-actions">
+        <button class="btn-edit" onclick="openEdit()"><i class="fas fa-pen"></i> Edit</button>
+        <button class="btn-logout" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+    <div class="info-block">
+      <h4><i class="fas fa-id-card"></i> Account Info</h4>
+      <div class="info-row"><span class="k">User ID</span><span class="v" id="infoUid" style="font-size:.7rem">—</span></div>
+      <div class="info-row"><span class="k">Member Since</span><span class="v" id="infoSince">—</span></div>
+      <div class="info-row"><span class="k">Status</span><span class="v" style="color:var(--green)" id="infoStatus">Active</span></div>
+    </div>
+    <div class="sec-title"><i class="fas fa-clock-rotate-left"></i> Recent Orders</div>
+    <div id="profOrdersWrap"></div>
+  </div>
+
+  <!-- NAV -->
+  <div class="bnav">
+    <button data-page="home" class="active" onclick="goPage('home')"><i class="fas fa-house"></i>Home</button>
+    <button data-page="orders" onclick="goPage('orders')"><i class="fas fa-receipt"></i>Orders</button>
+    <button data-page="chat" onclick="goPage('chat')"><i class="fas fa-comments"></i>Live Chat</button>
+    <button data-page="profile" onclick="goPage('profile')"><i class="fas fa-user"></i>Profile</button>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Complete Payment</div>
+    <div class="sheet-sub" id="payCoinName">Buy Bitcoin</div>
+    <div class="pay-amount-box">
+      <div class="amt" id="payAmt">0.00</div>
+      <div class="lbl">Total Amount (BDT)</div>
+    </div>
+    <div class="pay-opt-grid" id="payOpts"></div>
+    <div class="pay-manual" id="payManual"></div>
+    <div class="sheet-actions">
+      <button class="btn-ghost" onclick="closePay()">Cancel</button>
+      <button class="btn-gold" id="confirmPayBtn" onclick="confirmPayment()">Confirm Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div class="edit-modal" id="editModal">
+  <div class="edit-card">
+    <h3>Edit Profile</h3>
+    <div class="upload-av">
+      <div class="upload-preview" id="uploadPreview"><i class="fas fa-user"></i></div>
+      <input type="file" id="avInput" accept="image/*" class="hidden" onchange="handleAvatar(event)">
+      <button class="upload-btn" onclick="document.getElementById('avInput').click()"><i class="fas fa-camera"></i> Change Photo</button>
+      <div style="font-size:.68rem;color:var(--muted);margin-top:6px">Max 400KB · JPG / PNG / WEBP</div>
+    </div>
+    <div class="field"><label>Display Name</label><input type="text" id="edName"></div>
+    <div class="field"><label>Bio</label><textarea id="edBio" rows="3"></textarea></div>
+    <div class="sheet-actions" style="margin-top:18px">
+      <button class="btn-ghost" onclick="closeEdit()">Cancel</button>
+      <button class="btn-gold" id="saveProfBtn" onclick="saveProfile()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+/* ============================================================
+   🔥 REPLACE WITH YOUR OWN FIREBASE CONFIG
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyD8l_fmUmWkrmk_2y4lGb7cPcvJa5s0VvA",
+  authDomain: "topup-5ab11.firebaseapp.com",
+  databaseURL: "https://topup-5ab11-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "topup-5ab11",
+  storageBucket: "topup-5ab11.firebasestorage.app",
+  messagingSenderId: "354652700772",
+  appId: "1:354652700772:web:542fb8149ad974372edf71",
+  measurementId: "G-NZ4WW8YP3Z"
+};
+/* ============================================================ */
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+const $ = id => document.getElementById(id);
+const splash = $('splash'), authScreen = $('authScreen'), app = $('app');
+
+let me = null;
+let profile = {};
+let ordersArr = [];
+let coins = [];
+let paymentMethods = [];
+let banners = [];
+let authMode = 'login';
+let selectedCoin = null;
+let selectedMethod = null;
+let pendingAvatar = null;
+let unsubs = {};
+
+setTimeout(() => splash.classList.add('hide'), 1700);
+
+// ---------- AUTH UI ----------
+function switchAuth(mode) {
+  authMode = mode;
+  $('tabLogin').classList.toggle('active', mode === 'login');
+  $('tabSignup').classList.toggle('active', mode === 'signup');
+  $('nameField').style.display = mode === 'signup' ? 'block' : 'none';
+  $('authTitle').textContent = mode === 'signup' ? 'Create Account' : 'Welcome Back';
+  $('authSub').textContent = mode === 'signup' ? 'Join CoinTopup today' : 'Sign in to continue';
+  $('authBtn').textContent = mode === 'signup' ? 'Sign Up' : 'Login';
+  $('authMsg').textContent = '';
+  $('authMsg').className = 'auth-msg';
+}
+function authMsg(text, ok = false) {
+  const el = $('authMsg');
+  el.textContent = text;
+  el.className = 'auth-msg' + (ok ? ' ok' : '');
+}
+async function doAuth() {
+  const email = $('inpEmail').value.trim();
+  const pass = $('inpPass').value;
+  const name = $('inpName').value.trim();
+  const btn = $('authBtn');
+
+  if (!email || !pass) return authMsg('Enter email and password');
+  if (authMode === 'signup' && !name) return authMsg('Enter your name');
+  if (pass.length < 6) return authMsg('Password must be 6+ characters');
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loader"></span>Please wait...';
+  authMsg('');
+
+  try {
+    if (authMode === 'signup') {
+      const cred = await auth.createUserWithEmailAndPassword(email, pass);
+      await db.ref('users/' + cred.user.uid).set({
+        name: name,
+        email: email,
+        bio: 'Hello, I am using CoinTopup!',
+        avatar: '',
+        balance: 0,
+        blocked: false,
+        createdAt: firebase.database.ServerValue.TIMESTAMP,
+        role: 'user'
+      });
+    } else {
+      const cred = await auth.signInWithEmailAndPassword(email, pass);
+      const snap = await db.ref('users/' + cred.user.uid).get();
+      if (snap.exists() && snap.val().blocked) {
+        await auth.signOut();
+        throw new Error('This account has been blocked by admin.');
+      }
+    }
+  } catch (e) {
+    let m = e.message;
+    if (e.code === 'auth/user-not-found') m = 'No account found with this email';
+    if (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential') m = 'Incorrect email or password';
+    if (e.code === 'auth/email-already-in-use') m = 'Email already registered';
+    if (e.code === 'auth/invalid-email') m = 'Invalid email address';
+    if (e.code === 'auth/weak-password') m = 'Password too weak (6+ chars)';
+    authMsg(m);
+    btn.disabled = false;
+    btn.textContent = authMode === 'signup' ? 'Sign Up' : 'Login';
+  }
+}
+
+// ---------- AUTH STATE ----------
+auth.onAuthStateChanged(async (user) => {
+  if (user) {
+    me = user;
+    const snap = await db.ref('users/' + user.uid).get();
+    if (snap.exists() && snap.val().blocked) {
+      await auth.signOut();
+      showToast('Your account has been blocked.', true);
+      return;
+    }
+    authScreen.classList.remove('show');
+    app.classList.add('show');
+    startListeners(user.uid);
+  } else {
+    me = null;
+    cleanupListeners();
+    app.classList.remove('show');
+    authScreen.classList.add('show');
+    switchAuth('login');
+  }
+});
+
+function cleanupListeners() {
+  Object.values(unsubs).forEach(fn => fn && fn());
+  unsubs = {};
+}
+
+function startListeners(uid) {
+  unsubs.user = db.ref('users/' + uid).on('value', snap => {
+    if (!snap.exists()) return;
+    const d = snap.val();
+    if (d.blocked) { showToast('Account blocked by admin.', true); auth.signOut(); return; }
+    profile = d;
+    renderProfile();
+  });
+  unsubs.coins = db.ref('coins').on('value', snap => {
+    const d = snap.val() || {};
+    coins = Object.entries(d).map(([id, v]) => ({ id, ...v }));
+    renderCoins();
+  });
+  unsubs.orders = db.ref('orders').orderByChild('uid').equalTo(uid).on('value', snap => {
+    const d = snap.val() || {};
+    ordersArr = Object.entries(d).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    renderOrders();
+    renderProfile();
+  });
+  unsubs.chat = db.ref('chats/' + uid).on('value', snap => {
+    const d = snap.val() || {};
+    const msgs = Object.entries(d).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.time || 0) - (b.time || 0));
+    renderChat(msgs);
+  });
+  unsubs.payments = db.ref('paymentMethods').on('value', snap => {
+    const d = snap.val() || {};
+    paymentMethods = Object.entries(d).map(([id, v]) => ({ id, ...v }))
+      .filter(p => p.active)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    if ($('payModal').classList.contains('show')) renderPaymentOptions();
+  });
+  unsubs.banners = db.ref('banners').on('value', snap => {
+    const d = snap.val() || {};
+    banners = Object.entries(d).map(([id, v]) => ({ id, ...v })).filter(b => b.active);
+    renderBanners();
+  });
+  unsubs.settings = db.ref('settings').on('value', snap => {
+    applySettings(snap.val() || {});
+  });
+}
+
+// ---------- SETTINGS ----------
+function applySettings(s) {
+  if (s.appName) {
+    $('topAppName').textContent = s.appName;
+    $('splashName').textContent = s.appName;
+    document.title = s.appName + ' — User';
+  }
+  if (s.splashMsg) $('splashTag').textContent = s.splashMsg;
+  else if (s.appTitle) $('splashTag').textContent = s.appTitle;
+
+  const logoHtml = s.logo
+    ? `<img src="${s.logo}" alt="logo">`
+    : `<i class="fas fa-coins"></i>`;
+  $('splashLogo').innerHTML = logoHtml;
+  $('authLogo').innerHTML = logoHtml;
+  $('topLogo').innerHTML = logoHtml;
+}
+
+// ---------- RENDER ----------
+function renderBanners() {
+  const wrap = $('bannerWrap');
+  if (!banners.length) {
+    const n = (profile && profile.name) || 'User';
+    wrap.innerHTML = `<div class="hero"><h2>Welcome, ${escapeHtml(n)} 👋</h2><p>Top up your favorite coins instantly & securely.</p></div>`;
+    return;
+  }
+  wrap.innerHTML = banners.map(b => {
+    let style = '';
+    if (b.image) style += `background-image:url('${b.image}');`;
+    else if (b.bg) style += `background:${b.bg};`;
+    return `<div class="hero" style="${style}">
+      <h2>${escapeHtml(b.title || '')}</h2>
+      <p>${escapeHtml(b.subtitle || '')}</p>
+      ${b.link ? `<a href="${escapeHtml(b.link)}" target="_blank">Learn More →</a>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderCoins() {
+  const grid = $('coinGrid');
+  if (!coins.length) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><i class="fas fa-coins"></i>No coins added yet. Admin will add soon.</div>';
+    return;
+  }
+  coins.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+  grid.innerHTML = coins.map(c => {
+    const img = c.image
+      ? `<img src="${c.image}" alt="${escapeHtml(c.name)}">`
+      : `<i class="fab ${c.icon || 'fa-bitcoin'}"></i>`;
+    return `<div class="coin">
+      ${c.featured ? '<span style="position:absolute;top:8px;right:8px;font-size:14px;z-index:1">⭐</span>' : ''}
+      <div class="coin-icon">${img}</div>
+      <div class="coin-name">${escapeHtml(c.name)}</div>
+      <div class="coin-sym">${escapeHtml(c.symbol || c.id.toUpperCase())}</div>
+      <div class="coin-price">${c.price} BDT</div>
+      <button class="buy-btn" onclick="openPay('${c.id}')"><i class="fas fa-cart-shopping"></i> Buy</button>
+    </div>`;
+  }).join('');
+}
+
+function renderProfile() {
+  if (!profile || !me) return;
+  const name = profile.name || 'User';
+  const avatar = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f0b90b&color=0a0e17&bold=true`;
+  $('topName').textContent = name;
+  $('topAvatar').src = avatar;
+  $('profName').textContent = name;
+  $('profEmail').textContent = profile.email || '';
+  $('profBio').textContent = profile.bio || 'No bio yet.';
+  $('profAvatar').innerHTML = `<img src="${avatar}" alt="av">`;
+  $('statBalance').textContent = (profile.balance || 0).toFixed(2);
+  $('statOrders').textContent = ordersArr.length;
+  $('infoUid').textContent = me.uid.substring(0, 12) + '...';
+  $('infoSince').textContent = profile.createdAt ? new Date(profile.createdAt).toLocaleDateString() : '—';
+  $('infoStatus').textContent = profile.blocked ? 'Blocked' : 'Active';
+  $('infoStatus').style.color = profile.blocked ? 'var(--red)' : 'var(--green)';
+  renderBanners();
+}
+
+function renderOrders() {
+  const html = ordersArr.length
+    ? ordersArr.map(o => orderCard(o)).join('')
+    : '<div class="empty"><i class="fas fa-receipt"></i>No orders yet.<br>Buy a coin to get started!</div>';
+  $('ordersWrap').innerHTML = html;
+  $('profOrdersWrap').innerHTML = ordersArr.slice(0, 5).map(o => orderCard(o)).join('') || '<div class="empty" style="padding:30px"><i class="fas fa-receipt"></i>No orders yet</div>';
+}
+
+function orderCard(o) {
+  const cls = o.status === 'completed' ? 'completed' : o.status === 'failed' ? 'failed' : 'pending';
+  const coin = coins.find(c => c.id === o.coinId);
+  const icon = coin && coin.image
+    ? `<img src="${coin.image}" alt="c">`
+    : `<i class="fas fa-coins"></i>`;
+  return `<div class="order-card">
+    <div class="oc-left">
+      <div class="oc-icon">${icon}</div>
+      <div>
+        <div class="oc-title">${escapeHtml(o.coinName || 'Coin')} · ${o.amount} ${escapeHtml(o.symbol || '')}</div>
+        <div class="oc-meta">${escapeHtml(o.method || 'manual')} · ${new Date(o.createdAt || Date.now()).toLocaleString()}</div>
+      </div>
+    </div>
+    <div class="oc-right">
+      <div class="oc-amt">৳${o.price || 0}</div>
+      <span class="badge ${cls}">${o.status || 'pending'}</span>
+    </div>
+  </div>`;
+}
+
+function renderChat(msgs) {
+  const body = $('chatBody');
+  if (!msgs.length) {
+    body.innerHTML = '<div class="msg them">Hello! 👋 Welcome to CoinTopup. How can we help you today?<span class="mt">Support</span></div>';
+    return;
+  }
+  body.innerHTML = msgs.map(m => `
+    <div class="msg ${m.from === 'admin' ? 'them' : 'me'}">
+      ${escapeHtml(m.text)}
+      <span class="mt">${m.from === 'admin' ? 'Support' : 'You'} · ${new Date(m.time || 0).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span>
+    </div>
+  `).join('');
+  body.scrollTop = body.scrollHeight;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ---------- NAV ----------
+function goPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  $('page-' + p).classList.add('active');
+  document.querySelectorAll('.bnav button').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  window.scrollTo(0, 0);
+}
+
+// ---------- PAYMENT ----------
+function openPay(coinId) {
+  const coin = coins.find(c => c.id === coinId);
+  if (!coin) return;
+  if (!paymentMethods.length) return showToast('No payment methods available. Contact admin.', true);
+  selectedCoin = coin;
+  selectedMethod = null;
+  $('payCoinName').textContent = `Buy ${coin.name} (${coin.symbol || coin.id.toUpperCase()})`;
+  $('payAmt').textContent = coin.price;
+  $('payManual').classList.remove('show');
+  $('payManual').innerHTML = '';
+  renderPaymentOptions();
+  $('payModal').classList.add('show');
+}
+function closePay() {
+  $('payModal').classList.remove('show');
+  selectedCoin = null;
+  selectedMethod = null;
+}
+function renderPaymentOptions() {
+  const grid = $('payOpts');
+  grid.innerHTML = paymentMethods.map(p => `
+    <div class="pay-opt" data-method="${p.id}" onclick="selectPayOpt('${p.id}')">
+      <i class="fas ${p.icon || 'fa-mobile-screen-button'} pi"></i>
+      <span class="pn">${escapeHtml(p.name)}</span>
+      <span class="pt">${p.type === 'manual' ? 'Manual' : p.type === 'api' ? 'Auto API' : 'Card'}</span>
+    </div>
+  `).join('');
+}
+function selectPayOpt(id) {
+  document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('selected'));
+  const el = document.querySelector(`.pay-opt[data-method="${id}"]`);
+  if (el) el.classList.add('selected');
+  selectedMethod = id;
+  const p = paymentMethods.find(x => x.id === id);
+  if (!p) return;
+  const manual = $('payManual');
+  if (p.type === 'manual') {
+    manual.innerHTML = `<i class="fas fa-info-circle"></i> ${escapeHtml(p.message || 'Send money and enter TrxID')}
+      ${p.number ? `<br><strong>${escapeHtml(p.number)}</strong>` : ''}
+      <br><input type="text" id="trxInput" placeholder="Enter Transaction ID" style="margin-top:10px;width:100%;background:#0a0e17;border:1px solid #2f4055;border-radius:10px;padding:10px;color:#fff">`;
+    manual.classList.add('show');
+  } else if (p.type === 'api') {
+    manual.innerHTML = `<i class="fas fa-bolt"></i> ${escapeHtml(p.message || 'Auto payment gateway')}`;
+    manual.classList.add('show');
+  } else if (p.type === 'card') {
+    manual.innerHTML = `<i class="fab fa-cc-visa"></i> ${escapeHtml(p.message || 'Secure card checkout')}`;
+    manual.classList.add('show');
+  } else {
+    manual.classList.remove('show');
+  }
+}
+async function confirmPayment() {
+  if (!selectedCoin) return;
+  if (!selectedMethod) return showToast('Select a payment method', true);
+  const p = paymentMethods.find(x => x.id === selectedMethod);
+  if (!p) return showToast('Invalid method', true);
+
+  const btn = $('confirmPayBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loader"></span>Processing...';
+
+  try {
+    let trxId = '';
+    if (p.type === 'manual') {
+      trxId = ($('trxInput')?.value || '').trim();
+      if (!trxId) throw new Error('Enter Transaction ID');
+    }
+    const orderData = {
+      uid: me.uid,
+      coinId: selectedCoin.id,
+      coinName: selectedCoin.name,
+      symbol: selectedCoin.symbol || selectedCoin.id.toUpperCase(),
+      amount: 1,
+      price: selectedCoin.price,
+      method: p.name,
+      methodId: p.id,
+      methodType: p.type,
+      trxId,
+      status: p.type === 'manual' ? 'pending' : 'completed',
+      createdAt: firebase.database.ServerValue.TIMESTAMP
+    };
+    await db.ref('orders').push(orderData);
+    if (orderData.status === 'completed') {
+      await db.ref('users/' + me.uid + '/balance').transaction(b => (b || 0) + Number(selectedCoin.price));
+    }
+    closePay();
+    showToast(orderData.status === 'completed' ? 'Payment successful! 🎉' : 'Order placed! Awaiting admin verification.');
+  } catch (e) {
+    showToast(e.message || 'Payment failed', true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Confirm Payment';
+  }
+}
+
+// ---------- EDIT PROFILE ----------
+function openEdit() {
+  $('edName').value = profile.name || '';
+  $('edBio').value = profile.bio || '';
+  pendingAvatar = null;
+  const av = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name || 'User')}&background=f0b90b&color=0a0e17&bold=true`;
+  $('uploadPreview').innerHTML = `<img src="${av}" alt="av">`;
+  $('editModal').classList.add('show');
+}
+function closeEdit() {
+  $('editModal').classList.remove('show');
+  pendingAvatar = null;
+}
+function handleAvatar(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) return showToast('Select an image file', true);
+  if (file.size > 400 * 1024) return showToast('Max 400KB. Your file: ' + (file.size/1024).toFixed(0) + 'KB', true);
+  const reader = new FileReader();
+  reader.onload = ev => {
+    pendingAvatar = ev.target.result;
+    $('uploadPreview').innerHTML = `<img src="${pendingAvatar}" alt="preview">`;
+    showToast('Image ready · Click Save');
+  };
+  reader.readAsDataURL(file);
+}
+async function saveProfile() {
+  const btn = $('saveProfBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loader"></span>Saving...';
+  try {
+    const updates = {
+      name: $('edName').value.trim() || profile.name,
+      bio: $('edBio').value.trim() || ''
+    };
+    if (pendingAvatar) updates.avatar = pendingAvatar;
+    await db.ref('users/' + me.uid).update(updates);
+    pendingAvatar = null;
+    closeEdit();
+    showToast('Profile updated ✓');
+  } catch (e) {
+    showToast('Save failed: ' + e.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save';
+  }
+}
+
+// ---------- CHAT ----------
+async function sendChat() {
+  const inp = $('chatInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  await db.ref('chats/' + me.uid).push({
+    from: 'user',
+    text: text,
+    time: firebase.database.ServerValue.TIMESTAMP
+  });
+}
+
+// ---------- LOGOUT ----------
+async function doLogout() {
+  await auth.signOut();
+  location.reload();
+}
+
+// ---------- TOAST ----------
+let toastTimer;
+function showToast(msg, err = false) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (err ? 'err' : 'ok');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+window.switchAuth = switchAuth;
+window.doAuth = doAuth;
+window.goPage = goPage;
+window.openPay = openPay;
+window.closePay = closePay;
+window.selectPayOpt = selectPayOpt;
+window.confirmPayment = confirmPayment;
+window.openEdit = openEdit;
+window.closeEdit = closeEdit;
+window.handleAvatar = handleAvatar;
+window.saveProfile = saveProfile;
+window.sendChat = sendChat;
+window.doLogout = doLogout;
+</script>
+</body>
+</html>

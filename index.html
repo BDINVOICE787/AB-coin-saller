@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>RechargePro</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;t
 body.light{--bg:#f5f7fa;--text:#0a0e17;--card:#ffffff;--border:#e1e8f0;--muted:#6b7280}
 
 /* SPLASH */
-#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#1a2438,#0a0e17);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .7s,visibility .7s}
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#1a2438,#0a0e17);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s,visibility .6s}
 body.light #splash{background:radial-gradient(circle at 50% 40%,#e8edf5,#f5f7fa)}
 #splash.hide{opacity:0;visibility:hidden}
 .logo-splash{width:130px;height:130px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(240,185,11,.45);margin-bottom:28px;animation:float 2s infinite alternate;overflow:hidden}
@@ -36,20 +36,20 @@ body.light #authScreen{background:linear-gradient(160deg,#f5f7fa,#e8edf5)}
 .auth-card p.sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:26px}
 .tab-switch{display:flex;background:#0a0e17;border-radius:16px;padding:5px;margin-bottom:24px}
 body.light .tab-switch{background:#f0f2f5}
-.tab-switch button{flex:1;background:transparent;border:none;color:var(--muted);padding:11px;border-radius:12px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem}
+.tab-switch button{flex:1;background:transparent;border:none;color:var(--muted);padding:11px;border-radius:12px;font-weight:600;cursor:pointer;transition:.2s;font-size:.9rem;font-family:inherit}
 .tab-switch button.active{background:var(--gold);color:#0a0e17}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:7px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
 .field input{width:100%;background:#0a0e17;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;color:#fff;font-size:.95rem;outline:none;transition:.2s;font-family:inherit}
 body.light .field input{background:#f5f7fa;color:#0a0e17;border-color:#e1e8f0}
 .field input:focus{border-color:var(--gold)}
-.btn-main{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border:none;padding:15px;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:8px;transition:.2s}
+.btn-main{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border:none;padding:15px;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:8px;transition:.2s;font-family:inherit}
 .btn-main:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(240,185,11,.35)}
 .btn-main:disabled{opacity:.6;cursor:not-allowed}
 .auth-msg{text-align:center;font-size:.85rem;margin-top:14px;min-height:20px;color:var(--red)}
 .auth-msg.ok{color:var(--green)}
 
-/* WELCOME DIALOG */
+/* WELCOME */
 #welcomeDialog{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:600;padding:20px}
 #welcomeDialog.show{display:flex}
 .welcome-card{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:32px 24px;width:100%;max-width:380px;text-align:center;animation:popIn .4s cubic-bezier(.2,.9,.3,1)}
@@ -64,7 +64,7 @@ body.light .field input{background:#f5f7fa;color:#0a0e17;border-color:#e1e8f0}
 #app.show{display:flex}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;position:sticky;top:0;background:rgba(10,14,23,.92);backdrop-filter:blur(16px);z-index:50;border-bottom:1px solid var(--border)}
 body.light .topbar{background:rgba(255,255,255,.95)}
-.topbar-logo{display:flex;align-items:center;gap:11px}
+.topbar-logo{display:flex;align-items:center;gap:11px;cursor:pointer}
 .topbar-logo .mini{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .topbar-logo .mini img{width:100%;height:100%;object-fit:cover}
 .topbar-logo .mini i{font-size:22px;color:#0a0e17}
@@ -96,6 +96,16 @@ body.light .welcome-hero{background:linear-gradient(135deg,#fff,#f5f7fa)}
 .sec-title span{display:flex;align-items:center;gap:8px}
 .sec-title i{color:var(--gold)}
 
+/* BANNER SLIDER */
+.banner-slider{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;margin-bottom:20px;scroll-snap-type:x mandatory}
+.banner-slider::-webkit-scrollbar{height:0}
+.banner-item{flex-shrink:0;width:280px;height:130px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--gold),var(--gold2));scroll-snap-align:start;display:flex;align-items:center;padding:18px}
+.banner-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner-item .overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7),transparent);z-index:1}
+.banner-item .content{position:relative;z-index:2;color:#fff;max-width:70%}
+.banner-item .content h3{font-size:1rem;font-weight:800;margin-bottom:4px}
+.banner-item .content p{font-size:.72rem;opacity:.9}
+
 /* OPERATOR GRID */
 .op-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
 .op-card{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:18px 10px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:relative;overflow:hidden}
@@ -114,6 +124,8 @@ body.light .op-detail-head{background:linear-gradient(135deg,#fff,#f5f7fa)}
 .op-detail-head .op-logo{width:64px;height:64px;font-size:28px;border-radius:18px}
 .op-detail-info h2{font-size:1.3rem;font-weight:800;margin-bottom:4px}
 .op-detail-info p{font-size:.82rem;color:var(--muted)}
+
+.back-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:9px 14px;border-radius:12px;font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;font-family:inherit}
 
 .offer-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
 .offer-tabs::-webkit-scrollbar{height:0}
@@ -135,9 +147,9 @@ body.light .op-detail-head{background:linear-gradient(135deg,#fff,#f5f7fa)}
 .offer-meta i{color:var(--gold)}
 .offer-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
 .offer-price{font-size:1.1rem;font-weight:800;color:var(--gold)}
-.buy-now-btn{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:8px 18px;border-radius:20px;font-weight:800;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+.buy-now-btn{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:8px 18px;border-radius:20px;font-weight:800;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit}
 
-/* RECHARGE FORM */
+/* FORM */
 .form-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:20px;margin-bottom:20px}
 .form-card h3{font-size:.95rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .form-card h3 i{color:var(--gold)}
@@ -161,12 +173,13 @@ body.light .summary-card{background:linear-gradient(135deg,#fff,#f5f7fa)}
 .summary-row.total{font-size:1.05rem;margin-top:4px;padding-top:12px}
 .summary-row.total .v{color:var(--gold);font-size:1.25rem}
 
-.pay-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:16px;border-radius:16px;font-weight:800;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.pay-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:16px;border-radius:16px;font-weight:800;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s;font-family:inherit}
 .pay-btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(240,185,11,.35)}
 .pay-btn:disabled{opacity:.5;cursor:not-allowed}
 
 /* ORDERS */
-.order-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s}
+.order-card:hover{border-color:var(--gold)}
 .order-left{display:flex;align-items:center;gap:12px;flex:1}
 .order-icon{width:44px;height:44px;border-radius:12px;background:#1e2a3a;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;flex-shrink:0;color:var(--gold)}
 body.light .order-icon{background:#f0f2f5}
@@ -190,10 +203,17 @@ body.light .order-icon{background:#f0f2f5}
 .prof-head h3{font-size:1.25rem;font-weight:800}
 .prof-head .email{color:var(--muted);font-size:.82rem;margin-bottom:10px}
 .prof-actions{display:flex;gap:10px;margin-top:14px}
-.prof-actions button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:.82rem;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.prof-actions button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:.82rem;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
 .btn-edit{background:#1e2a3a;color:#fff;border:1px solid var(--border)!important}
 body.light .btn-edit{background:#f0f2f5;color:#0a0e17}
 .btn-logout{background:rgba(234,57,67,.12);color:var(--red);border:1px solid rgba(234,57,67,.3)!important}
+
+/* SUPPORT */
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.support-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center;transition:.2s}
+.support-item:hover{border-color:var(--gold)}
+.support-item i{font-size:22px;color:var(--gold)}
+.support-item .lbl{font-size:.75rem;font-weight:600}
 
 /* NAV */
 .bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(13,19,29,.97);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 8px 16px;z-index:100}
@@ -228,9 +248,9 @@ body.light .pay-opt{background:#f5f7fa}
 .pay-manual strong{color:#fff}
 body.light .pay-manual strong{color:#0a0e17}
 .sheet-actions{display:flex;gap:10px}
-.btn-ghost{flex:1;background:#0a0e17;border:1.5px solid var(--border);color:var(--text);padding:13px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn-ghost{flex:1;background:#0a0e17;border:1.5px solid var(--border);color:var(--text);padding:13px;border-radius:12px;font-weight:700;cursor:pointer;font-family:inherit}
 body.light .btn-ghost{background:#f5f7fa}
-.btn-gold{flex:1.6;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:13px;border-radius:12px;font-weight:800;cursor:pointer}
+.btn-gold{flex:1.6;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#0a0e17;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;font-family:inherit}
 
 .edit-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1100;padding:20px}
 .edit-modal.show{display:flex}
@@ -239,7 +259,7 @@ body.light .btn-ghost{background:#f5f7fa}
 .upload-av{display:flex;flex-direction:column;align-items:center;margin-bottom:16px}
 .upload-preview{width:84px;height:84px;border-radius:50%;background:#1e2a3a;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--gold);overflow:hidden;margin-bottom:10px;border:3px solid var(--border)}
 .upload-preview img{width:100%;height:100%;object-fit:cover}
-.upload-btn{background:#1e2a3a;border:1px solid var(--border);color:#fff;padding:8px 16px;border-radius:30px;font-size:.75rem;cursor:pointer;font-weight:600}
+.upload-btn{background:#1e2a3a;border:1px solid var(--border);color:#fff;padding:8px 16px;border-radius:30px;font-size:.75rem;cursor:pointer;font-weight:600;font-family:inherit}
 body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
 .hidden{display:none!important}
 
@@ -291,7 +311,7 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
 
 <div id="app">
   <div class="topbar">
-    <div class="topbar-logo">
+    <div class="topbar-logo" onclick="goPage('home')">
       <div class="mini" id="topLogo"><i class="fas fa-bolt"></i></div>
       <h1 id="topAppName">RechargePro</h1>
     </div>
@@ -309,11 +329,17 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
       <h2>Hi, <span id="heroName">User</span> 👋</h2>
       <p>Recharge any SIM — tap an operator to see offers</p>
     </div>
+    <div class="quick-stats">
+      <div class="stat"><i class="fas fa-bolt"></i><div class="val" id="statRecharges">0</div><div class="lbl">Total Recharges</div></div>
+      <div class="stat"><i class="fas fa-money-bill"></i><div class="val" id="statSpent">৳0</div><div class="lbl">Total Spent</div></div>
+    </div>
+    <div id="bannerWrap"></div>
     <div class="sec-title"><span><i class="fas fa-tower-broadcast"></i> Select Operator</span></div>
     <div class="op-grid" id="opGrid"></div>
   </div>
 
   <div class="page" id="page-operator">
+    <button class="back-btn" onclick="goPage('home')"><i class="fas fa-arrow-left"></i> Back</button>
     <div class="op-detail-head" id="opDetailHead">
       <div class="op-logo" id="opDetailLogo"><i class="fas fa-signal"></i></div>
       <div class="op-detail-info">
@@ -388,6 +414,15 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
       <div class="summary-row"><span class="k">Member Since</span><span class="v" id="infoSince">—</span></div>
       <div class="summary-row"><span class="k">Status</span><span class="v" style="color:var(--green)" id="infoStatus">Active</span></div>
     </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="sec-title" style="margin-bottom:8px"><span><i class="fas fa-headset"></i> Support</span></div>
+      <div class="support-grid">
+        <div class="support-item" onclick="openSupport('whatsapp')"><i class="fab fa-whatsapp"></i><span class="lbl">WhatsApp</span></div>
+        <div class="support-item" onclick="openSupport('telegram')"><i class="fab fa-telegram"></i><span class="lbl">Telegram</span></div>
+        <div class="support-item" onclick="openSupport('email')"><i class="fas fa-envelope"></i><span class="lbl">Email</span></div>
+        <div class="support-item" onclick="openSupport('call')"><i class="fas fa-phone"></i><span class="lbl">Call</span></div>
+      </div>
+    </div>
   </div>
 
   <div class="bnav">
@@ -423,7 +458,7 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
       <div style="width:70px;height:70px;border-radius:50%;background:rgba(22,199,132,.15);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px"><i class="fas fa-check"></i></div>
       <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:8px">Recharge Submitted!</h3>
       <p style="color:var(--muted);font-size:.82rem;margin-bottom:20px" id="successMsg">Your recharge is being processed.</p>
-      <button class="btn-gold" onclick="closeSuccess(); location.reload()" style="width:100%">Done</button>
+      <button class="btn-gold" onclick="afterRecharge()" style="width:100%">Done</button>
     </div>
   </div>
 </div>
@@ -472,19 +507,22 @@ let me = null, profile = {}, operators = [], offers = [], ordersArr = [], paymen
 let selectedOp = null, selectedOpName = '', selectedType = 'prepaid', selectedAmount = 0, selectedMethod = null;
 let currentFilter = 'all', currentOperatorId = null;
 let pendingAvatar = null, authMode = 'login', unsubs = {};
+let currentPage = 'home';
 
-// Theme — admin controls default via settings.themeMode
+/* ============ THEME ============ */
 function applyTheme(mode) {
   const saved = localStorage.getItem('theme') || mode || 'dark';
   if (saved === 'light') document.body.classList.add('light');
   else document.body.classList.remove('light');
   updateThemeIcon();
+  if (siteSettings && Object.keys(siteSettings).length) applyAdminColors(siteSettings);
 }
 function toggleTheme() {
   document.body.classList.toggle('light');
   const isLight = document.body.classList.contains('light');
   localStorage.setItem('theme', isLight ? 'light' : 'dark');
   updateThemeIcon();
+  if (siteSettings && Object.keys(siteSettings).length) applyAdminColors(siteSettings);
 }
 function updateThemeIcon() {
   const isLight = document.body.classList.contains('light');
@@ -492,9 +530,71 @@ function updateThemeIcon() {
 }
 applyTheme();
 
-setTimeout(() => $('splash').classList.add('hide'), 1700);
+/* ============ SPLASH & BACK BUTTON FIX ============ */
+let splashHidden = false;
+function hideSplash() {
+  if (splashHidden) return;
+  splashHidden = true;
+  $('splash').classList.add('hide');
+}
+setTimeout(hideSplash, 5000);
 
-// AUTH
+// মোবাইলে ব্যাক বাটন ঠিক করার লজিক
+history.pushState({ page: 'home' }, '', '#home');
+window.addEventListener('popstate', (e) => {
+  if (!$('app') || !$('app').classList.contains('show')) return; 
+  
+  if (currentPage !== 'home') {
+    navigateTo('home', false);
+    history.pushState({ page: 'home' }, '', '#home');
+  } else {
+    history.back(); 
+  }
+});
+
+/* ============ SETTINGS APPLICATION (Master Fix) ============ */
+function applySettings(s) {
+  if (!s) return;
+  
+  if (s.appName) {
+    $('topAppName').textContent = s.appName;
+    $('splashName').textContent = s.appName;
+    document.title = s.appName;
+  }
+  
+  if (s.splashMsg) $('splashTag').textContent = s.splashMsg;
+  else if (s.appTitle) $('splashTag').textContent = s.appTitle;
+  
+  let logoHtml = `<i class="fas fa-bolt"></i>`;
+  if (s.logo && s.logo.trim() !== "") {
+    logoHtml = `<img src="${s.logo}" alt="logo" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">`;
+  }
+  
+  $('splashLogo').innerHTML = logoHtml;
+  $('authLogo').innerHTML = logoHtml;
+  $('topLogo').innerHTML = logoHtml;
+
+  applyAdminColors(s);
+  hideSplash();
+  renderBanners();
+}
+
+function applyAdminColors(s) {
+  const r = document.documentElement;
+  const dark = !document.body.classList.contains('light');
+  if (s.primaryColor)   r.style.setProperty('--gold',   s.primaryColor);
+  if (s.primaryColor2)  r.style.setProperty('--gold2',  s.primaryColor2);
+  if (s.accentColor)    r.style.setProperty('--blue',   s.accentColor);
+  if (s.successColor)   r.style.setProperty('--green',  s.successColor);
+  if (s.dangerColor)    r.style.setProperty('--red',    s.dangerColor);
+  if (s.bgDark)         r.style.setProperty('--bg',     dark ? s.bgDark : (s.bgLight || '#f5f7fa'));
+  if (s.cardDark)       r.style.setProperty('--card',   dark ? s.cardDark : (s.cardLight || '#ffffff'));
+  if (s.borderColor)    r.style.setProperty('--border', s.borderColor);
+  if (s.textColor)      r.style.setProperty('--text',   s.textColor);
+  if (s.mutedColor)     r.style.setProperty('--muted',  s.mutedColor);
+}
+
+/* ============ AUTH ============ */
 function switchAuth(mode) {
   authMode = mode;
   $('tabLogin').classList.toggle('active', mode === 'login');
@@ -542,6 +642,7 @@ async function doAuth() {
 }
 
 auth.onAuthStateChanged(async (user) => {
+  hideSplash();
   if (user) {
     me = user;
     const snap = await db.ref('users/' + user.uid).get();
@@ -567,11 +668,13 @@ auth.onAuthStateChanged(async (user) => {
 function startApp() {
   $('welcomeDialog').classList.remove('show');
   $('app').classList.add('show');
-  goPage('home');
+  history.replaceState({ page: 'home' }, '', '#home');
+  navigateTo('home', false);
 }
 
 function cleanupListeners() { Object.values(unsubs).forEach(fn => fn && fn()); unsubs = {}; }
 
+/* ============ LISTENERS ============ */
 function startListeners(uid) {
   unsubs.user = db.ref('users/' + uid).on('value', snap => {
     if (!snap.exists()) return;
@@ -605,31 +708,22 @@ function startListeners(uid) {
   });
 }
 
-function applySettings(s) {
-  if (s.appName) {
-    $('topAppName').textContent = s.appName;
-    $('splashName').textContent = s.appName;
-    document.title = s.appName;
-  }
-  if (s.splashMsg) $('splashTag').textContent = s.splashMsg;
-  else if (s.appTitle) $('splashTag').textContent = s.appTitle;
-  const logoHtml = s.logo ? `<img src="${s.logo}" alt="logo">` : `<i class="fas fa-bolt"></i>`;
-  $('splashLogo').innerHTML = logoHtml;
-  $('authLogo').innerHTML = logoHtml;
-  $('topLogo').innerHTML = logoHtml;
-
-  // Apply admin colors
-  if (s.primaryColor) {
-    document.documentElement.style.setProperty('--gold', s.primaryColor);
-    document.documentElement.style.setProperty('--gold2', s.primaryColor2 || s.primaryColor);
-  }
-
-  // Apply admin theme default (only if user hasn't overridden)
-  if (s.themeMode && !localStorage.getItem('theme')) {
-    applyTheme(s.themeMode);
-  }
+/* ============ BANNERS ============ */
+function renderBanners() {
+  const wrap = $('bannerWrap');
+  const banners = siteSettings.banners || [];
+  if (!Array.isArray(banners) || !banners.length) { wrap.innerHTML = ''; return; }
+  wrap.innerHTML = `<div class="banner-slider">${banners.map(b => `
+    <div class="banner-item" ${b.image ? `style="background:url('${b.image}') center/cover"` : ''}>
+      ${b.image ? '<div class="overlay"></div>' : ''}
+      <div class="content">
+        <h3>${escapeHtml(b.title || '')}</h3>
+        <p>${escapeHtml(b.subtitle || '')}</p>
+      </div>
+    </div>`).join('')}</div>`;
 }
 
+/* ============ RENDER ============ */
 function renderOperators() {
   const grid = $('opGrid');
   if (!operators.length) {
@@ -658,10 +752,7 @@ function openOperator(opId) {
   $('opDetailLogo').innerHTML = logo;
   document.querySelectorAll('.offer-tab').forEach(t => t.classList.toggle('active', t.dataset.type === 'all'));
   renderOffersList();
-  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
-  $('page-operator').classList.add('active');
-  document.querySelectorAll('.bnav button').forEach(b => b.classList.remove('active'));
-  window.scrollTo(0, 0);
+  navigateTo('operator');
 }
 
 function filterOffers(type) {
@@ -680,7 +771,6 @@ function renderOffersList() {
     list.innerHTML = `<div class="empty"><i class="fas fa-gift"></i>No ${currentFilter === 'all' ? '' : currentFilter.toUpperCase() + ' '}offers available for this operator</div>`;
     return;
   }
-
   const op = operators.find(x => x.id === currentOperatorId);
   list.innerHTML = filtered.map(o => {
     const typeLabel = o.type === 'gb' ? 'Internet' : o.type === 'minute' ? 'Minutes' : o.type === 'bundle' ? 'Bundle' : 'Offer';
@@ -709,11 +799,12 @@ function quickBuy(offerId, opName, price, title) {
   selectedOp = currentOperatorId; selectedOpName = opName;
   $('recOpName').textContent = opName;
   $('inpAmount').value = price;
-  goPage('recharge');
+  navigateTo('recharge');
   calcSummary();
   showToast(`Selected: ${title} · ৳${price}`);
 }
 
+/* ============ ORDERS ============ */
 function renderOrders() {
   const recharges = ordersArr.filter(o => o.type === 'recharge' || !o.type);
   const html = recharges.length
@@ -721,7 +812,6 @@ function renderOrders() {
     : '<div class="empty"><i class="fas fa-receipt"></i>No recharges yet.<br>Recharge a SIM to get started!</div>';
   $('ordersWrap').innerHTML = html;
 }
-
 function orderCard(o) {
   const cls = o.status === 'completed' ? 'completed' : o.status === 'failed' ? 'failed' : 'pending';
   const op = operators.find(x => x.id === o.operatorCode || x.name === o.operator);
@@ -741,6 +831,7 @@ function orderCard(o) {
   </div>`;
 }
 
+/* ============ PROFILE ============ */
 function renderProfile() {
   if (!profile || !me) return;
   const name = profile.name || 'User';
@@ -761,13 +852,25 @@ function renderProfile() {
   $('infoStatus').style.color = profile.blocked ? 'var(--red)' : 'var(--green)';
 }
 
-function goPage(p) {
+/* ============ NAVIGATION (with history) ============ */
+function navigateTo(page, push = true) {
+  currentPage = page;
   document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
-  $('page-' + p).classList.add('active');
-  document.querySelectorAll('.bnav button').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  const el = $('page-' + page);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.bnav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  
+  if (push) {
+    history.pushState({ page: page }, '', '#' + page);
+  }
   window.scrollTo(0, 0);
 }
+function goPage(p) { 
+  if (currentPage === p) return; 
+  navigateTo(p, true); 
+}
 
+/* ============ RECHARGE FORM ============ */
 function setType(t, btn) {
   selectedType = t;
   document.querySelectorAll('.type-switch button').forEach(b => b.classList.remove('active'));
@@ -793,6 +896,7 @@ function calcSummary() {
   $('payBtn').style.opacity = valid ? '1' : '0.5';
 }
 
+/* ============ PAYMENT ============ */
 function openPayModal() {
   if (!selectedOp) return showToast('Select operator first', true);
   if (!/^01[3-9]\d{8}$/.test($('inpPhone').value.trim())) return showToast('Enter valid 11-digit number', true);
@@ -811,7 +915,7 @@ function closePay() {
 function renderPayOptions() {
   $('payOpts').innerHTML = paymentMethods.map(p => {
     const icon = p.image
-      ? `<img src="${p.image}" class="pi" alt="${escapeHtml(p.name)}" style="width:26px;height:26px;object-fit:contain;border-radius:6px">`
+      ? `<img src="${p.image}" class="pi" alt="${escapeHtml(p.name)}">`
       : `<i class="fas ${p.icon || 'fa-mobile-screen-button'} pi"></i>`;
     return `<div class="pay-opt" data-method="${p.id}" onclick="selectPayOpt('${p.id}')">
       ${icon}
@@ -830,7 +934,8 @@ function selectPayOpt(id) {
   if (p.type === 'manual') {
     manual.innerHTML = `<i class="fas fa-info-circle"></i> ${escapeHtml(p.message || 'Send money and enter TrxID')}
       ${p.number ? `<br><strong>${escapeHtml(p.number)}</strong>` : ''}
-      <br><input type="text" id="trxInput" placeholder="Enter TrxID" style="margin-top:10px;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)">`;
+      <br><input type="text" id="trxInput" placeholder="Enter TrxID" style="margin-top:10px;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)">
+      <div id="trxError" style="color:var(--red);font-size:.7rem;margin-top:4px"></div>`;
     manual.classList.add('show');
   } else {
     manual.innerHTML = `<i class="fas fa-bolt"></i> ${escapeHtml(p.message || 'Auto payment via API')}`;
@@ -875,7 +980,17 @@ async function confirmRecharge() {
   }
 }
 function closeSuccess() { $('successModal').classList.remove('show'); }
+function afterRecharge() {
+  closeSuccess();
+  $('inpPhone').value = '';
+  $('inpAmount').value = '';
+  selectedAmount = 0;
+  document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('selected'));
+  calcSummary();
+  navigateTo('orders');
+}
 
+/* ============ PROFILE EDIT ============ */
 function openEdit() {
   $('edName').value = profile.name || '';
   pendingAvatar = null;
@@ -908,8 +1023,23 @@ async function saveProfile() {
   finally { btn.disabled = false; btn.textContent = 'Save'; }
 }
 
-async function doLogout() { await auth.signOut(); location.reload(); }
+/* ============ SUPPORT ============ */
+function openSupport(type) {
+  const contact = siteSettings.support || {};
+  const map = {
+    whatsapp: contact.whatsapp ? `https://wa.me/${contact.whatsapp.replace(/\D/g,'')}` : null,
+    telegram: contact.telegram ? `https://t.me/${contact.telegram.replace(/@/g,'')}` : null,
+    email: contact.email ? `mailto:${contact.email}` : null,
+    call: contact.phone ? `tel:${contact.phone}` : null
+  };
+  const url = map[type];
+  if (!url) return showToast('Support info not set by admin', true);
+  window.open(url, '_blank');
+}
 
+async function doLogout() { await auth.signOut(); }
+
+/* ============ UTILS ============ */
 function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 let toastTimer;
 function showToast(msg, err = false) {
@@ -920,6 +1050,7 @@ function showToast(msg, err = false) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
+/* ============ EXPORTS ============ */
 window.switchAuth = switchAuth;
 window.doAuth = doAuth;
 window.startApp = startApp;
@@ -936,11 +1067,13 @@ window.closePay = closePay;
 window.selectPayOpt = selectPayOpt;
 window.confirmRecharge = confirmRecharge;
 window.closeSuccess = closeSuccess;
+window.afterRecharge = afterRecharge;
 window.openEdit = openEdit;
 window.closeEdit = closeEdit;
 window.handleAvatar = handleAvatar;
 window.saveProfile = saveProfile;
 window.doLogout = doLogout;
+window.openSupport = openSupport;
 </script>
 </body>
 </html>

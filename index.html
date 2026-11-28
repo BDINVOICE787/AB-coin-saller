@@ -83,8 +83,8 @@ body.light .topbar{background:rgba(255,255,255,.95)}
 .wallet-card::after{content:'\f555';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:-10px;bottom:-20px;font-size:100px;opacity:.1;pointer-events:none}
 .wallet-overlay{position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),var(--gold2));opacity:0.85;z-index:1;}
 .wallet-content{position:relative;z-index:2}
-.wallet-card .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.9;margin-bottom:4px;color:#0a0e17; text-shadow:0 1px 2px rgba(255,255,255,.5)}
-.wallet-card .bal{font-size:2.2rem;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:#0a0e17; text-shadow:0 1px 2px rgba(255,255,255,.5)}
+.wallet-card .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.9;margin-bottom:4px;color:#0a0e17}
+.wallet-card .bal{font-size:2.2rem;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:#0a0e17}
 .wallet-actions{display:flex;gap:10px}
 .wallet-btn{flex:1;background:rgba(10,14,23,.2);border:none;color:#0a0e17;padding:10px;border-radius:12px;font-weight:800;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;transition:.2s;backdrop-filter:blur(4px)}
 .wallet-btn:hover{background:rgba(10,14,23,.3)}
@@ -189,7 +189,7 @@ body.light .summary-card{background:linear-gradient(135deg,#fff,#f5f7fa)}
 .order-icon{width:44px;height:44px;border-radius:12px;background:#1e2a3a;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;flex-shrink:0;color:var(--gold)}
 body.light .order-icon{background:#f0f2f5}
 .order-icon img{width:100%;height:100%;object-fit:cover}
-.order-title{font-weight:700;font-size:.88rem}
+.order-title{font-weight:700;font-size:.88rem; line-height:1.3}
 .order-meta{font-size:.7rem;color:var(--muted);margin-top:2px}
 .order-right{text-align:right}
 .order-amt{font-weight:800;color:var(--gold);font-size:.9rem}
@@ -294,6 +294,13 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
 .chat-input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:12px 16px;color:var(--text);font-size:.9rem;outline:none;font-family:inherit}
 .chat-send{width:44px;height:44px;border-radius:50%;background:var(--gold);border:none;color:#0a0e17;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;flex-shrink:0}
 
+/* WELCOME HERO + PANEL */
+.welcome-hero{margin-bottom:16px}
+.welcome-hero h2{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.welcome-hero h2 i{color:var(--gold)}
+.welcome-hero p{color:var(--muted);font-size:.82rem;margin-top:4px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px}
+
 @media(min-width:768px){ .op-grid{grid-template-columns:repeat(6,1fr)} }
 </style>
 </head>
@@ -338,7 +345,6 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
       <h1 id="topAppName">RechargePro</h1>
     </div>
     <div class="topbar-actions">
-      <!-- Theme toggle removed from user app as requested -->
       <div class="topbar-user" onclick="goPage('profile')">
         <img id="topAvatar" src="https://ui-avatars.com/api/?name=U&background=f0b90b&color=0a0e17&bold=true" alt="avatar">
         <span id="topName">User</span>
@@ -347,7 +353,6 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
   </div>
 
   <div class="page active" id="page-home">
-    <!-- Custom Wallet Card -->
     <div class="wallet-card" id="mainWalletCard">
       <div class="wallet-overlay" id="walletOverlay"></div>
       <div class="wallet-content">
@@ -414,7 +419,6 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     <div class="form-card">
       <h3><i class="fas fa-phone"></i> Recharge Details</h3>
       
-      <!-- Quick Recharge (Recent Numbers) -->
       <div id="recentNumbersWrap" style="display:none">
         <label style="font-size:.78rem;color:var(--muted);margin-bottom:7px;display:block">Recent Numbers</label>
         <div class="recent-numbers" id="recentNumbersList"></div>
@@ -430,7 +434,7 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
       </div>
       <div class="field">
         <label>Amount (BDT)</label>
-        <input type="number" id="inpAmount" placeholder="Enter amount" min="10" max="5000" oninput="calcSummary()">
+        <input type="number" id="inpAmount" placeholder="Enter amount" min="10" max="5000" oninput="selectedOfferTitle=''; calcSummary()">
         <div class="amount-grid">
           <div class="amt-btn" data-amt="20" onclick="setAmount(20, this)">৳20</div>
           <div class="amt-btn" data-amt="50" onclick="setAmount(50, this)">৳50</div>
@@ -491,7 +495,6 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
   </div>
 </div>
 
-<!-- CHAT MODAL -->
 <div id="chatModal">
   <div class="chat-header">
     <button class="chat-back" onclick="closeChat()"><i class="fas fa-arrow-left"></i></button>
@@ -504,7 +507,6 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
   </div>
 </div>
 
-<!-- RECHARGE PAYMENT MODAL -->
 <div class="modal-overlay" id="payModal">
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
@@ -523,7 +525,6 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
   </div>
 </div>
 
-<!-- DEPOSIT PAYMENT MODAL -->
 <div class="modal-overlay" id="depModal">
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
@@ -542,7 +543,6 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
   </div>
 </div>
 
-<!-- SUCCESS MODAL -->
 <div class="modal-overlay" id="successModal">
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
@@ -597,6 +597,7 @@ const $ = id => document.getElementById(id);
 
 let me = null, profile = {}, operators = [], offers = [], ordersArr = [], paymentMethods = [], siteSettings = {};
 let selectedOp = null, selectedOpName = '', selectedType = 'prepaid', selectedAmount = 0, selectedMethod = null;
+let selectedOfferTitle = ''; /* নতুন ভেরিয়েবল */
 let currentFilter = 'all', currentOperatorId = null;
 let pendingAvatar = null, authMode = 'login', unsubs = {};
 let currentPage = 'home';
@@ -604,12 +605,12 @@ let walletBal = 0;
 let depAmount = 0, depMethod = null;
 let chatUnsub = null;
 
-/* ============ THEME (Admin Controlled) ============ */
+/* ============ THEME ============ */
 function applyTheme(mode) {
   if (mode === 'light') document.body.classList.add('light');
   else document.body.classList.remove('light');
 }
-applyTheme('dark'); // Default, will be overridden by settings
+applyTheme('dark');
 
 /* ============ SPLASH & BACK ============ */
 let splashHidden = false;
@@ -622,13 +623,15 @@ setTimeout(hideSplash, 5000);
 
 history.pushState({ page: 'home' }, '', '#home');
 window.addEventListener('popstate', (e) => {
-  if (!$('app') || !$('app').classList.contains('show')) return; 
-  if ($('chatModal').classList.contains('show')) { closeChat(); return; }
+  if (!$('app') || !$('app').classList.contains('show')) return;
+  if ($('chatModal').classList.contains('show')) { closeChat(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
+  if ($('payModal').classList.contains('show')) { closePay(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
+  if ($('depModal').classList.contains('show')) { closeDepositModal(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
+  if ($('successModal').classList.contains('show')) { closeSuccess(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
+  if ($('editModal').classList.contains('show')) { closeEdit(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
   if (currentPage !== 'home') {
     navigateTo('home', false);
     history.pushState({ page: 'home' }, '', '#home');
-  } else {
-    history.back(); 
   }
 });
 
@@ -656,13 +659,12 @@ function applySettings(s) {
   hideSplash();
   renderBanners();
   
-  // Custom Wallet Card Background
   if (s.walletCardBg && s.walletCardBg.trim() !== "") {
     $('mainWalletCard').style.backgroundImage = `url(${s.walletCardBg})`;
-    $('walletOverlay').style.opacity = '0.3'; // Make overlay lighter so image is visible
+    $('walletOverlay').style.opacity = '0.6';
   } else {
     $('mainWalletCard').style.backgroundImage = 'none';
-    $('walletOverlay').style.opacity = '1'; // Full gradient
+    $('walletOverlay').style.opacity = '1';
   }
 }
 
@@ -759,7 +761,7 @@ function startApp() {
   navigateTo('home', false);
 }
 
-function cleanupListeners() { Object.values(unsubs).forEach(fn => fn && fn()); unsubs = {}; if(chatUnsub) chatUnsub(); }
+function cleanupListeners() { Object.values(unsubs).forEach(fn => fn && fn()); unsubs = {}; if (chatUnsub) { chatUnsub(); chatUnsub = null; } }
 
 /* ============ LISTENERS ============ */
 function startListeners(uid) {
@@ -769,7 +771,7 @@ function startListeners(uid) {
     } else {
       const d = snap.val();
       if (d.blocked) { showToast('Account blocked.', true); auth.signOut(); return; }
-      profile = d; 
+      profile = d;
       if (!profile.email && me.email) { profile.email = me.email; db.ref('users/' + uid + '/email').set(me.email); }
       if (!profile.createdAt) { profile.createdAt = Date.now(); db.ref('users/' + uid + '/createdAt').set(profile.createdAt); }
     }
@@ -802,25 +804,16 @@ function startListeners(uid) {
   });
 }
 
-/* ============ RECENT NUMBERS (Quick Recharge) ============ */
+/* ============ RECENT NUMBERS ============ */
 function renderRecentNumbers() {
   const rList = $('recentNumbersList');
   const rWrap = $('recentNumbersWrap');
   const recharges = ordersArr.filter(o => o.type === 'recharge' && o.status === 'completed' && o.phone);
-  const uniqueNumbers = [...new Set(recharges.map(o => o.phone))].slice(0, 5); // Last 5 unique
-
-  if (uniqueNumbers.length === 0) {
-    rWrap.style.display = 'none';
-    return;
-  }
+  const uniqueNumbers = [...new Set(recharges.map(o => o.phone))].slice(0, 5);
+  if (uniqueNumbers.length === 0) { rWrap.style.display = 'none'; return; }
   rWrap.style.display = 'block';
-  rList.innerHTML = uniqueNumbers.map(num => `
-    <div class="recent-item" onclick="fillNumber('${num}')">
-      <i class="fas fa-phone"></i> ${num}
-    </div>
-  `).join('');
+  rList.innerHTML = uniqueNumbers.map(num => `<div class="recent-item" data-num="${escapeHtml(num)}" onclick="fillNumber(this.dataset.num)"><i class="fas fa-phone"></i> ${escapeHtml(num)}</div>`).join('');
 }
-
 function fillNumber(num) {
   $('inpPhone').value = num;
   calcSummary();
@@ -829,15 +822,15 @@ function fillNumber(num) {
 
 /* ============ CHAT ============ */
 function openChat() {
+  if (!me) return showToast('Please log in', true);
   $('chatModal').classList.add('show');
   $('chatMessages').innerHTML = '<div style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:20px">Connecting to support...</div>';
-  
-  if(chatUnsub) chatUnsub();
+  if (chatUnsub) chatUnsub();
   chatUnsub = db.ref('chats/' + me.uid).on('value', snap => {
     const d = snap.val() || {};
     const msgs = Object.entries(d).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.time || 0) - (b.time || 0));
     const box = $('chatMessages');
-    if(!msgs.length) {
+    if (!msgs.length) {
       box.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:20px">Say hello to our support team!</div>';
       return;
     }
@@ -852,18 +845,14 @@ function openChat() {
     box.scrollTop = box.scrollHeight;
   });
 }
-function closeChat() { $('chatModal').classList.remove('show'); }
+function closeChat() { $('chatModal').classList.remove('show'); if (chatUnsub) { chatUnsub(); chatUnsub = null; } }
 
 async function sendMessage() {
   const text = $('chatInput').value.trim();
-  if (!text) return;
+  if (!text || !me) return;
   $('chatInput').value = '';
   try {
-    await db.ref('chats/' + me.uid).push({
-      sender: 'user',
-      text: text,
-      time: firebase.database.ServerValue.TIMESTAMP
-    });
+    await db.ref('chats/' + me.uid).push({ sender: 'user', text: text, time: firebase.database.ServerValue.TIMESTAMP });
   } catch (e) { showToast('Failed to send message', true); }
 }
 
@@ -925,12 +914,10 @@ function renderOffersList() {
   if (!currentOperatorId) return;
   let filtered = offers.filter(o => o.operatorId === currentOperatorId);
   if (currentFilter !== 'all') filtered = filtered.filter(o => o.type === currentFilter);
-
   if (!filtered.length) {
     list.innerHTML = `<div class="empty"><i class="fas fa-gift"></i>No ${currentFilter === 'all' ? '' : currentFilter.toUpperCase() + ' '}offers available for this operator</div>`;
     return;
   }
-  const op = operators.find(x => x.id === currentOperatorId);
   list.innerHTML = filtered.map(o => {
     const typeLabel = o.type === 'gb' ? 'Internet' : o.type === 'minute' ? 'Minutes' : o.type === 'bundle' ? 'Bundle' : 'Offer';
     return `<div class="offer-card">
@@ -946,7 +933,7 @@ function renderOffersList() {
       </div>
       <div class="offer-footer">
         <div class="offer-price">৳${o.price || 0}</div>
-        <button class="buy-now-btn" onclick="quickBuy('${o.id}','${escapeHtml(op.name)}','${o.price}', '${escapeHtml(o.title)}')">
+        <button class="buy-now-btn" onclick="quickBuy('${o.id}')">
           <i class="fas fa-bolt"></i> Buy Now
         </button>
       </div>
@@ -954,13 +941,20 @@ function renderOffersList() {
   }).join('');
 }
 
-function quickBuy(offerId, opName, price, title) {
-  selectedOp = currentOperatorId; selectedOpName = opName;
-  $('recOpName').textContent = opName;
-  $('inpAmount').value = price;
+function quickBuy(offerId) {
+  const offer = offers.find(x => x.id === offerId);
+  if (!offer) return;
+  const op = operators.find(x => x.id === offer.operatorId);
+  selectedOp = offer.operatorId;
+  selectedOpName = op ? op.name : '';
+  
+  selectedOfferTitle = offer.title || ''; /* অফারের নাম সেভ করা হলো */
+  
+  $('recOpName').textContent = selectedOpName;
+  $('inpAmount').value = offer.price || 0;
   navigateTo('recharge');
   calcSummary();
-  showToast(`Selected: ${title} · ৳${price}`);
+  showToast(`Selected: ${offer.title} · ৳${offer.price}`);
 }
 
 /* ============ TRANSACTIONS ============ */
@@ -974,17 +968,18 @@ function renderOrders() {
 function txnCard(o) {
   const cls = o.status === 'completed' ? 'completed' : o.status === 'failed' ? 'failed' : 'pending';
   let title = '', icon = '', amtClass = '';
-  
   if (o.type === 'deposit') {
     title = `Deposit via ${escapeHtml(o.method || 'Manual')}`;
     icon = `<i class="fas fa-wallet"></i>`;
     amtClass = 'deposit';
   } else {
-    title = `${escapeHtml(o.operator || 'Recharge')} · ${escapeHtml(o.phone || '')}`;
+    /* অফারের নাম থাকলে সেটি দেখাবে, না থাকলে Recharge */
+    const offerName = o.offerTitle ? `<span style="color:var(--gold);font-weight:800">${escapeHtml(o.offerTitle)}</span>` : `Recharge`;
+    title = `${offerName} <br><span style="font-size: 0.75rem; color: var(--muted); font-weight: 500;">${escapeHtml(o.operator || '')} · ${escapeHtml(o.phone || '')}</span>`;
+    
     const op = operators.find(x => x.id === o.operatorCode || x.name === o.operator);
     icon = op && op.image ? `<img src="${op.image}" alt="op">` : `<i class="fas fa-bolt"></i>`;
   }
-  
   return `<div class="order-card">
     <div class="order-left">
       <div class="order-icon">${icon}</div>
@@ -1005,32 +1000,20 @@ function renderProfile() {
   if (!profile || !me) return;
   const name = profile.name || 'User';
   const av = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f0b90b&color=0a0e17&bold=true`;
-  
   if ($('topName')) $('topName').textContent = name;
   if ($('topAvatar')) $('topAvatar').src = av;
   if ($('profName')) $('profName').textContent = name;
   if ($('profAvatar')) $('profAvatar').innerHTML = `<img src="${av}" alt="av">`;
-  
   const email = profile.email || me.email || 'user@example.com';
   if ($('profEmail')) $('profEmail').textContent = email;
-  
   walletBal = Number(profile.walletBalance) || 0;
   if ($('homeWalletBal')) $('homeWalletBal').textContent = walletBal.toLocaleString();
   if ($('profWalletBal')) $('profWalletBal').textContent = walletBal.toLocaleString();
-
   if ($('infoUid')) {
     const uid = me.uid || 'Unknown';
     $('infoUid').textContent = uid.length > 12 ? uid.substring(0, 12) + '...' : uid;
   }
-  
-  if ($('infoSince')) {
-    if (profile.createdAt) {
-      $('infoSince').textContent = new Date(profile.createdAt).toLocaleDateString();
-    } else {
-      $('infoSince').textContent = 'Recently';
-    }
-  }
-  
+  if ($('infoSince')) $('infoSince').textContent = profile.createdAt ? new Date(profile.createdAt).toLocaleDateString() : 'Recently';
   if ($('infoStatus')) {
     const isBlocked = profile.blocked;
     $('infoStatus').textContent = isBlocked ? 'Blocked' : 'Active';
@@ -1045,15 +1028,12 @@ function navigateTo(page, push = true) {
   const el = $('page-' + page);
   if (el) el.classList.add('active');
   document.querySelectorAll('.bnav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
-  
-  if (push) {
-    history.pushState({ page: page }, '', '#' + page);
-  }
+  if (push) history.pushState({ page: page }, '', '#' + page);
   window.scrollTo(0, 0);
 }
-function goPage(p) { 
-  if (currentPage === p) return; 
-  navigateTo(p, true); 
+function goPage(p) {
+  if (currentPage === p) return;
+  navigateTo(p, true);
 }
 
 /* ============ DEPOSIT LOGIC ============ */
@@ -1070,25 +1050,20 @@ function calcDeposit() {
   const valid = amount >= 50;
   $('depBtn').disabled = !valid;
   $('depBtn').style.opacity = valid ? '1' : '0.5';
+  if (!valid) document.querySelectorAll('#page-deposit .amt-btn').forEach(b => b.classList.remove('selected'));
 }
 
 function openDepositModal() {
   if (depAmount < 50) return showToast('Minimum deposit ৳50', true);
   if (!paymentMethods.length) return showToast('No payment methods available', true);
-  
   $('depSub').textContent = `Add ৳${depAmount} to your wallet`;
   $('depAmt').textContent = '৳' + depAmount;
-  
   $('depOpts').innerHTML = paymentMethods.map(p => {
     const icon = p.image
       ? `<img src="${p.image}" class="pi" alt="${escapeHtml(p.name)}">`
       : `<i class="fas ${p.icon || 'fa-mobile-screen-button'} pi"></i>`;
-    return `<div class="pay-opt" data-method="${p.id}" onclick="selectDepOpt('${p.id}')">
-      ${icon}
-      <span class="pn">${escapeHtml(p.name)}</span>
-    </div>`;
+    return `<div class="pay-opt" data-method="${p.id}" onclick="selectDepOpt('${p.id}')">${icon}<span class="pn">${escapeHtml(p.name)}</span></div>`;
   }).join('');
-  
   depMethod = null;
   $('depManual').classList.remove('show');
   $('depModal').classList.add('show');
@@ -1105,12 +1080,12 @@ function selectDepOpt(id) {
   depMethod = id;
   const p = paymentMethods.find(x => x.id === id);
   if (!p) return;
-  
   const manual = $('depManual');
   if (p.type === 'manual') {
     manual.innerHTML = `<i class="fas fa-info-circle"></i> ${escapeHtml(p.message || 'Send money and enter TrxID')}
-      ${p.number ? `<br><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px"><strong>${escapeHtml(p.number)}</strong><button onclick="copyText('${escapeHtml(p.number)}')" style="background:var(--gold);border:none;color:#0a0e17;padding:4px 10px;border-radius:8px;font-size:.65rem;font-weight:800;cursor:pointer"><i class="fas fa-copy"></i> Copy</button></div>` : ''}
-      <br><input type="text" id="depTrxInput" placeholder="Enter TrxID" style="margin-top:10px;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)">`;
+      ${p.number ? `<br><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px"><strong>${escapeHtml(p.number)}</strong><button type="button" data-num="${escapeHtml(p.number)}" onclick="copyText(this.dataset.num)" style="background:var(--gold);border:none;color:#0a0e17;padding:4px 10px;border-radius:8px;font-size:.65rem;font-weight:800;cursor:pointer"><i class="fas fa-copy"></i> Copy</button></div>` : ''}
+      <br><input type="text" id="depTrxInput" placeholder="Enter TrxID" style="margin-top:10px;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)">
+    `;
     manual.classList.add('show');
   } else {
     manual.innerHTML = `<i class="fas fa-bolt"></i> ${escapeHtml(p.message || 'Auto payment via API')}`;
@@ -1122,7 +1097,6 @@ async function confirmDeposit() {
   if (!depMethod) return showToast('Select payment method', true);
   const p = paymentMethods.find(x => x.id === depMethod);
   if (!p) return showToast('Invalid method', true);
-  
   const btn = $('confirmDepBtn');
   btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Processing...';
   try {
@@ -1131,7 +1105,6 @@ async function confirmDeposit() {
       trxId = ($('depTrxInput')?.value || '').trim();
       if (!trxId) throw new Error('Enter TrxID');
     }
-    
     const orderData = {
       uid: me.uid,
       type: 'deposit',
@@ -1144,16 +1117,13 @@ async function confirmDeposit() {
       createdAt: firebase.database.ServerValue.TIMESTAMP
     };
     await db.ref('orders').push(orderData);
-    
     if (p.type === 'api') {
       await db.ref('users/' + me.uid + '/walletBalance').transaction(cur => (cur || 0) + depAmount);
     }
-    
     closeDepositModal();
     $('successTitle').textContent = p.type === 'manual' ? 'Deposit Pending' : 'Deposit Successful!';
     $('successMsg').textContent = `৳${depAmount} deposit via ${p.name} is ${p.type === 'manual' ? 'pending admin approval' : 'added to your wallet'}.`;
     $('successModal').classList.add('show');
-    
     $('depAmount').value = '';
     calcDeposit();
   } catch (e) {
@@ -1172,6 +1142,7 @@ function setType(t, btn) {
 }
 function setAmount(v, btn) {
   $('inpAmount').value = v;
+  selectedOfferTitle = ''; /* ম্যানুয়ালি অ্যামাউন্ট সিলেক্ট করলে অফারের নাম মুছে যাবে */
   document.querySelectorAll('#page-recharge .amt-btn').forEach(b => b.classList.remove('selected'));
   if (btn) btn.classList.add('selected');
   calcSummary();
@@ -1187,22 +1158,22 @@ function calcSummary() {
   const valid = selectedOp && /^01[3-9]\d{8}$/.test(phone) && amount >= 10;
   $('payBtn').disabled = !valid;
   $('payBtn').style.opacity = valid ? '1' : '0.5';
+  if (!amount || ![20,50,100,200,500,1000].includes(amount)) {
+    document.querySelectorAll('#page-recharge .amt-btn').forEach(b => b.classList.remove('selected'));
+  }
 }
 
 function openPayModal() {
   if (!selectedOp) return showToast('Select operator first', true);
   if (!/^01[3-9]\d{8}$/.test($('inpPhone').value.trim())) return showToast('Enter valid 11-digit number', true);
   if (selectedAmount < 10) return showToast('Minimum ৳10', true);
-  
   if (walletBal < selectedAmount) {
     showToast('Insufficient wallet balance! Please deposit.', true);
     setTimeout(() => goPage('deposit'), 1500);
     return;
   }
-  
   $('paySub').textContent = `${selectedOpName} · ${$('inpPhone').value.trim()} · ৳${selectedAmount}`;
   $('payAmt').textContent = '৳' + selectedAmount;
-  
   $('payOpts').innerHTML = `
     <div class="pay-opt selected" data-method="wallet" style="grid-column:1/-1">
       <i class="fas fa-wallet pi" style="color:var(--gold)"></i>
@@ -1212,7 +1183,6 @@ function openPayModal() {
   selectedMethod = 'wallet';
   $('payManual').innerHTML = `<i class="fas fa-info-circle"></i> ৳${selectedAmount} will be deducted from your wallet.`;
   $('payManual').classList.add('show');
-  
   $('payModal').classList.add('show');
 }
 function closePay() {
@@ -1220,19 +1190,16 @@ function closePay() {
   $('payManual').classList.remove('show');
   selectedMethod = null;
 }
-function selectPayOpt(id) {} 
 
 async function confirmRecharge() {
   if (walletBal < selectedAmount) return showToast('Insufficient balance', true);
-  
   const btn = $('confirmPayBtn');
   btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Processing...';
   try {
     await db.ref('users/' + me.uid + '/walletBalance').transaction(cur => {
-      if ((cur || 0) < selectedAmount) throw new Error('Insufficient balance');
+      if ((cur || 0) < selectedAmount) return; // abort
       return (cur || 0) - selectedAmount;
     });
-    
     const orderData = {
       uid: me.uid,
       type: 'recharge',
@@ -1242,18 +1209,18 @@ async function confirmRecharge() {
       rechargeType: selectedType,
       amount: selectedAmount,
       method: 'Wallet',
+      offerTitle: selectedOfferTitle, /* ডাটাবেসে অফারের নাম সেভ */
       status: 'pending',
       createdAt: firebase.database.ServerValue.TIMESTAMP
     };
     await db.ref('orders').push(orderData);
-    
     closePay();
     $('successTitle').textContent = 'Recharge Submitted!';
     $('successMsg').textContent = `৳${selectedAmount} recharge to ${orderData.phone} (${selectedOpName}) is pending.`;
     $('successModal').classList.add('show');
-    
     $('inpPhone').value = '';
     $('inpAmount').value = '';
+    selectedOfferTitle = '';
     calcSummary();
   } catch (e) {
     showToast(e.message || 'Recharge failed', true);
@@ -1311,6 +1278,7 @@ function openSupport(type) {
 }
 
 function copyText(text) {
+  if (!text) return;
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => showToast('Copied: ' + text)).catch(() => showToast('Failed to copy', true));
   } else {
@@ -1324,7 +1292,15 @@ function copyText(text) {
   }
 }
 
-async function doLogout() { await auth.signOut(); }
+async function doLogout() {
+  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+  closeChat();
+  selectedOp = null; selectedOpName = ''; selectedAmount = 0; currentOperatorId = null;
+  selectedOfferTitle = '';
+  depAmount = 0; depMethod = null; walletBal = 0;
+  ['inpPhone','inpAmount','depAmount'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+  await auth.signOut();
+}
 
 function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 let toastTimer;
@@ -1358,6 +1334,7 @@ window.saveProfile = saveProfile;
 window.doLogout = doLogout;
 window.openSupport = openSupport;
 window.setDepAmount = setDepAmount;
+window.calcDeposit = calcDeposit;
 window.openDepositModal = openDepositModal;
 window.closeDepositModal = closeDepositModal;
 window.selectDepOpt = selectDepOpt;
@@ -1367,6 +1344,7 @@ window.closeChat = closeChat;
 window.sendMessage = sendMessage;
 window.copyText = copyText;
 window.fillNumber = fillNumber;
+window.navigateTo = navigateTo;
 </script>
 </body>
 </html>

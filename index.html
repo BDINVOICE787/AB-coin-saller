@@ -70,7 +70,6 @@ body.light .topbar{background:rgba(255,255,255,.95)}
 .topbar-logo .mini i{font-size:22px;color:#0a0e17}
 .topbar-logo h1{font-size:1.2rem;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .topbar-actions{display:flex;align-items:center;gap:8px}
-.theme-toggle{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px}
 .topbar-user{display:flex;align-items:center;gap:10px;background:var(--card);padding:5px 14px 5px 5px;border-radius:40px;border:1px solid var(--border);cursor:pointer}
 .topbar-user img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#1e2a3a}
 .topbar-user span{font-size:.85rem;font-weight:600;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -79,29 +78,17 @@ body.light .topbar{background:rgba(255,255,255,.95)}
 .page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* HOME */
-.welcome-hero{background:linear-gradient(135deg,#1a2740,#0f1724);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:20px;position:relative;overflow:hidden}
-body.light .welcome-hero{background:linear-gradient(135deg,#fff,#f5f7fa)}
-.welcome-hero::after{content:'\f3cd';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:-10px;bottom:-20px;font-size:110px;color:rgba(240,185,11,.06);pointer-events:none}
-.welcome-hero h2{font-size:1.4rem;font-weight:800;margin-bottom:4px;position:relative;z-index:1}
-.welcome-hero p{color:var(--muted);font-size:.85rem;position:relative;z-index:1}
-
-.wallet-card{background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:22px;padding:20px;margin-bottom:20px;color:#0a0e17;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(240,185,11,.2)}
+/* WALLET CARD */
+.wallet-card{border-radius:22px;padding:20px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2);background-size:cover;background-position:center;}
 .wallet-card::after{content:'\f555';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:-10px;bottom:-20px;font-size:100px;opacity:.1;pointer-events:none}
-.wallet-card .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.8;margin-bottom:4px;position:relative;z-index:2}
-.wallet-card .bal{font-size:2.2rem;font-weight:900;margin-bottom:14px;position:relative;z-index:2;display:flex;align-items:center;gap:8px}
-.wallet-card .bal small{font-size:1rem;font-weight:600;opacity:.8;margin-top:6px}
-.wallet-actions{display:flex;gap:10px;position:relative;z-index:2}
-.wallet-btn{flex:1;background:rgba(10,14,23,.15);border:none;color:#0a0e17;padding:10px;border-radius:12px;font-weight:800;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;transition:.2s}
-.wallet-btn:hover{background:rgba(10,14,23,.25)}
-.wallet-btn.outline{background:transparent;border:1.5px solid rgba(10,14,23,.4)}
-
-/* QUICK STATS */
-.quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px}
-.stat i{font-size:20px;color:var(--gold);margin-bottom:8px}
-.stat .val{font-size:1.4rem;font-weight:800}
-.stat .lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.wallet-overlay{position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),var(--gold2));opacity:0.85;z-index:1;}
+.wallet-content{position:relative;z-index:2}
+.wallet-card .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.9;margin-bottom:4px;color:#0a0e17; text-shadow:0 1px 2px rgba(255,255,255,.5)}
+.wallet-card .bal{font-size:2.2rem;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:#0a0e17; text-shadow:0 1px 2px rgba(255,255,255,.5)}
+.wallet-actions{display:flex;gap:10px}
+.wallet-btn{flex:1;background:rgba(10,14,23,.2);border:none;color:#0a0e17;padding:10px;border-radius:12px;font-weight:800;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;transition:.2s;backdrop-filter:blur(4px)}
+.wallet-btn:hover{background:rgba(10,14,23,.3)}
+.wallet-btn.outline{background:transparent;border:1.5px solid rgba(10,14,23,.5)}
 
 .sec-title{font-size:1.05rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .sec-title span{display:flex;align-items:center;gap:8px}
@@ -188,7 +175,14 @@ body.light .summary-card{background:linear-gradient(135deg,#fff,#f5f7fa)}
 .pay-btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(240,185,11,.35)}
 .pay-btn:disabled{opacity:.5;cursor:not-allowed}
 
-/* ORDERS & TRANSACTIONS */
+/* RECENT NUMBERS (Quick Recharge) */
+.recent-numbers{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.recent-numbers::-webkit-scrollbar{height:0}
+.recent-item{flex-shrink:0;background:var(--bg);border:1px solid var(--border);border-radius:30px;padding:8px 14px;font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;transition:.2s}
+.recent-item:hover{border-color:var(--gold);color:var(--gold)}
+.recent-item i{color:var(--muted);font-size:.75rem}
+
+/* ORDERS */
 .order-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s}
 .order-card:hover{border-color:var(--gold)}
 .order-left{display:flex;align-items:center;gap:12px;flex:1}
@@ -235,7 +229,7 @@ body.light .bnav{background:rgba(255,255,255,.98)}
 .bnav button.active{color:var(--gold)}
 .bnav button.active i{transform:translateY(-2px)}
 
-/* MODALS */
+/* MODALS & CHAT */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:1000;padding:0}
 .modal-overlay.show{display:flex}
 .modal-sheet{background:var(--card);border:1px solid var(--border);border-radius:28px 28px 0 0;width:100%;max-width:520px;padding:24px 20px 28px;max-height:92vh;overflow-y:auto;animation:slideUp .35s cubic-bezier(.2,.9,.3,1)}
@@ -282,9 +276,25 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
 .loader{display:inline-block;width:15px;height:15px;border:2px solid #0a0e17;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-@media(min-width:768px){
-  .op-grid{grid-template-columns:repeat(6,1fr)}
-}
+/* CHAT UI */
+#chatModal{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:2000}
+#chatModal.show{display:flex}
+.chat-header{background:var(--card);padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;position:sticky;top:0}
+.chat-back{background:none;border:none;color:var(--text);font-size:18px;cursor:pointer}
+.chat-title{font-weight:800;font-size:1.1rem}
+.chat-messages{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg-row{display:flex;width:100%}
+.msg-row.me{justify-content:flex-end}
+.msg-row.them{justify-content:flex-start}
+.msg-bubble{max-width:75%;padding:10px 14px;border-radius:16px;font-size:.88rem;line-height:1.4;position:relative}
+.msg-row.me .msg-bubble{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border-bottom-right-radius:4px}
+.msg-row.them .msg-bubble{background:var(--card);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg-time{font-size:.6rem;opacity:.7;margin-top:4px;display:block;text-align:right}
+.chat-input-area{background:var(--card);padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:10px;position:sticky;bottom:0;padding-bottom:max(12px, env(safe-area-inset-bottom))}
+.chat-input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:12px 16px;color:var(--text);font-size:.9rem;outline:none;font-family:inherit}
+.chat-send{width:44px;height:44px;border-radius:50%;background:var(--gold);border:none;color:#0a0e17;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;flex-shrink:0}
+
+@media(min-width:768px){ .op-grid{grid-template-columns:repeat(6,1fr)} }
 </style>
 </head>
 <body>
@@ -328,7 +338,7 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
       <h1 id="topAppName">RechargePro</h1>
     </div>
     <div class="topbar-actions">
-      <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn"><i class="fas fa-moon"></i></button>
+      <!-- Theme toggle removed from user app as requested -->
       <div class="topbar-user" onclick="goPage('profile')">
         <img id="topAvatar" src="https://ui-avatars.com/api/?name=U&background=f0b90b&color=0a0e17&bold=true" alt="avatar">
         <span id="topName">User</span>
@@ -336,16 +346,17 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     </div>
   </div>
 
-  <!-- HOME PAGE -->
   <div class="page active" id="page-home">
-    
-    <!-- WALLET CARD -->
-    <div class="wallet-card">
-      <div class="lbl">Available Balance</div>
-      <div class="bal">৳<span id="homeWalletBal">0</span></div>
-      <div class="wallet-actions">
-        <button class="wallet-btn outline" onclick="goPage('deposit')"><i class="fas fa-plus-circle"></i> Deposit</button>
-        <button class="wallet-btn" onclick="goPage('orders')"><i class="fas fa-history"></i> History</button>
+    <!-- Custom Wallet Card -->
+    <div class="wallet-card" id="mainWalletCard">
+      <div class="wallet-overlay" id="walletOverlay"></div>
+      <div class="wallet-content">
+        <div class="lbl">Available Balance</div>
+        <div class="bal">৳<span id="homeWalletBal">0</span></div>
+        <div class="wallet-actions">
+          <button class="wallet-btn outline" onclick="goPage('deposit')"><i class="fas fa-plus-circle"></i> Deposit</button>
+          <button class="wallet-btn" onclick="goPage('orders')"><i class="fas fa-history"></i> History</button>
+        </div>
       </div>
     </div>
 
@@ -354,14 +365,9 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     <div class="op-grid" id="opGrid"></div>
   </div>
 
-  <!-- DEPOSIT PAGE -->
   <div class="page" id="page-deposit">
-    <div class="welcome-hero" style="background:linear-gradient(135deg,#1e3a2b,#0f2418)">
-      <h2><i class="fas fa-wallet"></i> Add Money</h2>
-      <p>Deposit funds to your wallet</p>
-    </div>
-    <div class="form-card">
-      <h3><i class="fas fa-money-bill-wave"></i> Deposit Amount</h3>
+    <div class="form-card" style="margin-top:10px">
+      <h3><i class="fas fa-wallet"></i> Add Money</h3>
       <div class="field">
         <label>Enter Amount (BDT)</label>
         <input type="number" id="depAmount" placeholder="Enter amount" min="50" max="50000" oninput="calcDeposit()">
@@ -407,6 +413,13 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     </div>
     <div class="form-card">
       <h3><i class="fas fa-phone"></i> Recharge Details</h3>
+      
+      <!-- Quick Recharge (Recent Numbers) -->
+      <div id="recentNumbersWrap" style="display:none">
+        <label style="font-size:.78rem;color:var(--muted);margin-bottom:7px;display:block">Recent Numbers</label>
+        <div class="recent-numbers" id="recentNumbersList"></div>
+      </div>
+
       <div class="type-switch">
         <button class="active" onclick="setType('prepaid', this)">Prepaid</button>
         <button onclick="setType('postpaid', this)">Postpaid</button>
@@ -461,8 +474,8 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     <div class="panel" style="margin-top:16px">
       <div class="sec-title" style="margin-bottom:8px"><span><i class="fas fa-headset"></i> Support</span></div>
       <div class="support-grid">
+        <div class="support-item" onclick="openChat()" style="background:rgba(240,185,11,.1);border-color:var(--gold)"><i class="fas fa-comments"></i><span class="lbl" style="color:var(--gold)">Live Chat</span></div>
         <div class="support-item" onclick="openSupport('whatsapp')"><i class="fab fa-whatsapp"></i><span class="lbl">WhatsApp</span></div>
-        <div class="support-item" onclick="openSupport('telegram')"><i class="fab fa-telegram"></i><span class="lbl">Telegram</span></div>
         <div class="support-item" onclick="openSupport('email')"><i class="fas fa-envelope"></i><span class="lbl">Email</span></div>
         <div class="support-item" onclick="openSupport('call')"><i class="fas fa-phone"></i><span class="lbl">Call</span></div>
       </div>
@@ -475,6 +488,19 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     <button data-page="recharge" onclick="goPage('recharge')"><i class="fas fa-bolt"></i>Recharge</button>
     <button data-page="orders" onclick="goPage('orders')"><i class="fas fa-receipt"></i>History</button>
     <button data-page="profile" onclick="goPage('profile')"><i class="fas fa-user"></i>Profile</button>
+  </div>
+</div>
+
+<!-- CHAT MODAL -->
+<div id="chatModal">
+  <div class="chat-header">
+    <button class="chat-back" onclick="closeChat()"><i class="fas fa-arrow-left"></i></button>
+    <div class="chat-title">Live Support</div>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <button class="chat-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
   </div>
 </div>
 
@@ -574,32 +600,18 @@ let selectedOp = null, selectedOpName = '', selectedType = 'prepaid', selectedAm
 let currentFilter = 'all', currentOperatorId = null;
 let pendingAvatar = null, authMode = 'login', unsubs = {};
 let currentPage = 'home';
-
 let walletBal = 0;
 let depAmount = 0, depMethod = null;
+let chatUnsub = null;
 
-/* ============ THEME ============ */
+/* ============ THEME (Admin Controlled) ============ */
 function applyTheme(mode) {
-  const saved = localStorage.getItem('theme') || mode || 'dark';
-  if (saved === 'light') document.body.classList.add('light');
+  if (mode === 'light') document.body.classList.add('light');
   else document.body.classList.remove('light');
-  updateThemeIcon();
-  if (siteSettings && Object.keys(siteSettings).length) applyAdminColors(siteSettings);
 }
-function toggleTheme() {
-  document.body.classList.toggle('light');
-  const isLight = document.body.classList.contains('light');
-  localStorage.setItem('theme', isLight ? 'light' : 'dark');
-  updateThemeIcon();
-  if (siteSettings && Object.keys(siteSettings).length) applyAdminColors(siteSettings);
-}
-function updateThemeIcon() {
-  const isLight = document.body.classList.contains('light');
-  $('themeBtn').innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-}
-applyTheme();
+applyTheme('dark'); // Default, will be overridden by settings
 
-/* ============ SPLASH & BACK BUTTON FIX ============ */
+/* ============ SPLASH & BACK ============ */
 let splashHidden = false;
 function hideSplash() {
   if (splashHidden) return;
@@ -611,6 +623,7 @@ setTimeout(hideSplash, 5000);
 history.pushState({ page: 'home' }, '', '#home');
 window.addEventListener('popstate', (e) => {
   if (!$('app') || !$('app').classList.contains('show')) return; 
+  if ($('chatModal').classList.contains('show')) { closeChat(); return; }
   if (currentPage !== 'home') {
     navigateTo('home', false);
     history.pushState({ page: 'home' }, '', '#home');
@@ -639,8 +652,18 @@ function applySettings(s) {
   $('topLogo').innerHTML = logoHtml;
 
   applyAdminColors(s);
+  applyTheme(s.themeMode);
   hideSplash();
   renderBanners();
+  
+  // Custom Wallet Card Background
+  if (s.walletCardBg && s.walletCardBg.trim() !== "") {
+    $('mainWalletCard').style.backgroundImage = `url(${s.walletCardBg})`;
+    $('walletOverlay').style.opacity = '0.3'; // Make overlay lighter so image is visible
+  } else {
+    $('mainWalletCard').style.backgroundImage = 'none';
+    $('walletOverlay').style.opacity = '1'; // Full gradient
+  }
 }
 
 function applyAdminColors(s) {
@@ -736,35 +759,19 @@ function startApp() {
   navigateTo('home', false);
 }
 
-function cleanupListeners() { Object.values(unsubs).forEach(fn => fn && fn()); unsubs = {}; }
+function cleanupListeners() { Object.values(unsubs).forEach(fn => fn && fn()); unsubs = {}; if(chatUnsub) chatUnsub(); }
 
 /* ============ LISTENERS ============ */
 function startListeners(uid) {
   unsubs.user = db.ref('users/' + uid).on('value', snap => {
     if (!snap.exists()) {
-      // Fallback for older accounts missing DB entries
-      profile = { 
-        name: me.displayName || 'User', 
-        email: me.email || 'user@example.com', 
-        walletBalance: 0,
-        createdAt: Date.now(),
-        blocked: false
-      };
+      profile = { name: me.displayName || 'User', email: me.email || 'user@example.com', walletBalance: 0, createdAt: Date.now(), blocked: false };
     } else {
       const d = snap.val();
       if (d.blocked) { showToast('Account blocked.', true); auth.signOut(); return; }
       profile = d; 
-      
-      // Auto-fix missing email
-      if (!profile.email && me.email) {
-        profile.email = me.email;
-        db.ref('users/' + uid + '/email').set(me.email);
-      }
-      // Auto-fix missing createdAt
-      if (!profile.createdAt) {
-        profile.createdAt = Date.now();
-        db.ref('users/' + uid + '/createdAt').set(profile.createdAt);
-      }
+      if (!profile.email && me.email) { profile.email = me.email; db.ref('users/' + uid + '/email').set(me.email); }
+      if (!profile.createdAt) { profile.createdAt = Date.now(); db.ref('users/' + uid + '/createdAt').set(profile.createdAt); }
     }
     renderProfile();
   });
@@ -783,7 +790,7 @@ function startListeners(uid) {
   unsubs.orders = db.ref('orders').orderByChild('uid').equalTo(uid).on('value', snap => {
     const d = snap.val() || {};
     ordersArr = Object.entries(d).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    renderOrders(); renderProfile();
+    renderOrders(); renderProfile(); renderRecentNumbers();
   });
   unsubs.payments = db.ref('paymentMethods').on('value', snap => {
     const d = snap.val() || {};
@@ -793,6 +800,71 @@ function startListeners(uid) {
     siteSettings = snap.val() || {};
     applySettings(siteSettings);
   });
+}
+
+/* ============ RECENT NUMBERS (Quick Recharge) ============ */
+function renderRecentNumbers() {
+  const rList = $('recentNumbersList');
+  const rWrap = $('recentNumbersWrap');
+  const recharges = ordersArr.filter(o => o.type === 'recharge' && o.status === 'completed' && o.phone);
+  const uniqueNumbers = [...new Set(recharges.map(o => o.phone))].slice(0, 5); // Last 5 unique
+
+  if (uniqueNumbers.length === 0) {
+    rWrap.style.display = 'none';
+    return;
+  }
+  rWrap.style.display = 'block';
+  rList.innerHTML = uniqueNumbers.map(num => `
+    <div class="recent-item" onclick="fillNumber('${num}')">
+      <i class="fas fa-phone"></i> ${num}
+    </div>
+  `).join('');
+}
+
+function fillNumber(num) {
+  $('inpPhone').value = num;
+  calcSummary();
+  showToast('Number filled!');
+}
+
+/* ============ CHAT ============ */
+function openChat() {
+  $('chatModal').classList.add('show');
+  $('chatMessages').innerHTML = '<div style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:20px">Connecting to support...</div>';
+  
+  if(chatUnsub) chatUnsub();
+  chatUnsub = db.ref('chats/' + me.uid).on('value', snap => {
+    const d = snap.val() || {};
+    const msgs = Object.entries(d).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.time || 0) - (b.time || 0));
+    const box = $('chatMessages');
+    if(!msgs.length) {
+      box.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:20px">Say hello to our support team!</div>';
+      return;
+    }
+    box.innerHTML = msgs.map(m => `
+      <div class="msg-row ${m.sender === 'user' ? 'me' : 'them'}">
+        <div class="msg-bubble">
+          ${escapeHtml(m.text)}
+          <span class="msg-time">${new Date(m.time || Date.now()).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
+        </div>
+      </div>
+    `).join('');
+    box.scrollTop = box.scrollHeight;
+  });
+}
+function closeChat() { $('chatModal').classList.remove('show'); }
+
+async function sendMessage() {
+  const text = $('chatInput').value.trim();
+  if (!text) return;
+  $('chatInput').value = '';
+  try {
+    await db.ref('chats/' + me.uid).push({
+      sender: 'user',
+      text: text,
+      time: firebase.database.ServerValue.TIMESTAMP
+    });
+  } catch (e) { showToast('Failed to send message', true); }
 }
 
 /* ============ BANNERS ============ */
@@ -928,10 +1000,9 @@ function txnCard(o) {
   </div>`;
 }
 
-/* ============ PROFILE (FIXED) ============ */
+/* ============ PROFILE ============ */
 function renderProfile() {
   if (!profile || !me) return;
-  
   const name = profile.name || 'User';
   const av = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f0b90b&color=0a0e17&bold=true`;
   
@@ -940,7 +1011,6 @@ function renderProfile() {
   if ($('profName')) $('profName').textContent = name;
   if ($('profAvatar')) $('profAvatar').innerHTML = `<img src="${av}" alt="av">`;
   
-  // Use Firebase Auth email as fallback if not in DB
   const email = profile.email || me.email || 'user@example.com';
   if ($('profEmail')) $('profEmail').textContent = email;
   
@@ -1039,7 +1109,7 @@ function selectDepOpt(id) {
   const manual = $('depManual');
   if (p.type === 'manual') {
     manual.innerHTML = `<i class="fas fa-info-circle"></i> ${escapeHtml(p.message || 'Send money and enter TrxID')}
-      ${p.number ? `<br><strong>${escapeHtml(p.number)}</strong>` : ''}
+      ${p.number ? `<br><div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px"><strong>${escapeHtml(p.number)}</strong><button onclick="copyText('${escapeHtml(p.number)}')" style="background:var(--gold);border:none;color:#0a0e17;padding:4px 10px;border-radius:8px;font-size:.65rem;font-weight:800;cursor:pointer"><i class="fas fa-copy"></i> Copy</button></div>` : ''}
       <br><input type="text" id="depTrxInput" placeholder="Enter TrxID" style="margin-top:10px;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text)">`;
     manual.classList.add('show');
   } else {
@@ -1226,7 +1296,7 @@ async function saveProfile() {
   finally { btn.disabled = false; btn.textContent = 'Save'; }
 }
 
-/* ============ SUPPORT ============ */
+/* ============ SUPPORT & UTILS ============ */
 function openSupport(type) {
   const contact = siteSettings.support || {};
   const map = {
@@ -1240,9 +1310,22 @@ function openSupport(type) {
   window.open(url, '_blank');
 }
 
+function copyText(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('Copied: ' + text)).catch(() => showToast('Failed to copy', true));
+  } else {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('Copied: ' + text);
+  }
+}
+
 async function doLogout() { await auth.signOut(); }
 
-/* ============ UTILS ============ */
 function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 let toastTimer;
 function showToast(msg, err = false) {
@@ -1257,7 +1340,6 @@ function showToast(msg, err = false) {
 window.switchAuth = switchAuth;
 window.doAuth = doAuth;
 window.startApp = startApp;
-window.toggleTheme = toggleTheme;
 window.goPage = goPage;
 window.openOperator = openOperator;
 window.filterOffers = filterOffers;
@@ -1280,6 +1362,11 @@ window.openDepositModal = openDepositModal;
 window.closeDepositModal = closeDepositModal;
 window.selectDepOpt = selectDepOpt;
 window.confirmDeposit = confirmDeposit;
+window.openChat = openChat;
+window.closeChat = closeChat;
+window.sendMessage = sendMessage;
+window.copyText = copyText;
+window.fillNumber = fillNumber;
 </script>
 </body>
 </html>

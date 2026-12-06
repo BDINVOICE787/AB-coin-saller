@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
-:root{--gold:#f0b90b;--gold2:#f8d44c;--card:#121a26;--border:#1f2c3d;--muted:#7d8fa8;--green:#16c784;--red:#ea3943;--bg:#0a0e17;--text:#e8edf5;--blue:#3b82f6}
+:root{--gold:#f0b90b;--gold2:#f8d44c;--card:#121a26;--border:#1f2c3d;--muted:#7d8fa8;--green:#16c784;--red:#ea3943;--bg:#0a0e17;--text:#e8edf5;--blue:#3b82f6;--bkash:#e2136e;--nagad:#ec1c24;--rocket:#8c3494}
 body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background-color .3s,color .3s}
 body.light{--bg:#f5f7fa;--text:#0a0e17;--card:#ffffff;--border:#e1e8f0;--muted:#6b7280}
 
@@ -40,9 +40,9 @@ body.light .tab-switch{background:#f0f2f5}
 .tab-switch button.active{background:var(--gold);color:#0a0e17}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:7px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
-.field input{width:100%;background:#0a0e17;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;color:#fff;font-size:.95rem;outline:none;transition:.2s;font-family:inherit}
-body.light .field input{background:#f5f7fa;color:#0a0e17;border-color:#e1e8f0}
-.field input:focus{border-color:var(--gold)}
+.field input, .field select{width:100%;background:#0a0e17;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;color:#fff;font-size:.95rem;outline:none;transition:.2s;font-family:inherit}
+body.light .field input, body.light .field select{background:#f5f7fa;color:#0a0e17;border-color:#e1e8f0}
+.field input:focus, .field select:focus{border-color:var(--gold)}
 .btn-main{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border:none;padding:15px;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:8px;transition:.2s;font-family:inherit}
 .btn-main:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(240,185,11,.35)}
 .btn-main:disabled{opacity:.6;cursor:not-allowed}
@@ -116,6 +116,19 @@ body.light .op-logo{background:linear-gradient(135deg,#f0f2f5,#e8edf5)}
 .op-name{font-size:.78rem;font-weight:700;line-height:1.2}
 .op-count{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 
+/* SERVICES GRID (Fixed for Light Theme) */
+.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.service-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.service-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 25px rgba(240,185,11,.15)}
+.service-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex-shrink:0;overflow:hidden}
+.service-icon img{width:100%;height:100%;object-fit:cover}
+.service-icon.send{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.service-icon.cashout{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.service-icon.bill{background:linear-gradient(135deg,#10b981,#047857)}
+.service-info{flex:1;min-width:0}
+.service-info h4{font-size:.92rem;font-weight:800;color:var(--text); margin-bottom:2px}
+.service-info p{font-size:.7rem;color:var(--muted);line-height:1.3}
+
 /* OPERATOR DETAIL */
 .op-detail-head{background:linear-gradient(135deg,#1a2740,#0f1724);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
 body.light .op-detail-head{background:linear-gradient(135deg,#fff,#f5f7fa)}
@@ -161,6 +174,14 @@ body.light .amt-btn{background:#f5f7fa}
 .amt-btn:hover{border-color:var(--gold)}
 .amt-btn.selected{border-color:var(--gold);background:rgba(240,185,11,.1);color:var(--gold)}
 
+/* BRAND SELECTOR */
+.brand-select{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.brand-btn{flex:1;min-width:80px;padding:10px;border-radius:12px;border:2px solid var(--border);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:.8rem;color:var(--text);transition:.2s}
+.brand-btn img{width:20px;height:20px;object-fit:contain;border-radius:4px}
+.brand-btn.bkash.active{border-color:var(--bkash);color:var(--bkash);background:rgba(226,19,110,.1)}
+.brand-btn.nagad.active{border-color:var(--nagad);color:var(--nagad);background:rgba(236,28,36,.1)}
+.brand-btn.rocket.active{border-color:var(--rocket);color:var(--rocket);background:rgba(140,52,148,.1)}
+
 /* SUMMARY */
 .summary-card{background:linear-gradient(135deg,#1a2740,#0f1724);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:16px}
 body.light .summary-card{background:linear-gradient(135deg,#fff,#f5f7fa)}
@@ -175,7 +196,7 @@ body.light .summary-card{background:linear-gradient(135deg,#fff,#f5f7fa)}
 .pay-btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(240,185,11,.35)}
 .pay-btn:disabled{opacity:.5;cursor:not-allowed}
 
-/* RECENT NUMBERS (Quick Recharge) */
+/* RECENT NUMBERS */
 .recent-numbers{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
 .recent-numbers::-webkit-scrollbar{height:0}
 .recent-item{flex-shrink:0;background:var(--bg);border:1px solid var(--border);border-radius:30px;padding:8px 14px;font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;transition:.2s}
@@ -194,6 +215,7 @@ body.light .order-icon{background:#f0f2f5}
 .order-right{text-align:right}
 .order-amt{font-weight:800;color:var(--gold);font-size:.9rem}
 .order-amt.deposit{color:var(--green);}
+.order-amt.service{color:var(--red);}
 .badge{display:inline-block;font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:10px;text-transform:uppercase;margin-top:4px;letter-spacing:.3px}
 .badge.completed{background:rgba(22,199,132,.15);color:var(--green)}
 .badge.pending{background:rgba(240,185,11,.15);color:var(--gold)}
@@ -247,7 +269,7 @@ body.light .pay-amount-box{background:#f5f7fa}
 body.light .pay-opt{background:#f5f7fa}
 .pay-opt:hover,.pay-opt.selected{border-color:var(--gold);background:rgba(240,185,11,.08)}
 .pay-opt .pi{font-size:22px;color:var(--gold)}
-.pay-opt img.pi{width:24px;height:24px;object-fit:contain;border-radius:6px}
+.pay-opt img.pi{width:28px;height:28px;object-fit:contain;border-radius:6px}
 .pay-opt .pn{font-size:.75rem;font-weight:600}
 .pay-manual{background:rgba(240,185,11,.06);border:1px dashed rgba(240,185,11,.4);border-radius:12px;padding:12px;font-size:.75rem;color:#f8d44c;margin-bottom:12px;display:none}
 .pay-manual.show{display:block}
@@ -301,7 +323,7 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
 .welcome-hero p{color:var(--muted);font-size:.82rem;margin-top:4px}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px}
 
-@media(min-width:768px){ .op-grid{grid-template-columns:repeat(6,1fr)} }
+@media(min-width:768px){ .op-grid{grid-template-columns:repeat(6,1fr)} .service-grid{grid-template-columns:repeat(3,1fr)} }
 </style>
 </head>
 <body>
@@ -368,6 +390,60 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     <div id="bannerWrap"></div>
     <div class="sec-title"><span><i class="fas fa-tower-broadcast"></i> Select Operator</span></div>
     <div class="op-grid" id="opGrid"></div>
+  </div>
+
+  <!-- SERVICES PAGE -->
+  <div class="page" id="page-services">
+    <div class="welcome-hero">
+      <h2><i class="fas fa-layer-group"></i> Services</h2>
+      <p>Send money, cash out, and pay bills</p>
+    </div>
+    <div class="service-grid" id="servicesGrid">
+      <!-- Rendered dynamically from JS -->
+    </div>
+  </div>
+
+  <!-- SERVICE FORM PAGE -->
+  <div class="page" id="page-service-form">
+    <button class="back-btn" onclick="goPage('services')"><i class="fas fa-arrow-left"></i> Back to Services</button>
+    <div class="welcome-hero">
+      <h2><i class="fas fa-bolt" id="sfIcon"></i> <span id="sfTitle">Send Money</span></h2>
+      <p id="sfSub">Enter details to proceed</p>
+    </div>
+    <div class="form-card">
+      <h3><i class="fas fa-info-circle"></i> Details</h3>
+      
+      <!-- Brand Selector -->
+      <div id="brandWrap">
+        <label style="font-size:.78rem;color:var(--muted);margin-bottom:7px;display:block;text-transform:uppercase;letter-spacing:.5px;">Select Provider</label>
+        <div class="brand-select" id="brandSelectContainer">
+          <button class="brand-btn bkash active" data-brand="bKash" onclick="selectBrand('bKash', 'bkash')">bKash</button>
+          <button class="brand-btn nagad" data-brand="Nagad" onclick="selectBrand('Nagad', 'nagad')">Nagad</button>
+          <button class="brand-btn rocket" data-brand="Rocket" onclick="selectBrand('Rocket', 'rocket')">Rocket</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="sfAccLabel">Recipient Number</label>
+        <input type="tel" id="sfAccount" placeholder="01XXXXXXXXX" oninput="calcServiceSummary()">
+      </div>
+      <div class="field">
+        <label>Amount (BDT)</label>
+        <input type="number" id="sfAmount" placeholder="Enter amount" min="10" oninput="calcServiceSummary()">
+        <div class="amount-grid" id="sfAmountGrid">
+          <div class="amt-btn" onclick="setServiceAmount(100, this)">৳100</div>
+          <div class="amt-btn" onclick="setServiceAmount(500, this)">৳500</div>
+          <div class="amt-btn" onclick="setServiceAmount(1000, this)">৳1000</div>
+        </div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-row"><span class="k">Service</span><span class="v" id="sumServiceName">Send Money</span></div>
+      <div class="summary-row"><span class="k">Provider</span><span class="v" id="sumServiceBrand">bKash</span></div>
+      <div class="summary-row"><span class="k">Account</span><span class="v" id="sumServiceAcc">—</span></div>
+      <div class="summary-row total"><span class="k">Total</span><span class="v" id="sumServiceTotal">৳0</span></div>
+    </div>
+    <button class="pay-btn" id="servicePayBtn" onclick="openServicePayModal()" disabled><i class="fas fa-bolt"></i> Proceed to Pay</button>
   </div>
 
   <div class="page" id="page-deposit">
@@ -488,7 +564,7 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
 
   <div class="bnav">
     <button data-page="home" class="active" onclick="goPage('home')"><i class="fas fa-house"></i>Home</button>
-    <button data-page="deposit" onclick="goPage('deposit')"><i class="fas fa-wallet"></i>Deposit</button>
+    <button data-page="services" onclick="goPage('services')"><i class="fas fa-layer-group"></i>Services</button>
     <button data-page="recharge" onclick="goPage('recharge')"><i class="fas fa-bolt"></i>Recharge</button>
     <button data-page="orders" onclick="goPage('orders')"><i class="fas fa-receipt"></i>History</button>
     <button data-page="profile" onclick="goPage('profile')"><i class="fas fa-user"></i>Profile</button>
@@ -521,6 +597,33 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     <div class="sheet-actions">
       <button class="btn-ghost" onclick="closePay()">Cancel</button>
       <button class="btn-gold" id="confirmPayBtn" onclick="confirmRecharge()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Service Pay Modal -->
+<div class="modal-overlay" id="servicePayModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">Confirm Service</div>
+    <div class="sheet-sub" id="servicePaySub">Send Money</div>
+    <div class="pay-amount-box">
+      <div class="amt" id="servicePayAmt">৳0</div>
+      <div class="lbl">Total Amount</div>
+    </div>
+    <div class="pay-opt-grid">
+      <div class="pay-opt selected" style="grid-column:1/-1">
+        <i class="fas fa-wallet pi" style="color:var(--gold)"></i>
+        <span class="pn">My Wallet</span>
+        <span style="font-size:.65rem;color:var(--muted);margin-top:2px">Balance: ৳<span id="serviceWalletBal">0</span></span>
+      </div>
+    </div>
+    <div class="pay-manual show" id="servicePayManual">
+      <i class="fas fa-info-circle"></i> Amount will be deducted from your wallet.
+    </div>
+    <div class="sheet-actions">
+      <button class="btn-ghost" onclick="closeServicePay()">Cancel</button>
+      <button class="btn-gold" id="confirmServicePayBtn" onclick="confirmService()">Confirm</button>
     </div>
   </div>
 </div>
@@ -597,13 +700,18 @@ const $ = id => document.getElementById(id);
 
 let me = null, profile = {}, operators = [], offers = [], ordersArr = [], paymentMethods = [], siteSettings = {};
 let selectedOp = null, selectedOpName = '', selectedType = 'prepaid', selectedAmount = 0, selectedMethod = null;
-let selectedOfferTitle = ''; /* নতুন ভেরিয়েবল */
+let selectedOfferTitle = ''; 
 let currentFilter = 'all', currentOperatorId = null;
 let pendingAvatar = null, authMode = 'login', unsubs = {};
 let currentPage = 'home';
 let walletBal = 0;
 let depAmount = 0, depMethod = null;
 let chatUnsub = null;
+
+// Service Variables
+let currentServiceType = ''; // send, cashout, bill
+let selectedBrand = 'bKash';
+let serviceAmount = 0;
 
 /* ============ THEME ============ */
 function applyTheme(mode) {
@@ -626,6 +734,7 @@ window.addEventListener('popstate', (e) => {
   if (!$('app') || !$('app').classList.contains('show')) return;
   if ($('chatModal').classList.contains('show')) { closeChat(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
   if ($('payModal').classList.contains('show')) { closePay(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
+  if ($('servicePayModal').classList.contains('show')) { closeServicePay(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
   if ($('depModal').classList.contains('show')) { closeDepositModal(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
   if ($('successModal').classList.contains('show')) { closeSuccess(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
   if ($('editModal').classList.contains('show')) { closeEdit(); history.pushState({ page: currentPage }, '', '#' + currentPage); return; }
@@ -666,6 +775,9 @@ function applySettings(s) {
     $('mainWalletCard').style.backgroundImage = 'none';
     $('walletOverlay').style.opacity = '1';
   }
+
+  // Update Services if settings change
+  renderServicesGrid();
 }
 
 function applyAdminColors(s) {
@@ -797,12 +909,193 @@ function startListeners(uid) {
   unsubs.payments = db.ref('paymentMethods').on('value', snap => {
     const d = snap.val() || {};
     paymentMethods = Object.entries(d).map(([id, v]) => ({ id, ...v })).filter(p => p.active).sort((a, b) => (a.order || 0) - (b.order || 0));
+    renderServicesGrid(); // Re-render services if payment methods change
+    renderServiceBrands();
   });
   unsubs.settings = db.ref('settings').on('value', snap => {
     siteSettings = snap.val() || {};
     applySettings(siteSettings);
   });
 }
+
+/* ============ SERVICES LOGIC ============ */
+function renderServicesGrid() {
+  const grid = $('servicesGrid');
+  if (!grid) return;
+
+  // Get specific admin-configured data for services from paymentMethods
+  const sendMethod = paymentMethods.find(p => p.name.toLowerCase().includes('send'));
+  const cashoutMethod = paymentMethods.find(p => p.name.toLowerCase().includes('cashout') || p.name.toLowerCase().includes('cash out'));
+  const billMethod = paymentMethods.find(p => p.name.toLowerCase().includes('bill'));
+
+  const sendIcon = sendMethod && sendMethod.image ? `<img src="${sendMethod.image}">` : `<i class="fas fa-paper-plane"></i>`;
+  const cashoutIcon = cashoutMethod && cashoutMethod.image ? `<img src="${cashoutMethod.image}">` : `<i class="fas fa-money-bill-transfer"></i>`;
+  const billIcon = billMethod && billMethod.image ? `<img src="${billMethod.image}">` : `<i class="fas fa-file-invoice-dollar"></i>`;
+
+  grid.innerHTML = `
+    <div class="service-card" onclick="openServiceForm('send')">
+      <div class="service-icon send">${sendIcon}</div>
+      <div class="service-info"><h4>Send Money</h4><p>bKash, Nagad, Rocket</p></div>
+    </div>
+    <div class="service-card" onclick="openServiceForm('cashout')">
+      <div class="service-icon cashout">${cashoutIcon}</div>
+      <div class="service-info"><h4>Cash Out</h4><p>Withdraw to agent</p></div>
+    </div>
+    <div class="service-card" onclick="openServiceForm('bill')">
+      <div class="service-icon bill">${billIcon}</div>
+      <div class="service-info"><h4>Pay Bill</h4><p>Electricity, Gas, etc.</p></div>
+    </div>
+  `;
+}
+
+function renderServiceBrands() {
+  // If we have custom logos from admin payment methods, use them in service brands
+  const brandContainer = $('brandSelectContainer');
+  if (!brandContainer) return;
+
+  const brands = ['bKash', 'Nagad', 'Rocket'];
+  const brandClasses = { 'bKash': 'bkash', 'Nagad': 'nagad', 'Rocket': 'rocket' };
+  
+  let html = '';
+  brands.forEach(brand => {
+    const method = paymentMethods.find(p => p.name.toLowerCase().includes(brand.toLowerCase()));
+    const imgHtml = (method && method.image) ? `<img src="${method.image}" alt="${brand}">` : '';
+    const cls = brandClasses[brand] || '';
+    const isActive = selectedBrand === brand ? 'active' : '';
+    
+    html += `<button class="brand-btn ${cls} ${isActive}" data-brand="${brand}" onclick="selectBrand('${brand}', '${cls}')">${imgHtml} ${brand}</button>`;
+  });
+
+  brandContainer.innerHTML = html;
+}
+
+function openServiceForm(type) {
+  currentServiceType = type;
+  $('sfAccount').value = '';
+  $('sfAmount').value = '';
+  document.querySelectorAll('#sfAmountGrid .amt-btn').forEach(b => b.classList.remove('selected'));
+  
+  if (type === 'send') {
+    $('sfTitle').textContent = 'Send Money';
+    $('sfSub').textContent = 'Send money to any mobile wallet';
+    $('sfIcon').className = 'fas fa-paper-plane';
+    $('sfAccLabel').textContent = 'Recipient Number';
+    $('sfAccount').placeholder = '01XXXXXXXXX';
+    $('brandWrap').style.display = 'block';
+  } else if (type === 'cashout') {
+    $('sfTitle').textContent = 'Cash Out';
+    $('sfSub').textContent = 'Withdraw cash from agent';
+    $('sfIcon').className = 'fas fa-money-bill-transfer';
+    $('sfAccLabel').textContent = 'Agent Number';
+    $('sfAccount').placeholder = '01XXXXXXXXX';
+    $('brandWrap').style.display = 'block';
+  } else if (type === 'bill') {
+    $('sfTitle').textContent = 'Pay Bill';
+    $('sfSub').textContent = 'Pay your utility bills';
+    $('sfIcon').className = 'fas fa-file-invoice-dollar';
+    $('sfAccLabel').textContent = 'Bill Account Number';
+    $('sfAccount').placeholder = 'Enter account no.';
+    $('brandWrap').style.display = 'none';
+  }
+  
+  $('sumServiceName').textContent = $('sfTitle').textContent;
+  $('sumServiceAcc').textContent = '—';
+  $('sumServiceTotal').textContent = '৳0';
+  $('servicePayBtn').disabled = true;
+  $('servicePayBtn').style.opacity = '0.5';
+  
+  renderServiceBrands();
+  navigateTo('service-form');
+}
+
+function selectBrand(brandName, cls) {
+  selectedBrand = brandName;
+  document.querySelectorAll('.brand-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`.brand-btn.${cls}`);
+  if (btn) btn.classList.add('active');
+  $('sumServiceBrand').textContent = brandName;
+}
+
+function setServiceAmount(v, btn) {
+  $('sfAmount').value = v;
+  document.querySelectorAll('#sfAmountGrid .amt-btn').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  calcServiceSummary();
+}
+
+function calcServiceSummary() {
+  const acc = $('sfAccount').value.trim();
+  const amount = parseFloat($('sfAmount').value) || 0;
+  serviceAmount = amount;
+  
+  $('sumServiceAcc').textContent = acc || '—';
+  $('sumServiceTotal').textContent = '৳' + amount;
+  
+  const valid = acc.length >= 5 && amount >= 10;
+  $('servicePayBtn').disabled = !valid;
+  $('servicePayBtn').style.opacity = valid ? '1' : '0.5';
+}
+
+function openServicePayModal() {
+  if (!serviceAmount || serviceAmount < 10) return showToast('Minimum amount ৳10', true);
+  if (walletBal < serviceAmount) {
+    showToast('Insufficient wallet balance! Please deposit.', true);
+    setTimeout(() => goPage('deposit'), 1500);
+    return;
+  }
+  
+  $('servicePaySub').textContent = `${$('sfTitle').textContent} · ${$('sfAccount').value.trim()}`;
+  $('servicePayAmt').textContent = '৳' + serviceAmount;
+  $('serviceWalletBal').textContent = walletBal;
+  
+  $('servicePayModal').classList.add('show');
+}
+
+function closeServicePay() {
+  $('servicePayModal').classList.remove('show');
+}
+
+async function confirmService() {
+  if (walletBal < serviceAmount) return showToast('Insufficient balance', true);
+  
+  const btn = $('confirmServicePayBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Processing...';
+  
+  try {
+    await db.ref('users/' + me.uid + '/walletBalance').transaction(cur => {
+      if ((cur || 0) < serviceAmount) return; // abort
+      return (cur || 0) - serviceAmount;
+    });
+    
+    const orderData = {
+      uid: me.uid,
+      type: 'service',
+      serviceType: currentServiceType, // send, cashout, bill
+      serviceName: $('sfTitle').textContent,
+      brand: currentServiceType === 'bill' ? 'Bill' : selectedBrand,
+      account: $('sfAccount').value.trim(),
+      amount: serviceAmount,
+      status: 'pending',
+      createdAt: firebase.database.ServerValue.TIMESTAMP
+    };
+    
+    await db.ref('orders').push(orderData);
+    
+    closeServicePay();
+    $('successTitle').textContent = 'Request Submitted!';
+    $('successMsg').textContent = `৳${serviceAmount} ${orderData.serviceName} to ${orderData.account} is pending.`;
+    $('successModal').classList.add('show');
+    
+    $('sfAccount').value = '';
+    $('sfAmount').value = '';
+    calcServiceSummary();
+  } catch (e) {
+    showToast(e.message || 'Service failed', true);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Confirm';
+  }
+}
+
 
 /* ============ RECENT NUMBERS ============ */
 function renderRecentNumbers() {
@@ -853,6 +1146,13 @@ async function sendMessage() {
   $('chatInput').value = '';
   try {
     await db.ref('chats/' + me.uid).push({ sender: 'user', text: text, time: firebase.database.ServerValue.TIMESTAMP });
+    await db.ref('chatThreads/' + me.uid).update({
+      name: profile.name || 'User',
+      lastMessage: text,
+      lastTime: firebase.database.ServerValue.TIMESTAMP,
+      lastSender: 'user',
+      unreadByAdmin: true
+    });
   } catch (e) { showToast('Failed to send message', true); }
 }
 
@@ -959,7 +1259,7 @@ function quickBuy(offerId) {
 
 /* ============ TRANSACTIONS ============ */
 function renderOrders() {
-  const txns = ordersArr.filter(o => o.type === 'recharge' || o.type === 'deposit' || !o.type);
+  const txns = ordersArr.filter(o => o.type === 'recharge' || o.type === 'deposit' || o.type === 'service' || !o.type);
   const html = txns.length
     ? txns.map(o => txnCard(o)).join('')
     : '<div class="empty"><i class="fas fa-receipt"></i>No transactions yet.</div>';
@@ -968,18 +1268,24 @@ function renderOrders() {
 function txnCard(o) {
   const cls = o.status === 'completed' ? 'completed' : o.status === 'failed' ? 'failed' : 'pending';
   let title = '', icon = '', amtClass = '';
+  
   if (o.type === 'deposit') {
     title = `Deposit via ${escapeHtml(o.method || 'Manual')}`;
     icon = `<i class="fas fa-wallet"></i>`;
     amtClass = 'deposit';
+  } else if (o.type === 'service') {
+    title = `${escapeHtml(o.serviceName || 'Service')} <br><span style="font-size: 0.75rem; color: var(--muted); font-weight: 500;">${escapeHtml(o.brand || '')} · ${escapeHtml(o.account || '')}</span>`;
+    icon = `<i class="fas fa-layer-group"></i>`;
+    amtClass = 'service';
   } else {
-    /* অফারের নাম থাকলে সেটি দেখাবে, না থাকলে Recharge */
+    /* রিচার্জ */
     const offerName = o.offerTitle ? `<span style="color:var(--gold);font-weight:800">${escapeHtml(o.offerTitle)}</span>` : `Recharge`;
     title = `${offerName} <br><span style="font-size: 0.75rem; color: var(--muted); font-weight: 500;">${escapeHtml(o.operator || '')} · ${escapeHtml(o.phone || '')}</span>`;
     
     const op = operators.find(x => x.id === o.operatorCode || x.name === o.operator);
     icon = op && op.image ? `<img src="${op.image}" alt="op">` : `<i class="fas fa-bolt"></i>`;
   }
+  
   return `<div class="order-card">
     <div class="order-left">
       <div class="order-icon">${icon}</div>
@@ -1298,7 +1604,7 @@ async function doLogout() {
   selectedOp = null; selectedOpName = ''; selectedAmount = 0; currentOperatorId = null;
   selectedOfferTitle = '';
   depAmount = 0; depMethod = null; walletBal = 0;
-  ['inpPhone','inpAmount','depAmount'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+  ['inpPhone','inpAmount','depAmount', 'sfAccount', 'sfAmount'].forEach(id => { const el = $(id); if (el) el.value = ''; });
   await auth.signOut();
 }
 
@@ -1345,6 +1651,13 @@ window.sendMessage = sendMessage;
 window.copyText = copyText;
 window.fillNumber = fillNumber;
 window.navigateTo = navigateTo;
+window.openServiceForm = openServiceForm;
+window.selectBrand = selectBrand;
+window.setServiceAmount = setServiceAmount;
+window.calcServiceSummary = calcServiceSummary;
+window.openServicePayModal = openServicePayModal;
+window.closeServicePay = closeServicePay;
+window.confirmService = confirmService;
 </script>
 </body>
 </html>

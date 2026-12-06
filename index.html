@@ -621,6 +621,14 @@ body.light .upload-btn{background:#f0f2f5;color:#0a0e17}
     <div class="pay-manual show" id="servicePayManual">
       <i class="fas fa-info-circle"></i> Amount will be deducted from your wallet.
     </div>
+    <!-- TrxID field for bill payments -->
+    <div id="serviceTrxWrap" class="hidden">
+      <div class="field" style="margin-top:12px">
+        <label>Mobile Number<span style="color:var(--red)">*</span></label>
+        <input type="text" id="sfTrxId" placeholder="Enter Mobile Number" style="width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;color:var(--text);font-size:.95rem;outline:none;font-family:inherit">
+        <div style="font-size:.65rem;color:var(--muted);margin-top:6px">Please provide the mobile number for this bill payment.</div>
+      </div>
+    </div>
     <div class="sheet-actions">
       <button class="btn-ghost" onclick="closeServicePay()">Cancel</button>
       <button class="btn-gold" id="confirmServicePayBtn" onclick="confirmService()">Confirm</button>
@@ -993,8 +1001,8 @@ function openServiceForm(type) {
     $('sfTitle').textContent = 'Pay Bill';
     $('sfSub').textContent = 'Pay your utility bills';
     $('sfIcon').className = 'fas fa-file-invoice-dollar';
-    $('sfAccLabel').textContent = 'Bill Account Number';
-    $('sfAccount').placeholder = 'Enter account no.';
+    $('sfAccLabel').textContent = 'Bill Meter Account Number';
+    $('sfAccount').placeholder = 'Enter Meter account no.';
     $('brandWrap').style.display = 'none';
   }
   
@@ -1044,6 +1052,15 @@ function openServicePayModal() {
     return;
   }
   
+  // Show TrxID field for bill payments (and cashout if needed, but bill is specific)
+  const trxWrap = $('serviceTrxWrap');
+  if (currentServiceType === 'bill') {
+    trxWrap.classList.remove('hidden');
+    $('sfTrxId').value = ''; // Reset
+  } else {
+    trxWrap.classList.add('hidden');
+  }
+  
   $('servicePaySub').textContent = `${$('sfTitle').textContent} · ${$('sfAccount').value.trim()}`;
   $('servicePayAmt').textContent = '৳' + serviceAmount;
   $('serviceWalletBal').textContent = walletBal;
@@ -1053,10 +1070,18 @@ function openServicePayModal() {
 
 function closeServicePay() {
   $('servicePayModal').classList.remove('show');
+  $('serviceTrxWrap').classList.add('hidden');
 }
 
 async function confirmService() {
   if (walletBal < serviceAmount) return showToast('Insufficient balance', true);
+  
+  // Validate TrxID for bill payments
+  let trxId = '';
+  if (currentServiceType === 'bill') {
+    trxId = $('sfTrxId').value.trim();
+    if (!trxId) return showToast('Please enter Transaction ID (TrxID)', true);
+  }
   
   const btn = $('confirmServicePayBtn');
   btn.disabled = true; btn.innerHTML = '<span class="loader"></span>Processing...';
@@ -1078,6 +1103,11 @@ async function confirmService() {
       status: 'pending',
       createdAt: firebase.database.ServerValue.TIMESTAMP
     };
+    
+    // Include TrxID for bill payments
+    if (currentServiceType === 'bill') {
+      orderData.trxId = trxId;
+    }
     
     await db.ref('orders').push(orderData);
     
@@ -1274,7 +1304,11 @@ function txnCard(o) {
     icon = `<i class="fas fa-wallet"></i>`;
     amtClass = 'deposit';
   } else if (o.type === 'service') {
-    title = `${escapeHtml(o.serviceName || 'Service')} <br><span style="font-size: 0.75rem; color: var(--muted); font-weight: 500;">${escapeHtml(o.brand || '')} · ${escapeHtml(o.account || '')}</span>`;
+    let subInfo = `${escapeHtml(o.brand || '')} · ${escapeHtml(o.account || '')}`;
+    if (o.serviceType === 'bill' && o.trxId) {
+      subInfo += ` · TrxID: ${escapeHtml(o.trxId)}`;
+    }
+    title = `${escapeHtml(o.serviceName || 'Service')} <br><span style="font-size: 0.75rem; color: var(--muted); font-weight: 500;">${subInfo}</span>`;
     icon = `<i class="fas fa-layer-group"></i>`;
     amtClass = 'service';
   } else {
